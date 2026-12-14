@@ -1,0 +1,47 @@
+{
+  "_help": "A street in Jerusalem near Lehi's house. Townspeople and their lines are flavor (not in the scripture text) unless a script gives a verse reference.",
+  "name": "Jerusalem",
+  "rows": [
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
+    "LOLLLLdLOLLeLLOLLLeLLOLLLOLLeLLOLLOLLLCC",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    ",J,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,J,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,,,,,MMMMX,,,,,,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    ",,,,,,,,,,,,,::::,,,,,,,,,,,,,,Y,,,,,,CC",
+    ",,,,,,,,,,,,:::::,,,,,,,,,,,,,,,,,,,,,CC",
+    ",,,,,,,,,,,,::U::,,,,,,,,,,,,,,,,,,,,,GC",
+    ",,,,,,,,,,,,:::::,,,,,,,,,,,,,,,,,,,,,GC",
+    ",,,,,,,,,,,,,::::,,,,,,,,,,,,,,,,,,,,,CC",
+    ",,,,Y,,,,,,,n,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,,,,XMMMM,,,,,,,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    ",,,,,,,,,,Y,,,,,,,,,,,,,,,,,,,,,,J,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,Y,,,,,,,,,,,,,,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
+    "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC"
+  ],
+  "npcs": [
+    {"id": "townsman", "char": "townsman", "x": 9, "y": 6, "dir": "down", "talk": [{"if": "visionDone", "script": "townsman_after"}, {"script": "townsman"}]},
+    {"id": "townswoman", "char": "townswoman", "x": 13, "y": 10, "dir": "up", "talk": [{"if": "errand", "unless": "gotWater", "script": "woman_hint"}, {"script": "woman"}]},
+    {"id": "merchant", "char": "merchant", "x": 25, "y": 4, "dir": "down", "talk": [{"if": "visionDone", "script": "merchant_mock"}, {"script": "merchant"}]},
+    {"id": "elder", "char": "elder", "x": 13, "y": 12, "dir": "left", "talk": [{"script": "elder"}]},
+    {"id": "guard", "char": "guard", "x": 37, "y": 9, "dir": "left", "talk": [{"script": "guard"}]},
+    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "down", "if": "visionDone", "talk": [{"script": "lehi_preach"}]}
+  ],
+  "objects": [
+    {"x": 14, "y": 9, "script": "well"},
+    {"x": 11, "y": 2, "script": "door_shut"},
+    {"x": 18, "y": 2, "script": "door_shut"},
+    {"x": 28, "y": 2, "script": "door_shut"},
+    {"x": 38, "y": 9, "script": "gate"},
+    {"x": 38, "y": 10, "script": "gate"}
+  ],
+  "exits": [
+    {"x": 6, "y": 2, "to": "lehi_house", "tx": 9, "ty": 13, "dir": "up"}
+  ]
+}

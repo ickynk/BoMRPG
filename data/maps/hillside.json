@@ -1,0 +1,24 @@
+{
+  "_help": "Outside the city walls, where Lehi prays (1 Nephi 1:5-6). Only used in a cutscene.",
+  "name": "Outside Jerusalem",
+  "rows": [
+    "ggyggggggggggggggygg",
+    "gggg**gggggggggg*ggg",
+    "gyggggggggKggggggggg",
+    "ggggggggg:::ggggg*gg",
+    "gggggggg:::::ggggggg",
+    "g*gggggg::=::ggggygg",
+    "gggggggggg=ggggggggg",
+    "ggggyggggg=gggggg*gg",
+    "gggggggggg=ggggggggg",
+    "gg*ggggggg=gggyggggg",
+    "gggggggggg=ggggggggg",
+    "ggggggggg:=:gggggggg",
+    "CCCCCCCCCCGCCCCCCCCC",
+    "CCCCCCCCCCGCCCCCCCCC",
+    "                    "
+  ],
+  "npcs": [],
+  "objects": [],
+  "exits": []
+}
