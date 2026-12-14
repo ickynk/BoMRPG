@@ -1,5 +1,7 @@
 // Lehi's vision (1 Nephi 1:8-15), drawn over the world.
 // Out of reverence, God, the One descending, the twelve and the angels are shown only as light.
+import { Audio } from '../systems/Audio.js';
+
 const ADD = () => Phaser.BlendModes.ADD;
 
 export class VisionScene extends Phaser.Scene {
@@ -40,6 +42,7 @@ export class VisionScene extends Phaser.Scene {
     if (!this.layer) return;
 
     if (name === 'heavens') {
+      Audio.sfx('vision');
       // The heavens open: light pours down from above.
       const rays = this.add.graphics().setBlendMode(ADD()).setAlpha(0);
       rays.fillStyle(0xfff2c0, 0.05);

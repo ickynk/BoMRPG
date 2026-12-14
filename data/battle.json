@@ -1,8 +1,8 @@
 {
-  "_help": "Battle numbers. Change these to make fights easier or harder. hp = Endurance (health), fp = Faith (skill points), str = Strength, spi = Spirit (defense and healing), spd = Speed (how fast the Readiness gauge fills).",
+  "_help": "Battle numbers. 'learn' lists story skills and the flag that unlocks each one. Change these to make fights easier or harder. hp = Endurance (health), fp = Faith (skill points), str = Strength, spi = Spirit (defense and healing), spd = Speed (how fast the Readiness gauge fills).",
   "order": ["nephi", "sam", "laman", "lemuel"],
   "party": {
-    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"] },
+    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"], "learn": { "pray": "learnedPray", "goanddo": "learnedGoAndDo" } },
     "sam":    { "name": "Sam",    "hp": 56, "fp": 26, "str": 9,  "spi": 13, "spd": 9,  "skills": ["mend"] },
     "laman":  { "name": "Laman",  "hp": 76, "fp": 10, "str": 15, "spi": 6,  "spd": 8,  "skills": ["heavy"] },
     "lemuel": { "name": "Lemuel", "hp": 60, "fp": 10, "str": 11, "spi": 6,  "spd": 13, "skills": ["twin"] }
@@ -11,7 +11,9 @@
     "encourage": { "name": "Encourage",   "fp": 5, "target": "none",  "desc": "Calms Laman and Lemuel (lowers Murmur) and lifts the party's Spirit." },
     "mend":      { "name": "Mend",        "fp": 6, "target": "ally",  "desc": "Heals one family member." },
     "heavy":     { "name": "Heavy Blow",  "fp": 4, "target": "enemy", "power": 1.6, "desc": "A slow, strong hit." },
-    "twin":      { "name": "Twin Strike", "fp": 4, "target": "enemy", "power": 0.75, "hits": 2, "desc": "Two quick hits." }
+    "twin":      { "name": "Twin Strike", "fp": 4, "target": "enemy", "power": 0.75, "hits": 2, "desc": "Two quick hits." },
+    "pray":      { "name": "Pray",        "fp": 0, "target": "none",  "faith": 8, "murmur": 15, "desc": "Restores 8 Faith to everyone and calms Laman and Lemuel a little. Learned in 1 Nephi 2:16." },
+    "goanddo":   { "name": "Go and Do",   "fp": 6, "target": "none",  "oncePerBattle": true, "desc": "Nephi's Readiness fills again at once, so he acts twice. Once per battle. From 1 Nephi 3:7." }
   },
   "items": {
     "bread": { "name": "Bread",     "hp": 35, "desc": "Heals 35 health." },

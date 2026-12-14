@@ -1,10 +1,11 @@
 {
-  "_help": "The valley of Lemuel, by the river Laman (1 Nephi 2:6-10). The altar appears once Lehi builds it.",
+  "_help": "The valley of Lemuel, by the river Laman (1 Nephi 2:6-10). The altar appears once Lehi builds it. The big rock in the northwest corner (x 3, y 2) is where Nephi prays (1 Nephi 2:16-19).",
   "name": "The valley of Lemuel",
+  "music": "camp",
   "rows": [
     "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~",
     "kssssssssssssssssssssggg~~~~~~",
-    "kssssssssssssssssshsPggg~~~~~~",
+    "kssksssssssssssssshsPggg~~~~~~",
     "kssshssssssssssssssssggg~~~~~~",
     "kssssssss12ssssssssssggg~~~~~~",
     "kssssssss34ssssssssssggg~~~~~~",
@@ -28,16 +29,18 @@
     {"if": "altarBuilt", "x": 16, "y": 5, "ch": "A"}
   ],
   "onEnter": [
-    {"unless": "arrivedValley", "script": "arrive_valley"}
+    {"unless": "arrivedValley", "script": "arrive_valley"},
+    {"if": "arrivedValley", "unless": ["beat7Hint", "softenedHeart"], "script": "beat7_hint"}
   ],
   "npcs": [
-    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "up", "talk": [{"script": "lehi_camp"}]},
+    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "up", "talk": [{"if": "lordSpoke", "unless": "goAndDo", "script": "lehi_charge"}, {"if": "goAndDo", "script": "lehi_after_charge"}, {"script": "lehi_camp"}]},
     {"id": "sariah", "char": "sariah", "x": 11, "y": 7, "dir": "down", "talk": [{"script": "sariah_camp"}]},
-    {"id": "sam", "char": "sam", "x": 8, "y": 9, "dir": "right", "talk": [{"script": "sam_camp"}]},
-    {"id": "laman", "char": "laman", "x": 19, "y": 11, "dir": "left", "talk": [{"script": "laman_camp"}]},
-    {"id": "lemuel", "char": "lemuel", "x": 20, "y": 12, "dir": "left", "talk": [{"script": "lemuel_camp"}]}
+    {"id": "sam", "char": "sam", "x": 8, "y": 9, "dir": "right", "talk": [{"if": "softenedHeart", "unless": "toldSam", "script": "sam_believes"}, {"script": "sam_camp"}]},
+    {"id": "laman", "char": "laman", "x": 19, "y": 11, "dir": "left", "talk": [{"if": "toldSam", "unless": "brothersRefused", "script": "brothers_refuse"}, {"script": "laman_camp"}]},
+    {"id": "lemuel", "char": "lemuel", "x": 20, "y": 12, "dir": "left", "talk": [{"if": "toldSam", "unless": "brothersRefused", "script": "brothers_refuse"}, {"script": "lemuel_camp"}]}
   ],
   "objects": [
+    {"x": 3, "y": 2, "if": "arrivedValley", "script": "prayer_place"},
     {"x": 10, "y": 5, "script": "rest_tent"},
     {"x": 9, "y": 5, "script": "rest_tent"},
     {"x": 12, "y": 8, "script": "campfire"},

@@ -452,6 +452,55 @@ def spring(rng):
     return im
 
 
+def cliff(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 31, 26], fill=(150, 128, 100))
+    for _ in range(5):
+        x, y = rng.randint(0, 26), rng.randint(0, 22)
+        d.line([(x, y), (x + rng.randint(3, 8), y + rng.randint(-2, 2))], fill=(120, 100, 78))
+    d.line([(0, 26), (31, 26)], fill=OUT)
+    return im
+
+
+def cave_mouth(rng):
+    im = cliff(rng)
+    d = ImageDraw.Draw(im)
+    d.pieslice([4, 6, 28, 46], 180, 360, fill=(28, 22, 20), outline=OUT)
+    d.rectangle([4, 26, 28, 31], fill=(28, 22, 20))
+    return im
+
+
+def field(rng):
+    im = tile()
+    noise(im, (176, 160, 90), 6, rng)
+    d = ImageDraw.Draw(im)
+    for y in (4, 12, 20, 28):
+        d.line([(0, y), (31, y)], fill=(140, 120, 60))
+        for x in range(1, 32, 4):
+            d.line([(x, y - 3), (x, y)], fill=(210, 190, 110))
+    return im
+
+
+def marble(rng):
+    im = tile()
+    for y in range(2):
+        for x in range(2):
+            c = (222, 214, 198) if (x + y) % 2 == 0 else (180, 168, 150)
+            ImageDraw.Draw(im).rectangle([x * 16, y * 16, x * 16 + 15, y * 16 + 15], fill=c)
+    return im
+
+
+def pillar(rng):
+    im = marble(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([8, 0, 23, 29], fill=(232, 226, 210), outline=OUT)
+    d.line([(12, 2), (12, 27)], fill=(200, 192, 176))
+    d.line([(19, 2), (19, 27)], fill=(200, 192, 176))
+    d.rectangle([5, 26, 26, 31], fill=(210, 200, 182), outline=OUT)
+    return im
+
+
 TILES = [
     # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
     ("void", void),                      # 0
@@ -502,6 +551,11 @@ TILES = [
     ("spring", spring),                  # 45
     ("tent_bl", lambda r: tent_part(r, "bl")),  # 46
     ("tent_br", lambda r: tent_part(r, "br")),  # 47
+    ("cliff", cliff),                    # 48
+    ("cave_mouth", cave_mouth),          # 49
+    ("field", field),                    # 50
+    ("marble", marble),                  # 51
+    ("pillar", pillar),                  # 52
 ]
 
 
@@ -534,6 +588,7 @@ TOWNSFOLK = {
     "merchant": {ROBE: (60, 120, 120), HAIR: (60, 40, 25), BELT: (200, 170, 90)},
     "elder": {ROBE: (230, 224, 208), HAIR: (216, 216, 216), BELT: (140, 106, 70)},
     "guard": {ROBE: (90, 90, 100), HAIR: (30, 25, 25), BELT: (150, 60, 50)},
+    "servant": {ROBE: (120, 40, 40), HAIR: (30, 25, 25), BELT: (60, 50, 45)},
 }
 
 
@@ -621,10 +676,46 @@ def make_enemies():
         sheet.paste(frame, (i * 64, 0))
     sheet.save(os.path.join(out_dir, "robber.png"))
 
+    # Laban's servant: the robber recolored in Laban's dark red.
+    im = sheet.copy()
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a == 255 and (r, g, b) == (70, 60, 55):
+                px[x, y] = (120, 40, 40, 255)
+            elif a == 255 and (r, g, b) == (150, 40, 40):
+                px[x, y] = (60, 50, 45, 255)
+    im.save(os.path.join(out_dir, "servant.png"))
+
+
+# ---------- the tempter (Temptation battles, symbolic) ----------
+# A dark robed figure whose face is always hidden in the hood. 64 x 96, one frame.
+
+def make_tempter():
+    im = Image.new("RGBA", (64, 96), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    robe, edge, fold = (34, 22, 40), (88, 64, 104), (22, 14, 28)
+    # robe, wide at the hem, ragged bottom edge
+    hem = [(8, 92), (14, 88), (20, 93), (27, 88), (33, 94), (39, 88), (45, 93), (51, 88), (56, 92)]
+    d.polygon([(22, 30), (42, 30), (50, 60), (56, 92)] + hem[::-1][1:-1] + [(8, 92), (14, 60)], fill=robe, outline=edge)
+    for x0, x1 in ((26, 20), (32, 32), (38, 44)):
+        d.line([(x0, 40), (x1, 88)], fill=fold)
+    # sleeves, hands hidden
+    d.polygon([(22, 34), (12, 58), (20, 62), (27, 44)], fill=robe, outline=edge)
+    d.polygon([(42, 34), (52, 58), (44, 62), (37, 44)], fill=robe, outline=edge)
+    # hood
+    d.polygon([(32, 4), (46, 14), (48, 32), (40, 38), (24, 38), (16, 32), (18, 14)], fill=robe, outline=edge)
+    # the opening of the hood: only darkness, no face
+    d.ellipse([23, 14, 41, 36], fill=(4, 2, 6))
+    d.arc([22, 13, 42, 37], 200, 340, fill=edge)
+    im.save(os.path.join(ROOT, "assets/enemies/tempter.png"))
+
 
 if __name__ == "__main__":
     make_tileset()
     make_townsfolk()
     make_fx()
     make_enemies()
+    make_tempter()
     print("Done. Wrote tileset, townsfolk sprites and fx images.")

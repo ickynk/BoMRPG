@@ -43,7 +43,8 @@ export const State = {
       name: base.name, lv,
       maxHp: Math.round(base.hp * g), maxFp: Math.round(base.fp * g),
       str: Math.round(base.str * g), spi: Math.round(base.spi * g), spd: Math.round(base.spd * g),
-      skills: base.skills || [],
+      // Story skills are added once their flag is set (for example Pray after the first Temptation battle).
+      skills: [...(base.skills || []), ...Object.entries(base.learn || {}).filter(([, f]) => this.has(f)).map(([k]) => k)],
     };
   },
 

@@ -63,6 +63,8 @@ A script is a list of steps that run in order:
 | `{ "vision": "start" }` ... `"end"` | Lehi's vision steps (see `src/scenes/VisionScene.js`) |
 | `{ "save": true }` | Saves the game |
 | `{ "if": "flagA", "unless": "flagB", "then": [...], "else": [...] }` | Does different steps depending on flags |
+| `{ "temptation": "softened" }` | Starts a Temptation battle from `data/temptation.json` (always ends in Nephi's favor) |
+| `{ "effect": "light" }` / `{ "effect": "lightEnd" }` | A soft light from above on Nephi (add `"who": "lehi"` for someone else) |
 | `{ "battle": "wolfpack" }` | Starts a battle with a group from `data/battle.json` (add `"tutorial": true` for tips) |
 | `{ "run": "pack_check" }` | Runs another script, then carries on |
 | `{ "tile": "A", "x": 16, "y": 5 }` | Changes one map tile (here: an altar appears) |
@@ -70,6 +72,8 @@ A script is a list of steps that run in order:
 | `{ "heal": true }` | Restores everyone's Health and Faith |
 | `{ "item": "bread", "count": 2 }` | Gives items |
 | `{ "endSlice": true, "title": "...", "text": "..." }` | Shows an end-of-part card |
+| `{ "music": "sacred" }` / `{ "music": "map" }` / `{ "music": "none" }` | Changes the music (see docs/AUDIO.md) |
+| `{ "sfx": "item" }` | Plays a sound effect |
 
 ## 4. Who says what, and when
 
@@ -110,6 +114,20 @@ Open `data/battle.json`:
   `encounters.groups` list.
 - `murmur`: how fast Laman and Lemuel's Murmur rises and falls, and the lines they say.
 - `levels`: experience needed per level and how much stats grow (`0.08` = 8% per level).
+- `learn` (under a party member): story skills and the flag that unlocks each, for example
+  `"pray": "learnedPray"`. The Temptation battle sets that flag when Nephi wins.
+
+**Temptation battles** live in `data/temptation.json`. Each one has an `intro`, a `note`
+(shown to say it is symbolic), a list of `rounds`, and a `final` choice. In each round the
+darkness says a `whisper` and you get three `answers`:
+- `"strong"`: a truth that answers the whisper best. Drives the darkness back the most.
+- `"truth"`: true, but weaker. Drives it back a little, and one dart gets through.
+- `"doubt"`: Nephi wavers. Three darts get through, and the whisper comes back later.
+
+`settings` holds the numbers (hearts, how far each answer pushes the darkness back, and
+`floor`, how low the darkness can go before the final choice). Keep whispers marked
+`"Echoes ..."` so it's clear they are not scripture, and quote any `ref` without
+"See" or "Echoes" word for word.
 
 Enemy pictures are in `assets/enemies/` (128 x 64: idle frame, then hurt frame, facing right).
 

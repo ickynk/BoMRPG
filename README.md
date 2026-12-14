@@ -37,6 +37,14 @@ Choose **Continue** on the title screen to pick up where you left off.
 9. The valley of Lemuel: the altar, the river and the valley (2:5–10), and Laman and Lemuel
    murmuring (2:11–14). Rest at the tent to heal and save.
 
+**Part 3: Nephi's heart is softened (1 Nephi 2:15 to 3:8)**
+10. Nephi goes to the big rock in the northwest corner of the valley to pray. His first
+    **Temptation battle** (symbolic), then the Lord softens his heart (2:16). He learns *Pray*.
+11. Tell Sam (he believes, 2:17), then Laman and Lemuel (they won't listen, 2:18).
+12. Pray for them at the rock: the Lord speaks to Nephi (2:19–24), shown only as light.
+13. Go to Lehi: the dream and the charge to get the brass plates (3:1–6), a second
+    Temptation battle, and "I will go and do" (3:7–8). Nephi learns *Go and Do*.
+
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or
   **Defend**. Gauges pause while you choose, so nobody is rushed.
@@ -46,6 +54,14 @@ Choose **Continue** on the title screen to pick up where you left off.
   it's high they may refuse to act (the screen dims and they speak a line based on
   1 Nephi 2:11–13), and the family's Spirit drops. Encourage and winning lower it.
 - Losing never ends the game: the family rests and recovers.
+- **Temptation battles** (symbolic): Nephi alone against a dark robed figure (its face always hidden; art in `assets/enemies/tempter.png`, 64 x 96) at the key faith
+  decisions. The darkness whispers doubts taken from the brothers' complaints in the text,
+  and you choose how Nephi answers. Strong, true answers drive it back; doubts let its
+  "fiery darts" through (1 Nephi 15:24) and the whisper comes back. Only the final choice
+  (praying, or "I will go and do") drives it away. There is no losing. The words are all in
+  `data/temptation.json`.
+- Story skills: *Pray* (free; restores everyone's Faith and calms the brothers a little) and
+  *Go and Do* (Nephi acts twice, once per battle).
 - **Battle test** on the title screen jumps straight into a random fight (it doesn't change your save).
 - All the numbers are in `data/battle.json`, so fights can be made easier or harder.
 
@@ -60,12 +76,15 @@ with a short family discussion question.
 | `data/` | Story text, maps, characters and journal, as plain JSON files you can edit |
 | `assets/characters/` | Character sprites. Draw over these to add your own art |
 | `assets/tiles/` | Map tiles (`tileset_guide.png` shows each tile's number) |
+| `assets/audio/` | Music and sound effects (placeholders; see `docs/AUDIO.md`) |
 | `lib/` | Phaser 4.3.0 (MIT license), included so no install is needed |
-| `tools/make_art.py` | Makes the placeholder tiles and townspeople |
+| `tools/make_art.py` | Makes the placeholder tiles, townspeople and enemies |
+| `tools/make_audio.py` | Makes the placeholder music and sound effects |
 | `docs/` | Step-by-step guides |
 
 ## Guides
 - [docs/PUBLISH.md](docs/PUBLISH.md): turn on the GitHub Pages link, and play on your own PC.
 - [docs/EDITING.md](docs/EDITING.md): change dialogue, swap in your own art, edit maps.
+- [docs/AUDIO.md](docs/AUDIO.md): add your own music and sound effects (OGG recommended).
 
 Scripture text: The Book of Mormon, 1 Nephi 1. Everything else (names aside) is original.

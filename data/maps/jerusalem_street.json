@@ -1,6 +1,7 @@
 {
   "_help": "A street in Jerusalem near Lehi's house. Townspeople and their lines are flavor (not in the scripture text) unless a script gives a verse reference.",
   "name": "Jerusalem",
+  "music": "city",
   "rows": [
     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",

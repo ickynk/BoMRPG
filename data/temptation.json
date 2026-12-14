@@ -1,0 +1,196 @@
+{
+  "_help": "Temptation battles: Nephi alone against the adversary, at the key faith decisions. These are SYMBOLIC: Satan does not appear in 1 Nephi 1-5. Each whisper echoes a doubt from the text (shown in 'ref'). Nephi answers with a truth he knows. 'strong' answers drive the darkness back the most, 'truth' answers a little, and 'doubt' answers let the darts through (the whisper comes back later). After every whisper is answered, or if Nephi's heart gives out, the 'final' choice appears. There is no losing. Lines with a 'ref' that does not start with 'Echoes' or 'See' are quoted word for word.",
+  "settings": {
+    "heart": 5,
+    "strong": 26,
+    "truth": 12,
+    "doubt": -10,
+    "floor": 18
+  },
+  "battles": {
+    "softened": {
+      "title": "Temptation: a visionary man",
+      "intro": "Nephi goes alone to pray. A cold darkness gathers, and the same doubts his brothers spoke come back to him as whispers.",
+      "note": "Symbolic. Satan is not named in 1 Nephi 2. Compare Matthew 4:1-11 and the \"fiery darts of the adversary\" (1 Nephi 15:24).",
+      "rounds": [
+        {
+          "whisper": "Your father is a visionary man. These are the foolish imaginations of his heart.",
+          "ref": "Echoes 1 Nephi 2:11",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "Father saw a pillar of fire, and he read from a book in a vision.",
+              "ref": "See 1 Nephi 1:6, 11"
+            },
+            {
+              "kind": "truth",
+              "text": "Father has taught me all my days. He is a good man.",
+              "ref": "See 1 Nephi 1:1"
+            },
+            {
+              "kind": "doubt",
+              "text": "Maybe Laman is right about him."
+            }
+          ]
+        },
+        {
+          "whisper": "He has led you out of Jerusalem to perish in the wilderness.",
+          "ref": "Echoes 1 Nephi 2:11",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "The Lord warned Father in a dream. The people sought to take away his life.",
+              "ref": "See 1 Nephi 2:1-2"
+            },
+            {
+              "kind": "truth",
+              "text": "We have tents and food. We are not perishing.",
+              "ref": "See 1 Nephi 2:4"
+            },
+            {
+              "kind": "doubt",
+              "text": "We should turn back while we still can."
+            }
+          ]
+        },
+        {
+          "whisper": "You left the land of your inheritance, and your gold, and your silver, and your precious things.",
+          "ref": "Echoes 1 Nephi 2:11",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "Father was obedient unto the word of the Lord. He took nothing but his family and provisions.",
+              "ref": "See 1 Nephi 2:3-4"
+            },
+            {
+              "kind": "truth",
+              "text": "Our family is together. That matters more than gold.",
+              "ref": "See 1 Nephi 2:4"
+            },
+            {
+              "kind": "doubt",
+              "text": "I miss our house and our riches."
+            }
+          ]
+        },
+        {
+          "whisper": "Jerusalem, that great city, can never be destroyed.",
+          "ref": "Echoes 1 Nephi 2:13",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "Father read it in the book: Jerusalem should be destroyed.",
+              "ref": "See 1 Nephi 1:13"
+            },
+            {
+              "kind": "truth",
+              "text": "Many prophets warned that the people must repent.",
+              "ref": "See 1 Nephi 1:4"
+            },
+            {
+              "kind": "doubt",
+              "text": "Perhaps the prophets were wrong."
+            }
+          ]
+        }
+      ],
+      "final": {
+        "whisper": "You are exceedingly young. How could you ever know these things for yourself?",
+        "ref": "Echoes 1 Nephi 2:16",
+        "answer": {
+          "label": "Cry unto the Lord",
+          "text": "I have great desires to know the mysteries of God. I will cry unto the Lord.",
+          "ref": "See 1 Nephi 2:16"
+        },
+        "alone": {
+          "label": "Answer alone",
+          "text": "Nephi searches for more words of his own, but they are not enough. The darkness waits."
+        }
+      },
+      "victory": "The darkness flees. Nephi learned Pray.",
+      "learn": "learnedPray"
+    },
+    "hard_thing": {
+      "title": "Temptation: a hard thing",
+      "intro": "Laman and Lemuel have refused. As Nephi stands before his father, the whispers come again.",
+      "note": "Symbolic. Satan is not named in 1 Nephi 3. The whispers echo the brothers' murmuring in 1 Nephi 3:5.",
+      "rounds": [
+        {
+          "whisper": "It is a hard thing your father requires of you.",
+          "ref": "Echoes 1 Nephi 3:5",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "Father has not required it. It is a commandment of the Lord.",
+              "ref": "See 1 Nephi 3:5"
+            },
+            {
+              "kind": "truth",
+              "text": "Father has been right before. He saw that Jerusalem sought his life.",
+              "ref": "See 1 Nephi 1:20"
+            },
+            {
+              "kind": "doubt",
+              "text": "It is too hard. Someone else should go."
+            }
+          ]
+        },
+        {
+          "whisper": "The people of Jerusalem sought your father's life. They will seek yours.",
+          "ref": "Echoes 1 Nephi 1:20",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "The tender mercies of the Lord are over all those whom he hath chosen, because of their faith, to make them mighty even unto the power of deliverance.",
+              "ref": "1 Nephi 1:20"
+            },
+            {
+              "kind": "truth",
+              "text": "We will go carefully, and we will go together.",
+              "ref": ""
+            },
+            {
+              "kind": "doubt",
+              "text": "Let Laman and Lemuel go without me."
+            }
+          ]
+        },
+        {
+          "whisper": "You are the youngest. Let your elder brothers decide.",
+          "ref": "Echoes 1 Nephi 3:5",
+          "answers": [
+            {
+              "kind": "strong",
+              "text": "Father said I would be favored of the Lord, because I have not murmured.",
+              "ref": "See 1 Nephi 3:6"
+            },
+            {
+              "kind": "truth",
+              "text": "The Lord has already spoken to me. I believe Father's words.",
+              "ref": "See 1 Nephi 2:16, 19"
+            },
+            {
+              "kind": "doubt",
+              "text": "My brothers are older. They know better."
+            }
+          ]
+        }
+      ],
+      "final": {
+        "whisper": "There is no way to do it. Laban will never give up the record.",
+        "ref": "Echoes 1 Nephi 3:5",
+        "answer": {
+          "label": "Go and Do",
+          "text": "I will go and do the things which the Lord hath commanded, for I know that the Lord giveth no commandments unto the children of men, save he shall prepare a way for them that they may accomplish the thing which he commandeth them.",
+          "ref": "1 Nephi 3:7"
+        },
+        "alone": {
+          "label": "Wait and see",
+          "text": "Nephi hesitates. Waiting will not bring the plates any closer. The darkness waits."
+        }
+      },
+      "victory": "The darkness flees. Nephi learned Go and Do.",
+      "learn": "learnedGoAndDo"
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import { Controls } from '../systems/Controls.js';
 import { State } from '../systems/State.js';
 import { DIRS } from './BootScene.js';
+import { Audio } from '../systems/Audio.js';
 
 const TILE = 32;
 const SPEED = 110;       // player walk speed (pixels per second, before 2x zoom)
@@ -26,6 +27,7 @@ export class WorldScene extends Phaser.Scene {
     this.mapObjects = [];
     this.busy = false;
     this.lockUntil = 0;
+    this.musicOverride = false; // true while a script has chosen the music
 
     this.player = this.makeActor('player', 'nephi', 0, 0, 'down');
     this.player.body.moves = true;
@@ -45,6 +47,8 @@ export class WorldScene extends Phaser.Scene {
       this.ui.fade('in', 600);
     } else {
       State.reset();
+      this.musicOverride = true; // the intro picks its own music
+      this.overrideMusic = 'sacred';
       this.loadMap('lehi_house', 6, 7, 'right');
       this.runScript('intro');
     }
@@ -108,6 +112,7 @@ export class WorldScene extends Phaser.Scene {
     State.map = id;
     State.pos = { x: tx, y: ty, dir };
     this.ui && this.ui.showMapName && this.ui.showMapName(m.name);
+    if (!this.musicOverride) Audio.playMusic(m.music || 'none');
     this.walked = 0;
     this.nextEncounter = this.rollEncounter();
     if (this.ui && this.ui.setTint) this.ui.setTint(m.tint || 'none');
@@ -147,6 +152,8 @@ export class WorldScene extends Phaser.Scene {
     State.ensureParty(B);
     this.player.setVelocity(0, 0);
     this.player.anims.stop();
+    Audio.sfx('encounter');
+    Audio.playMusic('battle', 300);
     this.cameras.main.flash(250, 255, 255, 255);
     this.cameras.main.shake(300, 0.006);
     await new Promise((r) => this.time.delayedCall(450, r));
@@ -157,6 +164,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.scene.resume();
     this.scene.setVisible(true, 'UI');
+    Audio.playMusic(this.musicOverride ? this.overrideMusic : (this.mapData.music || 'none'));
     this.walked = 0;
     this.nextEncounter = this.rollEncounter();
     if (!result.won) {
@@ -167,6 +175,24 @@ export class WorldScene extends Phaser.Scene {
     }
     State.save();
     return result;
+  }
+
+  // A Temptation battle (data/temptation.json). It always ends in Nephi's favor.
+  async startTemptation(id) {
+    this.player.setVelocity(0, 0);
+    this.player.anims.stop();
+    Audio.sfx('whisper');
+    await this.ui.fade('out', 900);
+    await new Promise((resolve) => {
+      this.scene.setVisible(false, 'UI');
+      this.scene.pause();
+      this.scene.launch('Temptation', { id, onDone: resolve });
+    });
+    this.scene.resume();
+    this.scene.setVisible(true, 'UI');
+    Audio.playMusic(this.musicOverride ? this.overrideMusic : (this.mapData.music || 'none'));
+    await this.ui.fade('in', 700);
+    State.save();
   }
 
   // ---------- characters ----------
@@ -349,6 +375,8 @@ export class WorldScene extends Phaser.Scene {
     } else if (c.battle) {
       const res = await this.startBattle(c.battle, { tutorial: c.tutorial });
       if (res.won && c.ifWon) for (const s of c.ifWon) await this.runStep(s);
+    } else if (c.temptation) {
+      await this.startTemptation(c.temptation);
     } else if (c.tile) {
       this.setTile(c.x, c.y, c.tile);
     } else if (c.run) {
@@ -361,7 +389,12 @@ export class WorldScene extends Phaser.Scene {
       State.ensureParty(this.cache.json.get('battle'));
       State.items[c.item] = (State.items[c.item] || 0) + (c.count || 1);
     } else if (c.music) {
-      // reserved for later: music
+      // "map" goes back to the map's own music; anything else overrides it.
+      this.musicOverride = c.music !== 'map';
+      this.overrideMusic = c.music;
+      Audio.playMusic(c.music === 'map' ? (this.mapData.music || 'none') : c.music);
+    } else if (c.sfx) {
+      Audio.sfx(c.sfx);
     } else {
       console.warn('Unknown script step', c);
     }
@@ -389,6 +422,7 @@ export class WorldScene extends Phaser.Scene {
       }).setDepth(5002);
       this.fx = [col, core, emitter];
       this.cameras.main.flash(500, 255, 220, 150);
+      Audio.sfx('pillar');
       this.tweens.add({ targets: [col, core], alpha: 0.9, duration: 700 });
       this.tweens.add({ targets: col, scaleX: 1.4, duration: 300, yoyo: true, repeat: -1 });
     } else if (c.effect === 'pillarEnd') {
@@ -397,6 +431,23 @@ export class WorldScene extends Phaser.Scene {
       fx.forEach((o) => { if (o.stop) o.stop(); });
       await new Promise((r) => this.tweens.add({ targets: fx.filter((o) => !o.stop), alpha: 0, duration: 900, onComplete: r }));
       this.time.delayedCall(1200, () => fx.forEach((o) => o.destroy()));
+    } else if (c.effect === 'light') {
+      // A soft light from above on someone (shown only as light).
+      const a = c.who ? this.actors[c.who] : this.player;
+      const g = this.add.image(a.x, a.y - 60, 'glow').setOrigin(0.5, 0.5).setScale(0.8, 4).setTint(0xfff2c0).setAlpha(0)
+        .setBlendMode(Phaser.BlendModes.ADD).setDepth(5000);
+      const halo = this.add.image(a.x, a.y - 20, 'glow').setScale(1.2).setTint(0xfff8e0).setAlpha(0)
+        .setBlendMode(Phaser.BlendModes.ADD).setDepth(5001);
+      this.fx = [g, halo];
+      Audio.sfx('vision');
+      this.tweens.add({ targets: [g, halo], alpha: 0.8, duration: 1200 });
+      this.tweens.add({ targets: halo, scale: 1.5, duration: 1400, yoyo: true, repeat: -1 });
+      await new Promise((r) => this.time.delayedCall(1200, r));
+    } else if (c.effect === 'lightEnd') {
+      const fx = this.fx || [];
+      this.fx = null;
+      await new Promise((r) => this.tweens.add({ targets: fx, alpha: 0, duration: 900, onComplete: r }));
+      fx.forEach((o) => o.destroy());
     } else if (c.effect === 'tremble') {
       const a = this.actors[c.who];
       if (!a) return;
@@ -492,6 +543,7 @@ export class WorldScene extends Phaser.Scene {
     const t = this.feetTile();
     for (const e of this.mapData.exits || []) {
       if (e.x === t.x && e.y === t.y && State.check(e)) {
+        if (e.sfx !== 'none') Audio.sfx(e.sfx || 'door');
         this.runScript([
           { fade: 'out', ms: 250 },
           { goto: e.to, x: e.tx, y: e.ty, dir: e.dir },

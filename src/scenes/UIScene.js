@@ -2,6 +2,8 @@
 import { Controls } from '../systems/Controls.js';
 import { State } from '../systems/State.js';
 import { FONT } from './TitleScene.js';
+import { Audio } from '../systems/Audio.js';
+import { openSettings } from '../systems/SettingsPanel.js';
 
 const MOODS = { calm: 0, happy: 1, worried: 2 };
 const TYPE_SPEED = 45; // letters per second
@@ -34,7 +36,7 @@ export class UIScene extends Phaser.Scene {
 
     this.events.once('shutdown', () => {
       this.ready = false;
-      this.box = null; this.overlay = null; this.menu = null; this.journal = null; this.banner = null;
+      this.box = null; this.overlay = null; this.menu = null; this.journal = null; this.banner = null; this.settingsPanel = null;
     });
     this.ready = true;
     this.game.events.emit('ui-ready');
@@ -181,6 +183,7 @@ export class UIScene extends Phaser.Scene {
     if (this.time.now - b.openedAt < 180) return; // ignore the key press that opened the box
     if (s.confirm || s.cancel) {
       if (!done) { b.shown = full.length; b.body.setText(full); return; }
+      Audio.sfx('text_next');
       if (b.page < b.pages.length - 1) { b.page++; b.shown = 0; b.body.setText(''); return; }
       b.parts.forEach((p) => p.destroy());
       this.box = null;
@@ -191,28 +194,11 @@ export class UIScene extends Phaser.Scene {
   // ---------- journal ----------
   journalAdded(id) {
     const e = this.journalData.find((j) => j.id === id);
-    this.chime();
+    Audio.sfx('journal');
     const t = this.add.text(this.W / 2, -40, `New Scripture journal entry: ${e ? e.title : id}   (press J)`, {
       fontFamily: FONT, fontSize: '22px', color: '#3a2a16', backgroundColor: '#f3e6c4', padding: { x: 18, y: 10 },
     }).setOrigin(0.5, 0).setDepth(40);
     this.tweens.add({ targets: t, y: 16, duration: 400, ease: 'Back.Out', hold: 3200, yoyo: true, onComplete: () => t.destroy() });
-  }
-
-  chime() {
-    try {
-      const ctx = this.sound.context;
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      [660, 880, 1320].forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = f;
-        g.gain.setValueAtTime(0, now + i * 0.12);
-        g.gain.linearRampToValueAtTime(0.12, now + i * 0.12 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.9);
-        o.connect(g).connect(ctx.destination);
-        o.start(now + i * 0.12); o.stop(now + i * 0.12 + 1);
-      });
-    } catch (e) { /* no audio: fine */ }
   }
 
   openJournal() {
@@ -268,12 +254,12 @@ export class UIScene extends Phaser.Scene {
 
   updateJournal(s) {
     const j = this.journal;
-    if (s.cancel || s.journal) { j.parts.forEach((p) => p.destroy()); this.journal = null; this.overlay = this.menu ? 'menu' : null; return; }
+    if (s.cancel || s.journal) { Audio.sfx('cancel'); j.parts.forEach((p) => p.destroy()); this.journal = null; this.overlay = this.menu ? 'menu' : null; return; }
     if (!j.entries.length) return;
-    if (s.upPressed && j.index > 0) { j.index--; j.page = 0; j.show(); }
-    if (s.downPressed && j.index < j.entries.length - 1) { j.index++; j.page = 0; j.show(); }
-    if ((s.rightPressed || s.confirm) && j.page < j.pages.length - 1) { j.page++; j.show(); }
-    if (s.leftPressed && j.page > 0) { j.page--; j.show(); }
+    if (s.upPressed && j.index > 0) { j.index--; j.page = 0; j.show(); Audio.sfx('cursor'); }
+    if (s.downPressed && j.index < j.entries.length - 1) { j.index++; j.page = 0; j.show(); Audio.sfx('cursor'); }
+    if ((s.rightPressed || s.confirm) && j.page < j.pages.length - 1) { j.page++; j.show(); Audio.sfx('text_next'); }
+    if (s.leftPressed && j.page > 0) { j.page--; j.show(); Audio.sfx('text_next'); }
   }
 
   // ---------- pause menu ----------
@@ -283,6 +269,7 @@ export class UIScene extends Phaser.Scene {
       { label: 'Resume', act: () => this.closeMenu() },
       { label: 'Scripture journal', act: () => this.openJournal() },
       { label: 'Party', act: () => this.openParty() },
+      { label: 'Settings', act: () => { this.settingsPanel = openSettings(this, 60); this.overlay = 'settings'; } },
       { label: 'Controls', act: () => this.showTip('Arrows/WASD: walk.  Enter/Space: talk or continue.  J: journal.  Esc: menu.  Gamepad: stick, A, B, Y, Start.') },
       { label: 'Return to title', act: () => this.toTitle() },
     ];
@@ -316,8 +303,9 @@ export class UIScene extends Phaser.Scene {
       const mur = State.murmur[id] !== undefined ? `     Murmur ${State.murmur[id]}` : '';
       const line = `${st.name}   Lv ${st.lv}   Health ${p.hp}/${st.maxHp}   Faith ${p.fp}/${st.maxFp}
 `
-        + `Strength ${st.str}   Spirit ${st.spi}   Speed ${st.spd}   Next level: ${st.lv * B.levels.xpPerLevel - p.xp} exp${mur}`;
-      parts.push(this.add.text(180, 150 + i * 92, line, { fontFamily: FONT, fontSize: '21px', color: '#ffffff', lineSpacing: 8 }).setDepth(52));
+        + `Strength ${st.str}   Spirit ${st.spi}   Speed ${st.spd}   Next level: ${st.lv * B.levels.xpPerLevel - p.xp} exp${mur}\n`
+        + `Skills: ${st.skills.map((k) => B.skills[k].name).join(', ')}`;
+      parts.push(this.add.text(180, 140 + i * 104, line, { fontFamily: FONT, fontSize: '19px', color: '#ffffff', lineSpacing: 6 }).setDepth(52));
     });
     const items = Object.entries(B.items).map(([k, it]) => `${it.name} x${State.items[k] || 0}`).join('     ');
     parts.push(this.add.text(180, H - 130, 'Items:  ' + items, { fontFamily: FONT, fontSize: '21px', color: '#d9c08a' }).setDepth(52));
@@ -334,14 +322,15 @@ export class UIScene extends Phaser.Scene {
 
   updateMenu(s) {
     const m = this.menu;
-    if (s.cancel || s.menu) { this.closeMenu(); return; }
-    if (s.upPressed) { m.index = (m.index + m.items.length - 1) % m.items.length; m.show(); }
-    if (s.downPressed) { m.index = (m.index + 1) % m.items.length; m.show(); }
-    if (s.confirm) m.items[m.index].act();
+    if (s.cancel || s.menu) { Audio.sfx('cancel'); this.closeMenu(); return; }
+    if (s.upPressed) { m.index = (m.index + m.items.length - 1) % m.items.length; m.show(); Audio.sfx('cursor'); }
+    if (s.downPressed) { m.index = (m.index + 1) % m.items.length; m.show(); Audio.sfx('cursor'); }
+    if (s.confirm) { Audio.sfx('confirm'); m.items[m.index].act(); }
   }
 
   toTitle() {
     this.closeMenu();
+    if (this.settingsPanel) this.settingsPanel = null;
     this.scene.stop('World');
     this.scene.stop('Vision');
     this.scene.start('Title');
@@ -366,6 +355,10 @@ export class UIScene extends Phaser.Scene {
     const s = this.controls.update();
     if (this.overlay === 'journal') return this.updateJournal(s);
     if (this.overlay === 'menu') return this.updateMenu(s);
+    if (this.overlay === 'settings') {
+      if (this.settingsPanel.update(s)) { this.settingsPanel = null; this.overlay = this.menu ? 'menu' : null; }
+      return;
+    }
     if (this.overlay === 'party') {
       if (s.cancel || s.confirm || s.menu) {
         this.partyView.parts.forEach((p) => p.destroy());
@@ -386,7 +379,7 @@ export class UIScene extends Phaser.Scene {
 
     const w = this.world();
     const free = w && !w.busy;
-    if (free && s.journal) this.openJournal();
-    else if (free && s.menu) this.openMenu();
+    if (free && s.journal) { Audio.sfx('confirm'); this.openJournal(); }
+    else if (free && s.menu) { Audio.sfx('confirm'); this.openMenu(); }
   }
 }

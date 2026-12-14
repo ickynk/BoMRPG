@@ -1,6 +1,8 @@
 // Title screen: New game / Continue.
 import { Controls } from '../systems/Controls.js';
 import { State } from '../systems/State.js';
+import { Audio } from '../systems/Audio.js';
+import { openSettings } from '../systems/SettingsPanel.js';
 
 export const FONT = 'Georgia, "Times New Roman", serif';
 
@@ -35,6 +37,7 @@ export class TitleScene extends Phaser.Scene {
     if (State.hasSave()) this.options.push({ label: 'Continue', act: () => this.start(true) });
     this.options.push({ label: 'New game', act: () => this.start(false) });
     this.options.push({ label: 'Battle test', act: () => this.battleTest() });
+    this.options.push({ label: 'Settings', act: () => { this.settings = openSettings(this, 100); } });
     this.optionTexts = this.options.map((o, i) =>
       this.add.text(W / 2, 380 + i * 50, o.label, { fontFamily: FONT, fontSize: '32px', color: '#ffffff' }).setOrigin(0.5));
     this.cursor = this.add.text(0, 0, '▶', { fontFamily: FONT, fontSize: '24px', color: '#f1dca0' }).setOrigin(0.5);
@@ -44,7 +47,9 @@ export class TitleScene extends Phaser.Scene {
     this.add.text(W / 2, H - 40, 'Arrows / WASD: move     Enter / Space: talk     J: Scripture journal     Esc: menu     Gamepad works too',
       { fontFamily: FONT, fontSize: '16px', color: '#aab0c8' }).setOrigin(0.5);
 
-    this.input.on('pointerdown', () => this.options[this.index].act());
+    this.input.on('pointerdown', () => { if (!this.settings) this.options[this.index].act(); });
+    this.settings = null;
+    Audio.playMusic('title');
     this.cameras.main.fadeIn(600, 0, 0, 0);
   }
 
@@ -86,8 +91,9 @@ export class TitleScene extends Phaser.Scene {
 
   update() {
     const s = this.controls.update();
-    if (s.upPressed) { this.index = (this.index + this.options.length - 1) % this.options.length; this.refresh(); }
-    if (s.downPressed) { this.index = (this.index + 1) % this.options.length; this.refresh(); }
-    if (s.confirm) this.options[this.index].act();
+    if (this.settings) { if (this.settings.update(s)) this.settings = null; return; }
+    if (s.upPressed) { this.index = (this.index + this.options.length - 1) % this.options.length; this.refresh(); Audio.sfx('cursor'); }
+    if (s.downPressed) { this.index = (this.index + 1) % this.options.length; this.refresh(); Audio.sfx('cursor'); }
+    if (s.confirm && !this.starting) { Audio.sfx('confirm'); this.options[this.index].act(); }
   }
 }

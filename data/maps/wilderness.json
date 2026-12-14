@@ -1,6 +1,7 @@
 {
   "_help": "The wilderness south of Jerusalem, toward the Red Sea (1 Nephi 2:5). Wild beasts and road robbers are flavor (not in the text).",
   "name": "The wilderness",
+  "music": "wilderness",
   "rows": [
     "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
     "ksssPsssshksPssssssskssssssssssksssssssk",
@@ -40,8 +41,8 @@
     {"x": 19, "y": 11, "script": "spring"}
   ],
   "exits": [
-    {"x": 39, "y": 3, "to": "valley_camp", "tx": 1, "ty": 10, "dir": "right"},
-    {"x": 39, "y": 4, "to": "valley_camp", "tx": 1, "ty": 10, "dir": "right"},
-    {"x": 39, "y": 5, "to": "valley_camp", "tx": 1, "ty": 10, "dir": "right"}
+    {"x": 39, "y": 3, "to": "valley_camp", "tx": 1, "ty": 10, "dir": "right", "sfx": "none"},
+    {"x": 39, "y": 4, "to": "valley_camp", "tx": 1, "ty": 10, "dir": "right", "sfx": "none"},
+    {"x": 39, "y": 5, "to": "valley_camp", "tx": 1, "ty": 10, "dir": "right", "sfx": "none"}
   ]
 }
