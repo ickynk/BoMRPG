@@ -54,7 +54,7 @@ Choose **Continue** on the title screen to pick up where you left off.
   it's high they may refuse to act (the screen dims and they speak a line based on
   1 Nephi 2:11–13), and the family's Spirit drops. Encourage and winning lower it.
 - Losing never ends the game: the family rests and recovers.
-- **Temptation battles** (symbolic): Nephi alone against a faceless darkness at the key faith
+- **Temptation battles** (symbolic): Nephi alone against a dark robed figure (its face always hidden; art in `assets/enemies/tempter.png`, 64 x 96) at the key faith
   decisions. The darkness whispers doubts taken from the brothers' complaints in the text,
   and you choose how Nephi answers. Strong, true answers drive it back; doubts let its
   "fiery darts" through (1 Nephi 15:24) and the whisper comes back. Only the final choice

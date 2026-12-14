@@ -25,6 +25,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('tiles', 'assets/tiles/tileset.png');
     this.load.image('glow', 'assets/fx/glow.png');
     this.load.image('book', 'assets/fx/book.png');
+    this.load.image('tempter', 'assets/enemies/tempter.png');
 
     // Once the character list arrives, queue each character's images.
     this.load.on('filecomplete-json-characters', (key, type, data) => {

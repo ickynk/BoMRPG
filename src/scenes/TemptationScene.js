@@ -1,4 +1,4 @@
-// Temptation battles: Nephi alone against a faceless darkness, at the key faith decisions.
+// Temptation battles: Nephi alone against a dark robed figure (face always hidden), at the key faith decisions.
 // These are SYMBOLIC (Satan is not named in 1 Nephi 1-5). Each whisper echoes a doubt from the text,
 // and Nephi answers with a truth he knows. Strong answers drive the darkness back; doubts let the
 // "fiery darts" through. Only the final choice (praying, or "I will go and do") drives it away.
@@ -11,7 +11,7 @@ import { Audio } from '../systems/Audio.js';
 
 const ADD = () => Phaser.BlendModes.ADD;
 const NEPHI = { x: 930, y: 470 };
-const SHADOW = { x: 360, y: 300 };
+const SHADOW = { x: 360, y: 330 };
 
 export class TemptationScene extends Phaser.Scene {
   constructor() { super('Temptation'); }
@@ -61,28 +61,21 @@ export class TemptationScene extends Phaser.Scene {
     this.veil = this.add.rectangle(0, 0, W, H, 0x0a0614, 0.35).setOrigin(0).setDepth(400);
   }
 
-  // The adversary is shown only as a faceless, drifting shadow.
+  // The adversary: a dark robed figure whose face is always hidden in the hood
+  // (assets/enemies/tempter.png, 64 x 96, facing the player). Mist drifts at its feet.
   drawShadow() {
     this.shadow = this.add.container(SHADOW.x, SHADOW.y).setDepth(300);
-    this.blobs = [];
-    // A dim, cold rim of light behind it so the shadow stands out against the night.
+    // A dim, cold rim of light behind it so it stands out against the night.
     const rim = this.add.image(0, 0, 'glow').setTint(0x6a2a70).setScale(3.4).setAlpha(0.55).setBlendMode(ADD());
     this.shadow.add(rim);
     this.tweens.add({ targets: rim, alpha: 0.3, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    for (let i = 0; i < 9; i++) {
-      const b = this.add.image(Phaser.Math.Between(-60, 60), Phaser.Math.Between(-90, 90), 'glow')
-        .setTint(i % 3 === 0 ? 0x3a1030 : 0x120818).setScale(Phaser.Math.FloatBetween(1.4, 2.2)).setAlpha(0.85);
-      this.shadow.add(b);
-      this.blobs.push(b);
-      this.tweens.add({
-        targets: b, x: b.x + Phaser.Math.Between(-30, 30), y: b.y + Phaser.Math.Between(-24, 24),
-        duration: Phaser.Math.Between(1400, 2600), yoyo: true, repeat: -1, ease: 'Sine.inOut',
-      });
-    }
-    this.wisps = this.add.particles(SHADOW.x, SHADOW.y + 60, 'glow', {
-      lifespan: 1600, speedY: { min: -40, max: -15 }, speedX: { min: -20, max: 20 },
-      scale: { start: 0.7, end: 0 }, alpha: { start: 0.6, end: 0 }, tint: 0x150a1c,
-      frequency: 90, x: { min: -80, max: 80 },
+    this.figure = this.add.image(0, 0, 'tempter').setScale(3);
+    this.shadow.add(this.figure);
+    this.tweens.add({ targets: this.figure, y: -10, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.wisps = this.add.particles(SHADOW.x, SHADOW.y + 130, 'glow', {
+      lifespan: 1600, speedY: { min: -30, max: -10 }, speedX: { min: -25, max: 25 },
+      scale: { start: 0.6, end: 0 }, alpha: { start: 0.5, end: 0 }, tint: 0x150a1c,
+      frequency: 90, x: { min: -90, max: 90 },
     }).setDepth(299);
   }
 
@@ -91,7 +84,7 @@ export class TemptationScene extends Phaser.Scene {
     this.titleText = this.add.text(W / 2, 22, this.D.title, { fontFamily: FONT, fontSize: '22px', color: '#d9c08a', fontStyle: 'italic' })
       .setOrigin(0.5, 0).setDepth(1000);
     // Darkness bar over the shadow, heart pips under Nephi.
-    this.add.text(SHADOW.x, SHADOW.y + 170, 'Darkness', { fontFamily: FONT, fontSize: '16px', color: '#c8bfa8' }).setOrigin(0.5).setDepth(1000);
+    this.add.text(SHADOW.x, SHADOW.y + 175, 'Darkness', { fontFamily: FONT, fontSize: '16px', color: '#c8bfa8' }).setOrigin(0.5).setDepth(1000);
     this.add.rectangle(SHADOW.x - 120, SHADOW.y + 184, 240, 14, 0x000000, 0.7).setOrigin(0).setStrokeStyle(1, 0x6a5a3a).setDepth(1000);
     this.darkBar = this.add.rectangle(SHADOW.x - 119, SHADOW.y + 185, 238, 12, 0x6a2a6a).setOrigin(0).setDepth(1001);
     this.add.text(NEPHI.x, NEPHI.y + 16, "Nephi's heart", { fontFamily: FONT, fontSize: '16px', color: '#c8bfa8' }).setOrigin(0.5, 0).setDepth(1000);
