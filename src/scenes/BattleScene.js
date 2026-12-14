@@ -374,9 +374,11 @@ export class BattleScene extends Phaser.Scene {
   skillMenu(f) {
     const items = f.skills.map((id) => {
       const sk = this.B.skills[id];
-      const disabled = f.fp < sk.fp;
+      const used = sk.oncePerBattle && f.used && f.used[id];
+      const disabled = f.fp < sk.fp || used;
       return {
-        label: `${sk.name}  (${sk.fp})`, desc: sk.desc, disabled, why: `Not enough Faith for ${sk.name}.`,
+        label: `${sk.name}  (${sk.fp})`, desc: sk.desc, disabled,
+        why: used ? `${sk.name} can be used once per battle.` : `Not enough Faith for ${sk.name}.`,
         act: () => {
           if (sk.target === 'enemy') this.chooseTarget('enemy', (t) => this.doSkill(f, id, t));
           else if (sk.target === 'ally') this.chooseTarget('ally', (t) => this.doSkill(f, id, t));
@@ -434,7 +436,8 @@ export class BattleScene extends Phaser.Scene {
     const f = this.active;
     this.act(async () => {
       await fn();
-      f.atb = 0;
+      f.atb = f.goAgain ? 100 : 0;
+      f.goAgain = false;
       if (f.hp > 0) { f.sprite.setFrame(0); this.tweens.add({ targets: f.sprite, x: f.home.x, duration: 150 }); }
       this.active = null;
     });
@@ -471,6 +474,31 @@ export class BattleScene extends Phaser.Scene {
       await this.wait(700);
       this.say("Laman and Lemuel's murmuring quiets. The family's Spirit rises.");
       await this.wait(900);
+    } else if (id === 'pray') {
+      // Pray (1 Nephi 2:16): Faith returns to everyone, and the brothers are calmed a little.
+      const tint = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0xfff0c0, 0).setOrigin(0).setDepth(890);
+      await this.tween({ targets: tint, fillAlpha: 0.2, duration: 400, yoyo: true });
+      tint.destroy();
+      Audio.sfx('heal');
+      for (const p of this.party) {
+        if (p.hp <= 0) continue;
+        p.fp = Math.min(p.maxFp, p.fp + sk.faith);
+        this.sparkle(p, 0xbcd4ff);
+        this.floatText(p, '+' + sk.faith + ' Faith', '#a0c8ff');
+      }
+      this.addMurmur('laman', -sk.murmur);
+      this.addMurmur('lemuel', -sk.murmur);
+      await this.wait(900);
+      this.say('Faith returns. Laman and Lemuel grow a little calmer.');
+      await this.wait(700);
+    } else if (id === 'goanddo') {
+      // Go and Do (1 Nephi 3:7): Nephi's gauge fills again at once.
+      f.used = { ...(f.used || {}), goanddo: true };
+      f.goAgain = true;
+      this.sparkle(f, 0xffe680);
+      await this.wait(500);
+      this.say('"I will go and do." Nephi is ready again!');
+      await this.wait(800);
     } else if (id === 'mend') {
       const amt = Math.round((f.spi + this.spiMod) * 2.2 + 12);
       t.hp = Math.min(t.maxHp, t.hp + amt);

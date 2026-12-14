@@ -62,6 +62,7 @@ Music and Sound volume in **Settings** (title screen, or Esc > Settings in the g
 | `camp.ogg` | Valley of Lemuel camp |
 | `battle.ogg` | Battles |
 | `victory.ogg` | Short tune after winning (does not loop) |
+| `temptation.ogg` | Temptation battles (Nephi alone against the darkness) |
 
 ## Sound effects (`assets/audio/sfx/`)
 
@@ -87,6 +88,8 @@ Music and Sound volume in **Settings** (title screen, or Esc > Settings in the g
 | `level_up.ogg` | Someone reaches a new level |
 | `pillar.ogg` | The pillar of fire |
 | `vision.ogg` | The heavens open in Lehi's vision |
+| `whisper.ogg` | The darkness whispers a temptation |
+| `dart.ogg` | A fiery dart flies at Nephi |
 
 ## Adding a brand-new sound or track
 

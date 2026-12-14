@@ -303,8 +303,9 @@ export class UIScene extends Phaser.Scene {
       const mur = State.murmur[id] !== undefined ? `     Murmur ${State.murmur[id]}` : '';
       const line = `${st.name}   Lv ${st.lv}   Health ${p.hp}/${st.maxHp}   Faith ${p.fp}/${st.maxFp}
 `
-        + `Strength ${st.str}   Spirit ${st.spi}   Speed ${st.spd}   Next level: ${st.lv * B.levels.xpPerLevel - p.xp} exp${mur}`;
-      parts.push(this.add.text(180, 150 + i * 92, line, { fontFamily: FONT, fontSize: '21px', color: '#ffffff', lineSpacing: 8 }).setDepth(52));
+        + `Strength ${st.str}   Spirit ${st.spi}   Speed ${st.spd}   Next level: ${st.lv * B.levels.xpPerLevel - p.xp} exp${mur}\n`
+        + `Skills: ${st.skills.map((k) => B.skills[k].name).join(', ')}`;
+      parts.push(this.add.text(180, 140 + i * 104, line, { fontFamily: FONT, fontSize: '19px', color: '#ffffff', lineSpacing: 6 }).setDepth(52));
     });
     const items = Object.entries(B.items).map(([k, it]) => `${it.name} x${State.items[k] || 0}`).join('     ');
     parts.push(this.add.text(180, H - 130, 'Items:  ' + items, { fontFamily: FONT, fontSize: '21px', color: '#d9c08a' }).setDepth(52));

@@ -177,6 +177,24 @@ export class WorldScene extends Phaser.Scene {
     return result;
   }
 
+  // A Temptation battle (data/temptation.json). It always ends in Nephi's favor.
+  async startTemptation(id) {
+    this.player.setVelocity(0, 0);
+    this.player.anims.stop();
+    Audio.sfx('whisper');
+    await this.ui.fade('out', 900);
+    await new Promise((resolve) => {
+      this.scene.setVisible(false, 'UI');
+      this.scene.pause();
+      this.scene.launch('Temptation', { id, onDone: resolve });
+    });
+    this.scene.resume();
+    this.scene.setVisible(true, 'UI');
+    Audio.playMusic(this.musicOverride ? this.overrideMusic : (this.mapData.music || 'none'));
+    await this.ui.fade('in', 700);
+    State.save();
+  }
+
   // ---------- characters ----------
   makeActor(key, charId, tx, ty, dir) {
     const p = tileToPx(tx, ty);
@@ -357,6 +375,8 @@ export class WorldScene extends Phaser.Scene {
     } else if (c.battle) {
       const res = await this.startBattle(c.battle, { tutorial: c.tutorial });
       if (res.won && c.ifWon) for (const s of c.ifWon) await this.runStep(s);
+    } else if (c.temptation) {
+      await this.startTemptation(c.temptation);
     } else if (c.tile) {
       this.setTile(c.x, c.y, c.tile);
     } else if (c.run) {
@@ -411,6 +431,23 @@ export class WorldScene extends Phaser.Scene {
       fx.forEach((o) => { if (o.stop) o.stop(); });
       await new Promise((r) => this.tweens.add({ targets: fx.filter((o) => !o.stop), alpha: 0, duration: 900, onComplete: r }));
       this.time.delayedCall(1200, () => fx.forEach((o) => o.destroy()));
+    } else if (c.effect === 'light') {
+      // A soft light from above on someone (shown only as light).
+      const a = c.who ? this.actors[c.who] : this.player;
+      const g = this.add.image(a.x, a.y - 60, 'glow').setOrigin(0.5, 0.5).setScale(0.8, 4).setTint(0xfff2c0).setAlpha(0)
+        .setBlendMode(Phaser.BlendModes.ADD).setDepth(5000);
+      const halo = this.add.image(a.x, a.y - 20, 'glow').setScale(1.2).setTint(0xfff8e0).setAlpha(0)
+        .setBlendMode(Phaser.BlendModes.ADD).setDepth(5001);
+      this.fx = [g, halo];
+      Audio.sfx('vision');
+      this.tweens.add({ targets: [g, halo], alpha: 0.8, duration: 1200 });
+      this.tweens.add({ targets: halo, scale: 1.5, duration: 1400, yoyo: true, repeat: -1 });
+      await new Promise((r) => this.time.delayedCall(1200, r));
+    } else if (c.effect === 'lightEnd') {
+      const fx = this.fx || [];
+      this.fx = null;
+      await new Promise((r) => this.tweens.add({ targets: fx, alpha: 0, duration: 900, onComplete: r }));
+      fx.forEach((o) => o.destroy());
     } else if (c.effect === 'tremble') {
       const a = this.actors[c.who];
       if (!a) return;

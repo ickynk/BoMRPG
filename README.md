@@ -37,6 +37,14 @@ Choose **Continue** on the title screen to pick up where you left off.
 9. The valley of Lemuel: the altar, the river and the valley (2:5–10), and Laman and Lemuel
    murmuring (2:11–14). Rest at the tent to heal and save.
 
+**Part 3: Nephi's heart is softened (1 Nephi 2:15 to 3:8)**
+10. Nephi goes to the big rock in the northwest corner of the valley to pray. His first
+    **Temptation battle** (symbolic), then the Lord softens his heart (2:16). He learns *Pray*.
+11. Tell Sam (he believes, 2:17), then Laman and Lemuel (they won't listen, 2:18).
+12. Pray for them at the rock: the Lord speaks to Nephi (2:19–24), shown only as light.
+13. Go to Lehi: the dream and the charge to get the brass plates (3:1–6), a second
+    Temptation battle, and "I will go and do" (3:7–8). Nephi learns *Go and Do*.
+
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or
   **Defend**. Gauges pause while you choose, so nobody is rushed.
@@ -46,6 +54,14 @@ Choose **Continue** on the title screen to pick up where you left off.
   it's high they may refuse to act (the screen dims and they speak a line based on
   1 Nephi 2:11–13), and the family's Spirit drops. Encourage and winning lower it.
 - Losing never ends the game: the family rests and recovers.
+- **Temptation battles** (symbolic): Nephi alone against a faceless darkness at the key faith
+  decisions. The darkness whispers doubts taken from the brothers' complaints in the text,
+  and you choose how Nephi answers. Strong, true answers drive it back; doubts let its
+  "fiery darts" through (1 Nephi 15:24) and the whisper comes back. Only the final choice
+  (praying, or "I will go and do") drives it away. There is no losing. The words are all in
+  `data/temptation.json`.
+- Story skills: *Pray* (free; restores everyone's Faith and calms the brothers a little) and
+  *Go and Do* (Nephi acts twice, once per battle).
 - **Battle test** on the title screen jumps straight into a random fight (it doesn't change your save).
 - All the numbers are in `data/battle.json`, so fights can be made easier or harder.
 

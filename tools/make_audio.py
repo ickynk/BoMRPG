@@ -1,6 +1,7 @@
 """Makes PLACEHOLDER music and sound effects so the game has something to play.
 
 Run from the repo folder:  python3 tools/make_audio.py
+(It only makes files that are missing. Add --force to rebuild every placeholder.)
 Needs: numpy (pip install numpy) and ffmpeg (https://ffmpeg.org) on your PATH.
 
 It writes OGG files into assets/audio/music/ and assets/audio/sfx/, using the names
@@ -9,6 +10,7 @@ after you've added your own sounds (or move yours somewhere safe first).
 """
 import json
 import os
+import sys
 import subprocess
 import tempfile
 import wave
@@ -87,6 +89,7 @@ MUSIC = {
     "wilderness": lambda: music([(52, "m"), (50, ""), (48, ""), (47, "")], 92),
     "battle":     lambda: music([(57, "m"), (57, "m"), (53, ""), (55, "")], 150, kind="square", vol=0.09),
     "camp":       lambda: music([(55, ""), (60, ""), (62, ""), (55, "")], 76, kind="sine", vol=0.16),
+    "temptation": lambda: music([(50, "m"), (49, ""), (50, "m"), (46, "")], 60, kind="sine", vol=0.12, pad=0.12),
     "victory":    lambda: mix(2.6, [(i * 0.16, tone(note(n), 0.5 if i < 5 else 1.4, "square", 0.01, 0.3, 0.18))
                                     for i, n in enumerate([60, 64, 67, 72, 67, 72])]),
 }
@@ -112,6 +115,8 @@ SFX = {
     "murmur":     lambda: mix(1.0, [(0, tone(110, 0.9, "tri", 0.1, 0.5, 0.35)), (0, tone(116.5, 0.9, "tri", 0.1, 0.5, 0.3))]),
     "level_up":   lambda: mix(0.9, [(i * 0.09, tone(f, 0.35, "square", 0.005, 0.25, 0.2)) for i, f in enumerate([523, 659, 784, 1047, 1319])]),
     "pillar":     lambda: mix(2.5, [(0, tone(0, 2.4, "noise", 0.6, 1.2, 0.12)), (0, tone(98, 2.4, "sine", 0.6, 1.2, 0.35)), (0.2, tone(147, 2.2, "sine", 0.6, 1.2, 0.25))]),
+    "whisper":    lambda: mix(1.2, [(0, tone(0, 1.1, "noise", 0.3, 0.7, 0.18)), (0, sweep(140, 90, 1.1, 0.25))]),
+    "dart":       lambda: mix(0.35, [(0, sweep(1400, 500, 0.3, 0.2, "square")), (0, tone(0, 0.3, "noise", 0.01, 0.25, 0.12))]),
     "vision":     lambda: mix(3.0, [(i * 0.25, tone(f, 2.5, "sine", 0.5, 1.5, 0.15)) for i, f in enumerate([523, 659, 784, 1047, 1319])]),
 }
 
@@ -140,6 +145,10 @@ if __name__ == "__main__":
                 print(f"(no placeholder recipe for {kind} '{id_}', skipped)")
                 continue
             path = os.path.join(ROOT, entry["file"] + ".ogg")
+            # Never overwrite a file that is already there (it may be your real music).
+            # Run with --force to rebuild every placeholder.
+            if os.path.exists(path) and "--force" not in sys.argv:
+                continue
             os.makedirs(os.path.dirname(path), exist_ok=True)
             write_ogg(table[id_](), path)
             print("wrote", os.path.relpath(path, ROOT))

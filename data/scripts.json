@@ -1034,15 +1034,10 @@
       "heal": true
     },
     {
-      "objective": "Rest at the tent and talk with your family."
+      "run": "beat7_hint"
     },
     {
       "save": true
-    },
-    {
-      "endSlice": true,
-      "title": "End of part 2",
-      "text": "Thank you for playing! Explore the camp, or try the Battle test on the title screen.\nNext time: Nephi prays, and his heart is softened (1 Nephi 2:16)."
     }
   ],
   "rest_tent": [
@@ -1109,6 +1104,295 @@
       "say": "lemuel",
       "face": "worried",
       "text": "Did you see how Father spoke? I could not say a word against him."
+    }
+  ],
+  "beat7_hint": [
+    {
+      "flag": "beat7Hint"
+    },
+    {
+      "objective": "Nephi has great desires to know for himself. Find a quiet place to pray: the big rock in the far northwest corner of the valley."
+    }
+  ],
+  "prayer_place": [
+    {
+      "if": "brothersRefused",
+      "unless": "lordSpoke",
+      "then": [
+        {
+          "run": "lord_speaks"
+        }
+      ],
+      "else": [
+        {
+          "if": "softenedHeart",
+          "then": [
+            {
+              "say": "nephi",
+              "face": "calm",
+              "text": "This is where I cried unto the Lord, and he did visit me."
+            }
+          ],
+          "else": [
+            {
+              "run": "nephi_prays"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nephi_prays": [
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "Father speaks of a pillar of fire, and a book, and a dream. I have not seen these things. I want to know for myself."
+    },
+    {
+      "temptation": "softened"
+    },
+    {
+      "music": "sacred"
+    },
+    {
+      "effect": "light"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, being exceedingly young, nevertheless being large in stature, and also having great desires to know of the mysteries of God, wherefore, I did cry unto the Lord; and behold he did visit me, and did soften my heart that I did believe all the words which had been spoken by my father; wherefore, I did not rebel against him like unto my brothers.",
+      "ref": "1 Nephi 2:16",
+      "pos": "bottom"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "flag": "softenedHeart"
+    },
+    {
+      "journal": "nephi-prays"
+    },
+    {
+      "tip": "Nephi learned Pray. In battle, choose Skill > Pray to restore everyone's Faith and calm Laman and Lemuel a little. It costs nothing."
+    },
+    {
+      "music": "map"
+    },
+    {
+      "objective": "Tell Sam what the Lord has shown you."
+    },
+    {
+      "save": true
+    }
+  ],
+  "sam_believes": [
+    {
+      "say": "nephi",
+      "face": "happy",
+      "text": "Sam, I cried unto the Lord, and he visited me. Our father's words are true."
+    },
+    {
+      "narrate": "And I spake unto Sam, making known unto him the things which the Lord had manifested unto me by his Holy Spirit. And it came to pass that he believed in my words.",
+      "ref": "1 Nephi 2:17",
+      "pos": "bottom"
+    },
+    {
+      "say": "sam",
+      "face": "happy",
+      "text": "I believe you, Nephi."
+    },
+    {
+      "flag": "toldSam"
+    },
+    {
+      "objective": "Speak with Laman and Lemuel by the river."
+    }
+  ],
+  "brothers_refuse": [
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Laman, Lemuel, the Lord has made these things known to me by his Holy Spirit. Father's words are true."
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Now you sound just like Father. A visionary man.",
+      "ref": "See 1 Nephi 2:11"
+    },
+    {
+      "say": "lemuel",
+      "face": "worried",
+      "text": "We will not listen to this."
+    },
+    {
+      "narrate": "But, behold, Laman and Lemuel would not hearken unto my words; and being grieved because of the hardness of their hearts I cried unto the Lord for them.",
+      "ref": "1 Nephi 2:18",
+      "pos": "bottom"
+    },
+    {
+      "flag": "brothersRefused"
+    },
+    {
+      "objective": "Return to the quiet place (the big rock, far northwest) and pray for your brothers."
+    }
+  ],
+  "lord_speaks": [
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "O Lord, soften the hearts of my brothers also."
+    },
+    {
+      "music": "sacred"
+    },
+    {
+      "fade": "out",
+      "ms": 600,
+      "color": "white"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "effect": "light"
+    },
+    {
+      "narrate": "And it came to pass that the Lord spake unto me, saying: Blessed art thou, Nephi, because of thy faith, for thou hast sought me diligently, with lowliness of heart.",
+      "ref": "1 Nephi 2:19",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And inasmuch as ye shall keep my commandments, ye shall prosper, and shall be led to a land of promise; yea, even a land which I have prepared for you; yea, a land which is choice above all other lands.",
+      "ref": "1 Nephi 2:20",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And inasmuch as thy brethren shall rebel against thee, they shall be cut off from the presence of the Lord.",
+      "ref": "1 Nephi 2:21",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And inasmuch as thou shalt keep my commandments, thou shalt be made a ruler and a teacher over thy brethren.",
+      "ref": "1 Nephi 2:22",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "For behold, in that day that they shall rebel against me, I will curse them even with a sore curse, and they shall have no power over thy seed except they shall rebel against me also.",
+      "ref": "1 Nephi 2:23",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And if it so be that they rebel against me, they shall be a scourge unto thy seed, to stir them up in the ways of remembrance.",
+      "ref": "1 Nephi 2:24",
+      "pos": "bottom"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "journal": "lord-speaks"
+    },
+    {
+      "flag": "lordSpoke"
+    },
+    {
+      "music": "map"
+    },
+    {
+      "objective": "Return to your father, Lehi, by the altar."
+    },
+    {
+      "save": true
+    }
+  ],
+  "lehi_charge": [
+    {
+      "narrate": "And it came to pass that I, Nephi, returned from speaking with the Lord, to the tent of my father.",
+      "ref": "1 Nephi 3:1",
+      "pos": "bottom"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Behold I have dreamed a dream, in the which the Lord hath commanded me that thou and thy brethren shall return to Jerusalem.",
+      "ref": "1 Nephi 3:2"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "For behold, Laban hath the record of the Jews and also a genealogy of my forefathers, and they are engraven upon plates of brass.",
+      "ref": "1 Nephi 3:3"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Wherefore, the Lord hath commanded me that thou and thy brothers should go unto the house of Laban, and seek the records, and bring them down hither into the wilderness.",
+      "ref": "1 Nephi 3:4"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Go back to Jerusalem? It is a hard thing he requires of us!",
+      "ref": "See 1 Nephi 3:5"
+    },
+    {
+      "say": "lehi",
+      "face": "worried",
+      "text": "And now, behold thy brothers murmur, saying it is a hard thing which I have required of them; but behold I have not required it of them, but it is a commandment of the Lord.",
+      "ref": "1 Nephi 3:5"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Therefore go, my son, and thou shalt be favored of the Lord, because thou hast not murmured.",
+      "ref": "1 Nephi 3:6"
+    },
+    {
+      "temptation": "hard_thing"
+    },
+    {
+      "say": "nephi",
+      "face": "happy",
+      "text": "I will go and do the things which the Lord hath commanded, for I know that the Lord giveth no commandments unto the children of men, save he shall prepare a way for them that they may accomplish the thing which he commandeth them.",
+      "ref": "1 Nephi 3:7"
+    },
+    {
+      "narrate": "And it came to pass that when my father had heard these words he was exceedingly glad, for he knew that I had been blessed of the Lord.",
+      "ref": "1 Nephi 3:8",
+      "pos": "bottom"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "Go, my son. The Lord be with you."
+    },
+    {
+      "journal": "go-and-do"
+    },
+    {
+      "flag": "goAndDo"
+    },
+    {
+      "tip": "Nephi learned Go and Do. In battle it refills his Readiness at once, so he acts twice. Once per battle."
+    },
+    {
+      "objective": "Next: return to Jerusalem with your brothers for the brass plates (coming in the next part)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 3",
+      "text": "Thank you for playing! Explore the camp, rest at the tent, or try the Battle test.\nNext time: the brothers return to Jerusalem, and lots are cast (1 Nephi 3:9-14)."
+    }
+  ],
+  "lehi_after_charge": [
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "The Lord will prepare a way, my son. Rest, and then go."
     }
   ]
 }

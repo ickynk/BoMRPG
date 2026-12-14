@@ -5,6 +5,7 @@ import { WorldScene } from './scenes/WorldScene.js';
 import { VisionScene } from './scenes/VisionScene.js';
 import { UIScene } from './scenes/UIScene.js';
 import { BattleScene } from './scenes/BattleScene.js';
+import { TemptationScene } from './scenes/TemptationScene.js';
 import { State } from './systems/State.js';
 import { Audio } from './systems/Audio.js';
 
@@ -20,7 +21,7 @@ const config = {
   input: { gamepad: true },
   physics: { default: 'arcade', arcade: { debug: false } },
   // Order matters: later scenes draw on top of earlier ones.
-  scene: [BootScene, TitleScene, WorldScene, VisionScene, UIScene, BattleScene],
+  scene: [BootScene, TitleScene, WorldScene, VisionScene, UIScene, BattleScene, TemptationScene],
 };
 
 window.game = new Phaser.Game(config);

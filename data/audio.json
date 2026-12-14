@@ -9,7 +9,8 @@
     "wilderness": { "file": "assets/audio/music/wilderness", "volume": 0.5, "loop": true,  "use": "Traveling in the wilderness" },
     "camp":       { "file": "assets/audio/music/camp",       "volume": 0.5, "loop": true,  "use": "Valley of Lemuel camp" },
     "battle":     { "file": "assets/audio/music/battle",     "volume": 0.5, "loop": true,  "use": "Battles" },
-    "victory":    { "file": "assets/audio/music/victory",    "volume": 0.6, "loop": false, "use": "Short tune after winning a battle" }
+    "victory":    { "file": "assets/audio/music/victory",    "volume": 0.6, "loop": false, "use": "Short tune after winning a battle" },
+    "temptation": { "file": "assets/audio/music/temptation", "volume": 0.5, "loop": true,  "use": "Temptation battles (Nephi alone against the darkness)" }
   },
   "sfx": {
     "cursor":     { "file": "assets/audio/sfx/cursor",     "volume": 0.5, "use": "Moving the menu cursor" },
@@ -31,6 +32,8 @@
     "murmur":     { "file": "assets/audio/sfx/murmur",     "volume": 0.7, "use": "Laman or Lemuel refuses to act" },
     "level_up":   { "file": "assets/audio/sfx/level_up",   "volume": 0.7, "use": "Someone reaches a new level" },
     "pillar":     { "file": "assets/audio/sfx/pillar",     "volume": 0.8, "use": "The pillar of fire" },
+    "whisper":    { "file": "assets/audio/sfx/whisper",    "volume": 0.6, "use": "The darkness whispers a temptation" },
+    "dart":       { "file": "assets/audio/sfx/dart",       "volume": 0.5, "use": "A fiery dart flies at Nephi" },
     "vision":     { "file": "assets/audio/sfx/vision",     "volume": 0.7, "use": "The heavens open in Lehi's vision" }
   }
 }
