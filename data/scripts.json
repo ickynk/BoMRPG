@@ -6,7 +6,7 @@
       "ms": 0
     },
     {
-      "music": "none"
+      "music": "sacred"
     },
     {
       "narrate": "I, Nephi, having been born of goodly parents, therefore I was taught somewhat in all the learning of my father; and having seen many afflictions in the course of my days, nevertheless, having been highly favored of the Lord in all my days; yea, having had a great knowledge of the goodness and the mysteries of God, therefore I make a record of my proceedings in my days.",
@@ -104,6 +104,9 @@
       "x": 6,
       "y": 7,
       "dir": "right"
+    },
+    {
+      "music": "map"
     },
     {
       "show": "lehi",
@@ -349,6 +352,9 @@
           "narrate": "You lower the bucket and fill the jar with cool water."
         },
         {
+          "sfx": "item"
+        },
+        {
           "flag": "gotWater"
         },
         {
@@ -370,6 +376,9 @@
       "say": "nephi",
       "face": "worried",
       "text": "Father?"
+    },
+    {
+      "music": "sacred"
     },
     {
       "fade": "out",
@@ -469,6 +478,9 @@
     },
     {
       "vision": "end"
+    },
+    {
+      "music": "map"
     },
     {
       "place": "player",
@@ -675,6 +687,9 @@
           "narrate": "You fill a sack with bread, dried figs and grain. Provisions packed."
         },
         {
+          "sfx": "item"
+        },
+        {
           "flag": "gotFood"
         },
         {
@@ -697,6 +712,9 @@
           "narrate": "You take down the water skins and fill them. Water skins packed."
         },
         {
+          "sfx": "item"
+        },
+        {
           "flag": "gotWaterskins"
         },
         {
@@ -717,6 +735,9 @@
       "then": [
         {
           "narrate": "You lift the heavy rolls of tent cloth onto your shoulder. Tents packed."
+        },
+        {
+          "sfx": "item"
         },
         {
           "flag": "gotTents"
@@ -877,6 +898,9 @@
       "narrate": "Cool water bubbles up between the rocks. Everyone drinks and rests. Health and Faith are restored."
     },
     {
+      "sfx": "heal"
+    },
+    {
       "heal": true
     },
     {
@@ -1024,6 +1048,9 @@
   "rest_tent": [
     {
       "narrate": "You rest in the tent. Everyone's Health and Faith are restored, and the game is saved."
+    },
+    {
+      "sfx": "save"
     },
     {
       "heal": true

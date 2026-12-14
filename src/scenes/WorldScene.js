@@ -2,6 +2,7 @@
 import { Controls } from '../systems/Controls.js';
 import { State } from '../systems/State.js';
 import { DIRS } from './BootScene.js';
+import { Audio } from '../systems/Audio.js';
 
 const TILE = 32;
 const SPEED = 110;       // player walk speed (pixels per second, before 2x zoom)
@@ -26,6 +27,7 @@ export class WorldScene extends Phaser.Scene {
     this.mapObjects = [];
     this.busy = false;
     this.lockUntil = 0;
+    this.musicOverride = false; // true while a script has chosen the music
 
     this.player = this.makeActor('player', 'nephi', 0, 0, 'down');
     this.player.body.moves = true;
@@ -45,6 +47,8 @@ export class WorldScene extends Phaser.Scene {
       this.ui.fade('in', 600);
     } else {
       State.reset();
+      this.musicOverride = true; // the intro picks its own music
+      this.overrideMusic = 'sacred';
       this.loadMap('lehi_house', 6, 7, 'right');
       this.runScript('intro');
     }
@@ -108,6 +112,7 @@ export class WorldScene extends Phaser.Scene {
     State.map = id;
     State.pos = { x: tx, y: ty, dir };
     this.ui && this.ui.showMapName && this.ui.showMapName(m.name);
+    if (!this.musicOverride) Audio.playMusic(m.music || 'none');
     this.walked = 0;
     this.nextEncounter = this.rollEncounter();
     if (this.ui && this.ui.setTint) this.ui.setTint(m.tint || 'none');
@@ -147,6 +152,8 @@ export class WorldScene extends Phaser.Scene {
     State.ensureParty(B);
     this.player.setVelocity(0, 0);
     this.player.anims.stop();
+    Audio.sfx('encounter');
+    Audio.playMusic('battle', 300);
     this.cameras.main.flash(250, 255, 255, 255);
     this.cameras.main.shake(300, 0.006);
     await new Promise((r) => this.time.delayedCall(450, r));
@@ -157,6 +164,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.scene.resume();
     this.scene.setVisible(true, 'UI');
+    Audio.playMusic(this.musicOverride ? this.overrideMusic : (this.mapData.music || 'none'));
     this.walked = 0;
     this.nextEncounter = this.rollEncounter();
     if (!result.won) {
@@ -361,7 +369,12 @@ export class WorldScene extends Phaser.Scene {
       State.ensureParty(this.cache.json.get('battle'));
       State.items[c.item] = (State.items[c.item] || 0) + (c.count || 1);
     } else if (c.music) {
-      // reserved for later: music
+      // "map" goes back to the map's own music; anything else overrides it.
+      this.musicOverride = c.music !== 'map';
+      this.overrideMusic = c.music;
+      Audio.playMusic(c.music === 'map' ? (this.mapData.music || 'none') : c.music);
+    } else if (c.sfx) {
+      Audio.sfx(c.sfx);
     } else {
       console.warn('Unknown script step', c);
     }
@@ -389,6 +402,7 @@ export class WorldScene extends Phaser.Scene {
       }).setDepth(5002);
       this.fx = [col, core, emitter];
       this.cameras.main.flash(500, 255, 220, 150);
+      Audio.sfx('pillar');
       this.tweens.add({ targets: [col, core], alpha: 0.9, duration: 700 });
       this.tweens.add({ targets: col, scaleX: 1.4, duration: 300, yoyo: true, repeat: -1 });
     } else if (c.effect === 'pillarEnd') {
@@ -492,6 +506,7 @@ export class WorldScene extends Phaser.Scene {
     const t = this.feetTile();
     for (const e of this.mapData.exits || []) {
       if (e.x === t.x && e.y === t.y && State.check(e)) {
+        if (e.sfx !== 'none') Audio.sfx(e.sfx || 'door');
         this.runScript([
           { fade: 'out', ms: 250 },
           { goto: e.to, x: e.tx, y: e.ty, dir: e.dir },

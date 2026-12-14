@@ -3,6 +3,7 @@
 import { Controls } from '../systems/Controls.js';
 import { State } from '../systems/State.js';
 import { FONT } from './TitleScene.js';
+import { Audio } from '../systems/Audio.js';
 
 const GAUGE_RATE = 0.0032; // how fast gauges fill (per ms, per point of speed + 20)
 const PARTY_POS = [[930, 250], [1010, 320], [1090, 390], [1170, 460]];
@@ -70,6 +71,7 @@ export class BattleScene extends Phaser.Scene {
     for (const e of this.enemies) if (counts[e.id] > 1) { seen[e.id] = (seen[e.id] || 0) + 1; e.name += ' ' + 'ABCD'[seen[e.id] - 1]; }
 
     this.buildUi();
+    Audio.playMusic('battle', 300);
     this.cameras.main.fadeIn(400, 0, 0, 0);
     const names = [...new Set(this.enemies.map((e) => B.enemies[e.id].name))].join(' and ');
     this.say(`${names} ${this.enemies.length > 1 ? 'block' : 'blocks'} the way!`);
@@ -191,6 +193,7 @@ export class BattleScene extends Phaser.Scene {
   async hit(att, target, power = 1) {
     const dmg = this.damage(att, target, power);
     target.hp = Math.max(0, target.hp - dmg);
+    Audio.sfx('hit');
     if (target.side === 'party') {
       target.sprite.setFrame(3);
       if (target.id === 'laman' || target.id === 'lemuel') this.addMurmur(target.id, this.B.murmur.whenHurt);
@@ -209,9 +212,11 @@ export class BattleScene extends Phaser.Scene {
 
   async knockOut(f) {
     if (f.side === 'enemy') {
+      Audio.sfx('enemy_down');
       await this.tween({ targets: f.sprite, alpha: 0, duration: 400 });
     } else {
       f.atb = 0;
+      Audio.sfx('party_down');
       f.sprite.setFrame(3).setAlpha(0.45).setAngle(-90);
       this.say(`${f.name} can't go on!`);
       await this.wait(500);
@@ -269,6 +274,7 @@ export class BattleScene extends Phaser.Scene {
     const line = pick(M.lines[f.id]);
     const dim = this.add.rectangle(0, 0, this.scale.width, this.scale.height, 0x000000, 0).setOrigin(0).setDepth(900);
     f.sprite.setDepth(950);
+    Audio.sfx('murmur');
     await this.tween({ targets: dim, fillAlpha: 0.55, duration: 400 });
     this.say(`${f.name} refuses to act.`);
     const box = this.add.text(this.scale.width / 2, 200, `${f.name}: "${line.text}"\n${line.ref}`, {
@@ -293,6 +299,7 @@ export class BattleScene extends Phaser.Scene {
     const target = pick(this.alive(this.party));
     if (!target) return;
     this.say(`${e.name} attacks ${target.name}!`);
+    Audio.sfx('attack');
     await this.tween({ targets: e.sprite, x: e.home.x + 60, duration: 160, yoyo: true });
     await this.hit(e, target);
     await this.wait(250);
@@ -353,12 +360,13 @@ export class BattleScene extends Phaser.Scene {
   updateMenu(s) {
     const m = this.menu;
     if (!m) return;
-    if (s.upPressed) { m.index = (m.index + m.items.length - 1) % m.items.length; m.show(); }
-    if (s.downPressed) { m.index = (m.index + 1) % m.items.length; m.show(); }
-    if (s.cancel && m.parent) { m.destroy(); this.menu = m.parent; return; }
+    if (s.upPressed) { m.index = (m.index + m.items.length - 1) % m.items.length; m.show(); Audio.sfx('cursor'); }
+    if (s.downPressed) { m.index = (m.index + 1) % m.items.length; m.show(); Audio.sfx('cursor'); }
+    if (s.cancel && m.parent) { Audio.sfx('cancel'); m.destroy(); this.menu = m.parent; return; }
     if (s.confirm) {
       const it = m.items[m.index];
-      if (it.disabled) { this.say(it.why || "You can't do that now."); return; }
+      if (it.disabled) { Audio.sfx('cancel'); this.say(it.why || "You can't do that now."); return; }
+      Audio.sfx('confirm');
       it.act();
     }
   }
@@ -407,10 +415,12 @@ export class BattleScene extends Phaser.Scene {
   updateTarget(s) {
     const T = this.target;
     const n = T.list.length;
-    if (s.upPressed || s.leftPressed) { T.index = (T.index + n - 1) % n; this.showCursor(); }
-    if (s.downPressed || s.rightPressed) { T.index = (T.index + 1) % n; this.showCursor(); }
-    if (s.cancel) { this.cursor.setVisible(false); this.mode = 'command'; this.say(`${this.active.name}'s turn.`); return; }
+    if (s.upPressed || s.leftPressed) { T.index = (T.index + n - 1) % n; this.showCursor(); Audio.sfx('cursor'); }
+    if (s.downPressed || s.rightPressed) { T.index = (T.index + 1) % n; this.showCursor(); Audio.sfx('cursor'); }
+    if (s.cancel) {
+      Audio.sfx('cancel'); this.cursor.setVisible(false); this.mode = 'command'; this.say(`${this.active.name}'s turn.`); return; }
     if (s.confirm) {
+      Audio.sfx('confirm');
       this.cursor.setVisible(false);
       const t = T.list[T.index];
       this.run(() => T.then(t));
@@ -432,6 +442,7 @@ export class BattleScene extends Phaser.Scene {
 
   async doAttack(f, t) {
     this.say(`${f.name} attacks ${t.name}!`);
+    Audio.sfx('attack');
     f.sprite.setFrame(2);
     await this.tween({ targets: f.sprite, x: f.home.x - 80, duration: 140, yoyo: true });
     await this.hit(f, t);
@@ -439,6 +450,7 @@ export class BattleScene extends Phaser.Scene {
 
   async doDefend(f) {
     f.defending = true;
+    Audio.sfx('defend');
     this.say(`${f.name} defends.`);
     f.sprite.setTint(0xa0c8ff);
     await this.wait(500);
@@ -449,6 +461,7 @@ export class BattleScene extends Phaser.Scene {
     const sk = this.B.skills[id];
     f.fp -= sk.fp;
     f.sprite.setFrame(2);
+    Audio.sfx('skill');
     this.say(`${f.name} uses ${sk.name}!`);
     if (id === 'encourage') {
       this.addMurmur('laman', -this.B.murmur.encourage);
@@ -461,6 +474,7 @@ export class BattleScene extends Phaser.Scene {
     } else if (id === 'mend') {
       const amt = Math.round((f.spi + this.spiMod) * 2.2 + 12);
       t.hp = Math.min(t.maxHp, t.hp + amt);
+      Audio.sfx('heal');
       this.sparkle(t, 0x90ffa0);
       this.floatText(t, '+' + amt, '#90ff90');
       await this.wait(800);
@@ -480,6 +494,7 @@ export class BattleScene extends Phaser.Scene {
     this.say(`${f.name} gives ${it.name} to ${t.name}.`);
     if (it.hp) { t.hp = Math.min(t.maxHp, t.hp + it.hp); this.floatText(t, '+' + it.hp, '#90ff90'); }
     if (it.fp) { t.fp = Math.min(t.maxFp, t.fp + it.fp); this.floatText(t, '+' + it.fp + ' Faith', '#a0c8ff'); }
+    Audio.sfx('heal');
     this.sparkle(t, 0x90ffa0);
     await this.wait(800);
     this.refreshUi();
@@ -505,6 +520,8 @@ export class BattleScene extends Phaser.Scene {
     const B = this.B;
     const xp = this.enemies.reduce((sum, e) => sum + e.xp, 0);
     const lines = [`Victory!  Each standing family member gains ${xp} experience.`];
+    let leveled = false;
+    Audio.playMusic('victory', 200);
     for (const f of this.party) {
       if (f.hp > 0) f.sprite.setFrame(2);
       const p = State.party[f.id];
@@ -517,6 +534,7 @@ export class BattleScene extends Phaser.Scene {
         const st = State.stats(B, f.id);
         p.hp = Math.min(st.maxHp, p.hp + Math.round(st.maxHp * 0.2));
         lines.push(`${f.name} reached level ${p.lv}!`);
+        leveled = true;
       }
     }
     for (const e of this.enemies) {
@@ -530,6 +548,7 @@ export class BattleScene extends Phaser.Scene {
     this.say('Victory!');
     await this.wait(600);
     this.showResult(lines.join('\n'));
+    if (leveled) this.time.delayedCall(700, () => Audio.sfx('level_up'));
     this.result = { won: true };
   }
 
@@ -556,6 +575,7 @@ export class BattleScene extends Phaser.Scene {
   finish() {
     if (this.finished) return;
     this.finished = true;
+    Audio.sfx('confirm');
     this.cameras.main.fadeOut(400, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       const done = this.onDone;

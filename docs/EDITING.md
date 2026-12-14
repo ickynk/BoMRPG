@@ -70,6 +70,8 @@ A script is a list of steps that run in order:
 | `{ "heal": true }` | Restores everyone's Health and Faith |
 | `{ "item": "bread", "count": 2 }` | Gives items |
 | `{ "endSlice": true, "title": "...", "text": "..." }` | Shows an end-of-part card |
+| `{ "music": "sacred" }` / `{ "music": "map" }` / `{ "music": "none" }` | Changes the music (see docs/AUDIO.md) |
+| `{ "sfx": "item" }` | Plays a sound effect |
 
 ## 4. Who says what, and when
 

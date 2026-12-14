@@ -1,4 +1,6 @@
 // Loads every data file and image, builds walk animations, then opens the title screen.
+import { Audio } from '../systems/Audio.js';
+
 export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
 
 export class BootScene extends Phaser.Scene {
@@ -15,6 +17,7 @@ export class BootScene extends Phaser.Scene {
     this.load.json('scripts', 'data/scripts.json');
     this.load.json('journal', 'data/journal.json');
     this.load.json('battle', 'data/battle.json');
+    this.load.json('audio', 'data/audio.json');
     for (const id of ['lehi_house', 'jerusalem_street', 'hillside', 'wilderness', 'valley_camp']) {
       this.load.json('map-' + id, `data/maps/${id}.json`);
     }
@@ -31,6 +34,10 @@ export class BootScene extends Phaser.Scene {
         if (c.battle) this.load.spritesheet('battle-' + id, c.battle, { frameWidth: 64, frameHeight: 64 });
       }
     });
+    // Music and sound effects listed in audio.json
+    this.load.on('filecomplete-json-audio', (key, type, data) => Audio.queue(this.load, data));
+    // A missing sound file is not a problem: it is skipped.
+    this.load.on('loaderror', (file) => console.warn('Could not load', file.key, file.url));
     // Enemy battle sprites (128 x 64: idle, hurt)
     this.load.on('filecomplete-json-battle', (key, type, data) => {
       const sprites = new Set(Object.values(data.enemies).map((e) => e.sprite));
@@ -39,6 +46,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
+    Audio.init(this.game);
     const chars = this.cache.json.get('characters');
     for (const id of Object.keys(chars)) {
       if (id.startsWith('_')) continue;

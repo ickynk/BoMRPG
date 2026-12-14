@@ -1,0 +1,36 @@
+{
+  "_help": "Music and sound effects. 'file' is the path WITHOUT the extension: the game tries each format in 'formats' in order and loads the first one your browser can play (so title.ogg, then title.mp3). To use a different file, replace it with the same name, or set 'file' to a path WITH an extension (for example \"assets/audio/sfx/hit.wav\"). 'volume' is 0 to 1. See docs/AUDIO.md.",
+  "formats": ["ogg", "mp3"],
+  "music": {
+    "title":      { "file": "assets/audio/music/title",      "volume": 0.6, "loop": true,  "use": "Title screen" },
+    "home":       { "file": "assets/audio/music/home",       "volume": 0.5, "loop": true,  "use": "Lehi's house" },
+    "city":       { "file": "assets/audio/music/city",       "volume": 0.5, "loop": true,  "use": "Jerusalem streets" },
+    "sacred":     { "file": "assets/audio/music/sacred",     "volume": 0.6, "loop": true,  "use": "Opening, Lehi's prayer and vision, other holy moments" },
+    "wilderness": { "file": "assets/audio/music/wilderness", "volume": 0.5, "loop": true,  "use": "Traveling in the wilderness" },
+    "camp":       { "file": "assets/audio/music/camp",       "volume": 0.5, "loop": true,  "use": "Valley of Lemuel camp" },
+    "battle":     { "file": "assets/audio/music/battle",     "volume": 0.5, "loop": true,  "use": "Battles" },
+    "victory":    { "file": "assets/audio/music/victory",    "volume": 0.6, "loop": false, "use": "Short tune after winning a battle" }
+  },
+  "sfx": {
+    "cursor":     { "file": "assets/audio/sfx/cursor",     "volume": 0.5, "use": "Moving the menu cursor" },
+    "confirm":    { "file": "assets/audio/sfx/confirm",    "volume": 0.6, "use": "Choosing a menu item" },
+    "cancel":     { "file": "assets/audio/sfx/cancel",     "volume": 0.6, "use": "Backing out of a menu" },
+    "text_next":  { "file": "assets/audio/sfx/text_next",  "volume": 0.4, "use": "Turning a page of dialogue" },
+    "door":       { "file": "assets/audio/sfx/door",       "volume": 0.7, "use": "Going through a door" },
+    "journal":    { "file": "assets/audio/sfx/journal",    "volume": 0.7, "use": "New Scripture journal entry" },
+    "item":       { "file": "assets/audio/sfx/item",       "volume": 0.7, "use": "Picking something up (water, packing)" },
+    "save":       { "file": "assets/audio/sfx/save",       "volume": 0.6, "use": "Resting at the tent" },
+    "heal":       { "file": "assets/audio/sfx/heal",       "volume": 0.6, "use": "Healing (Mend, items, the spring)" },
+    "encounter":  { "file": "assets/audio/sfx/encounter",  "volume": 0.7, "use": "A battle starts" },
+    "attack":     { "file": "assets/audio/sfx/attack",     "volume": 0.6, "use": "Someone swings or lunges" },
+    "hit":        { "file": "assets/audio/sfx/hit",        "volume": 0.7, "use": "An attack lands" },
+    "enemy_down": { "file": "assets/audio/sfx/enemy_down", "volume": 0.6, "use": "An enemy is defeated" },
+    "party_down": { "file": "assets/audio/sfx/party_down", "volume": 0.6, "use": "A family member can't go on" },
+    "skill":      { "file": "assets/audio/sfx/skill",      "volume": 0.6, "use": "Using a skill" },
+    "defend":     { "file": "assets/audio/sfx/defend",     "volume": 0.6, "use": "Defending" },
+    "murmur":     { "file": "assets/audio/sfx/murmur",     "volume": 0.7, "use": "Laman or Lemuel refuses to act" },
+    "level_up":   { "file": "assets/audio/sfx/level_up",   "volume": 0.7, "use": "Someone reaches a new level" },
+    "pillar":     { "file": "assets/audio/sfx/pillar",     "volume": 0.8, "use": "The pillar of fire" },
+    "vision":     { "file": "assets/audio/sfx/vision",     "volume": 0.7, "use": "The heavens open in Lehi's vision" }
+  }
+}

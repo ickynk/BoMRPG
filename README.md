@@ -60,12 +60,15 @@ with a short family discussion question.
 | `data/` | Story text, maps, characters and journal, as plain JSON files you can edit |
 | `assets/characters/` | Character sprites. Draw over these to add your own art |
 | `assets/tiles/` | Map tiles (`tileset_guide.png` shows each tile's number) |
+| `assets/audio/` | Music and sound effects (placeholders; see `docs/AUDIO.md`) |
 | `lib/` | Phaser 4.3.0 (MIT license), included so no install is needed |
-| `tools/make_art.py` | Makes the placeholder tiles and townspeople |
+| `tools/make_art.py` | Makes the placeholder tiles, townspeople and enemies |
+| `tools/make_audio.py` | Makes the placeholder music and sound effects |
 | `docs/` | Step-by-step guides |
 
 ## Guides
 - [docs/PUBLISH.md](docs/PUBLISH.md): turn on the GitHub Pages link, and play on your own PC.
 - [docs/EDITING.md](docs/EDITING.md): change dialogue, swap in your own art, edit maps.
+- [docs/AUDIO.md](docs/AUDIO.md): add your own music and sound effects (OGG recommended).
 
 Scripture text: The Book of Mormon, 1 Nephi 1. Everything else (names aside) is original.

@@ -1,6 +1,7 @@
 {
   "_help": "Lehi's house (starting map). x and y are tile positions counted from 0 at the top-left. See docs/EDITING.md.",
   "name": "Lehi's house",
+  "music": "home",
   "rows": [
     "####################",
     "#WWSWWwWWH#WWwWWWSW#",

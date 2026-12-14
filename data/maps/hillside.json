@@ -1,6 +1,7 @@
 {
   "_help": "Outside the city walls, where Lehi prays (1 Nephi 1:5-6). Only used in a cutscene.",
   "name": "Outside Jerusalem",
+  "music": "sacred",
   "rows": [
     "ggyggggggggggggggygg",
     "gggg**gggggggggg*ggg",
