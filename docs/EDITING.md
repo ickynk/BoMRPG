@@ -63,6 +63,13 @@ A script is a list of steps that run in order:
 | `{ "vision": "start" }` ... `"end"` | Lehi's vision steps (see `src/scenes/VisionScene.js`) |
 | `{ "save": true }` | Saves the game |
 | `{ "if": "flagA", "unless": "flagB", "then": [...], "else": [...] }` | Does different steps depending on flags |
+| `{ "battle": "wolfpack" }` | Starts a battle with a group from `data/battle.json` (add `"tutorial": true` for tips) |
+| `{ "run": "pack_check" }` | Runs another script, then carries on |
+| `{ "tile": "A", "x": 16, "y": 5 }` | Changes one map tile (here: an altar appears) |
+| `{ "tint": "night" }` | Tints the screen: `night`, `evening` or `none` |
+| `{ "heal": true }` | Restores everyone's Health and Faith |
+| `{ "item": "bread", "count": 2 }` | Gives items |
+| `{ "endSlice": true, "title": "...", "text": "..." }` | Shows an end-of-part card |
 
 ## 4. Who says what, and when
 
@@ -86,10 +93,27 @@ Keep every row the same length. Positions (`x`, `y`) count tiles from 0 at the t
 corner: `x` goes right, `y` goes down.
 
 - `npcs`: characters on the map.
+- `encounters` (optional): random battles while walking. `distance` is how far you walk
+  between fights (in pixels, a random number between the two), `groups` are picked at random.
+- `onEnter` (optional): a script that runs when you arrive, if its `if`/`unless` match.
+- `changes` (optional): tiles that change once a flag is set (the altar in the valley).
+- `respawn`: where the family wakes up after losing a battle.
 - `objects`: things you can look at (well, shelves, doors that stay shut).
 - `exits`: tiles that take you to another map (`to`, `tx`, `ty`, `dir` = where you arrive).
 
-## 6. Add a journal entry
+## 6. Tune battles
+
+Open `data/battle.json`:
+- `party`: each person's starting Health (`hp`), Faith (`fp`), Strength, Spirit and Speed.
+- `enemies`: each enemy's numbers and the experience (`xp`) it gives.
+- `groups`: which enemies appear together. Add a new group, then add its name to a map's
+  `encounters.groups` list.
+- `murmur`: how fast Laman and Lemuel's Murmur rises and falls, and the lines they say.
+- `levels`: experience needed per level and how much stats grow (`0.08` = 8% per level).
+
+Enemy pictures are in `assets/enemies/` (128 x 64: idle frame, then hurt frame, facing right).
+
+## 7. Add a journal entry
 
 Add an entry to `data/journal.json` with an `id`, `title`, `ref`, `verses` (number and text,
 word for word) and optional `note` and `discuss`. Then add `{ "journal": "<id>" }` to a script.

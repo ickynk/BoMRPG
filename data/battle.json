@@ -1,0 +1,50 @@
+{
+  "_help": "Battle numbers. Change these to make fights easier or harder. hp = Endurance (health), fp = Faith (skill points), str = Strength, spi = Spirit (defense and healing), spd = Speed (how fast the Readiness gauge fills).",
+  "order": ["nephi", "sam", "laman", "lemuel"],
+  "party": {
+    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"] },
+    "sam":    { "name": "Sam",    "hp": 56, "fp": 26, "str": 9,  "spi": 13, "spd": 9,  "skills": ["mend"] },
+    "laman":  { "name": "Laman",  "hp": 76, "fp": 10, "str": 15, "spi": 6,  "spd": 8,  "skills": ["heavy"] },
+    "lemuel": { "name": "Lemuel", "hp": 60, "fp": 10, "str": 11, "spi": 6,  "spd": 13, "skills": ["twin"] }
+  },
+  "skills": {
+    "encourage": { "name": "Encourage",   "fp": 5, "target": "none",  "desc": "Calms Laman and Lemuel (lowers Murmur) and lifts the party's Spirit." },
+    "mend":      { "name": "Mend",        "fp": 6, "target": "ally",  "desc": "Heals one family member." },
+    "heavy":     { "name": "Heavy Blow",  "fp": 4, "target": "enemy", "power": 1.6, "desc": "A slow, strong hit." },
+    "twin":      { "name": "Twin Strike", "fp": 4, "target": "enemy", "power": 0.75, "hits": 2, "desc": "Two quick hits." }
+  },
+  "items": {
+    "bread": { "name": "Bread",     "hp": 35, "desc": "Heals 35 health." },
+    "oil":   { "name": "Olive oil", "hp": 70, "desc": "Heals 70 health." },
+    "water": { "name": "Water skin", "fp": 10, "desc": "Restores 10 Faith." }
+  },
+  "startItems": { "bread": 4, "oil": 1, "water": 2 },
+  "enemies": {
+    "jackal": { "name": "Jackal", "sprite": "jackal", "hp": 26, "str": 8,  "def": 2, "spd": 12, "xp": 6 },
+    "wolf":   { "name": "Wolf",   "sprite": "wolf",   "hp": 44, "str": 11, "def": 3, "spd": 11, "xp": 10 },
+    "robber": { "name": "Road robber", "sprite": "robber", "hp": 52, "str": 12, "def": 4, "spd": 8, "xp": 12, "drop": "bread" }
+  },
+  "groups": {
+    "tutorial":  ["jackal", "jackal"],
+    "jackals":   ["jackal", "jackal", "jackal"],
+    "wolfpack":  ["wolf", "jackal"],
+    "wolves":    ["wolf", "wolf"],
+    "robbers":   ["robber", "robber"],
+    "ambush":    ["robber", "jackal"]
+  },
+  "murmur": {
+    "_help": "Laman and Lemuel's Murmur meter (0-100). Above refuseAbove they may refuse to act. Played seriously, with lines based on 1 Nephi 2:11-13.",
+    "start": 30, "perTurn": 4, "whenHurt": 8, "refuseAbove": 40, "encourage": 35, "victory": -10, "lemuelFollows": 15,
+    "lines": {
+      "laman": [
+        { "text": "Our father is a visionary man. He has led us out to perish in the wilderness.", "ref": "See 1 Nephi 2:11" },
+        { "text": "We left the land of our inheritance, our gold, and our silver. For what?", "ref": "See 1 Nephi 2:11" }
+      ],
+      "lemuel": [
+        { "text": "Jerusalem will not be destroyed. Why are we out here?", "ref": "See 1 Nephi 2:13" },
+        { "text": "Laman is right. These are the foolish imaginations of Father's heart.", "ref": "See 1 Nephi 2:11" }
+      ]
+    }
+  },
+  "levels": { "xpPerLevel": 20, "growth": 0.08 }
+}

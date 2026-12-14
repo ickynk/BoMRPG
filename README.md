@@ -1,8 +1,8 @@
 # The Record of Nephi: Chapter 1 (playable slice)
 
 A faith-based, top-down story RPG that retells 1 Nephi 1–5, made for family play.
-This first slice covers 1 Nephi 1:1–15: Nephi's record, Lehi's prayer and the pillar of fire,
-and Lehi's vision, plus Lehi's house and one Jerusalem street to explore.
+So far it covers 1 Nephi 1:1 to 2:14: Lehi's prayer and vision, Lehi preaching in Jerusalem,
+the family leaving for the wilderness, the first battles, and the valley of Lemuel.
 
 **Play it:** https://ickynk.github.io/BoMRPG/ (works once GitHub Pages is turned on, see
 [docs/PUBLISH.md](docs/PUBLISH.md)).
@@ -19,14 +19,35 @@ and Lehi's vision, plus Lehi's house and one Jerusalem street to explore.
 The game saves automatically (in the browser) after each conversation and each door.
 Choose **Continue** on the title screen to pick up where you left off.
 
-## What's in the slice
+## What's in the game so far
+**Part 1: Jerusalem (1 Nephi 1:1–15)**
 1. Title, then Nephi's opening words (1 Nephi 1:1–4) on a scroll.
 2. Cutscene: Lehi prays outside the city and a pillar of fire dwells on a rock (1:5–7).
 3. Lehi comes home and lies on his bed. You control Nephi.
 4. Sariah sends Nephi to the well (a small *flavor* errand). Talk to the townspeople.
 5. Bring the water home, then go to your father: the vision of God's throne, the One
    descending, the twelve, and the book (1:8–15).
-6. Lehi goes out to the people (1:18). End of the slice; you can keep exploring.
+
+**Part 2: Into the wilderness (1 Nephi 1:18 to 2:14)**
+6. Find Lehi in the street: he preaches, the people mock him and seek his life (1:18–20).
+7. That night the Lord commands Lehi in a dream to leave (2:1–3). Pack the provisions,
+   water skins and tents (2:4), then talk to Lehi to leave the city.
+8. The wilderness: a short tutorial battle, then random fights with jackals, wolves and road
+   robbers (*flavor*). A spring heals the party.
+9. The valley of Lemuel: the altar, the river and the valley (2:5–10), and Laman and Lemuel
+   murmuring (2:11–14). Rest at the tent to heal and save.
+
+## Battles
+- Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or
+  **Defend**. Gauges pause while you choose, so nobody is rushed.
+- Skills cost **Faith**: Nephi's *Encourage* calms Laman and Lemuel; Sam's *Mend* heals;
+  Laman's *Heavy Blow*; Lemuel's *Twin Strike* (two hits).
+- **Murmur:** Laman and Lemuel's purple bar. It rises when they're hurt and over time; when
+  it's high they may refuse to act (the screen dims and they speak a line based on
+  1 Nephi 2:11–13), and the family's Spirit drops. Encourage and winning lower it.
+- Losing never ends the game: the family rests and recovers.
+- **Battle test** on the title screen jumps straight into a random fight (it doesn't change your save).
+- All the numbers are in `data/battle.json`, so fights can be made easier or harder.
 
 Each story scene adds an entry to the **Scripture journal**, which quotes the verses in full,
 with a short family discussion question.
