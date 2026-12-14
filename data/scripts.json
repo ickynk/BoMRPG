@@ -1,0 +1,546 @@
+{
+  "_help": "Story scripts. Each script is a list of steps that run in order. See docs/EDITING.md for every step type. Lines with a 'ref' quote scripture; keep those word for word. Lines without a 'ref' are invented flavor and must not add doctrine or change events.",
+  "intro": [
+    {
+      "fade": "out",
+      "ms": 0
+    },
+    {
+      "music": "none"
+    },
+    {
+      "narrate": "I, Nephi, having been born of goodly parents, therefore I was taught somewhat in all the learning of my father; and having seen many afflictions in the course of my days, nevertheless, having been highly favored of the Lord in all my days; yea, having had a great knowledge of the goodness and the mysteries of God, therefore I make a record of my proceedings in my days.",
+      "ref": "1 Nephi 1:1"
+    },
+    {
+      "narrate": "Yea, I make a record in the language of my father, which consists of the learning of the Jews and the language of the Egyptians.",
+      "ref": "1 Nephi 1:2"
+    },
+    {
+      "narrate": "And I know that the record which I make is true; and I make it with mine own hand; and I make it according to my knowledge.",
+      "ref": "1 Nephi 1:3"
+    },
+    {
+      "journal": "nephi-record"
+    },
+    {
+      "narrate": "For it came to pass in the commencement of the first year of the reign of Zedekiah, king of Judah, (my father, Lehi, having dwelt at Jerusalem in all his days); and in that same year there came many prophets, prophesying unto the people that they must repent, or the great city Jerusalem must be destroyed.",
+      "ref": "1 Nephi 1:4"
+    },
+    {
+      "goto": "hillside",
+      "x": 10,
+      "y": 6,
+      "hidePlayer": true
+    },
+    {
+      "show": "lehi",
+      "x": 10,
+      "y": 11,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 1200
+    },
+    {
+      "walk": "lehi",
+      "path": [
+        [
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "wait": 400
+    },
+    {
+      "pose": "kneel",
+      "who": "lehi"
+    },
+    {
+      "wait": 600
+    },
+    {
+      "narrate": "Wherefore it came to pass that my father, Lehi, as he went forth prayed unto the Lord, yea, even with all his heart, in behalf of his people.",
+      "ref": "1 Nephi 1:5",
+      "pos": "bottom"
+    },
+    {
+      "effect": "pillar",
+      "x": 10,
+      "y": 2
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "narrate": "And it came to pass as he prayed unto the Lord, there came a pillar of fire and dwelt upon a rock before him; and he saw and heard much; and because of the things which he saw and heard he did quake and tremble exceedingly.",
+      "ref": "1 Nephi 1:6",
+      "pos": "bottom"
+    },
+    {
+      "effect": "tremble",
+      "who": "lehi",
+      "ms": 1600
+    },
+    {
+      "effect": "pillarEnd"
+    },
+    {
+      "fade": "out",
+      "ms": 1200
+    },
+    {
+      "narrate": "And it came to pass that he returned to his own house at Jerusalem; and he cast himself upon his bed, being overcome with the Spirit and the things which he had seen.",
+      "ref": "1 Nephi 1:7"
+    },
+    {
+      "journal": "lehi-prayer"
+    },
+    {
+      "goto": "lehi_house",
+      "x": 6,
+      "y": 7,
+      "dir": "right"
+    },
+    {
+      "show": "lehi",
+      "x": 9,
+      "y": 13,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "walk": "lehi",
+      "path": [
+        [
+          9,
+          6
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          3
+        ]
+      ]
+    },
+    {
+      "pose": "lying",
+      "who": "lehi",
+      "x": 11,
+      "y": 2
+    },
+    {
+      "wait": 500
+    },
+    {
+      "say": "sariah",
+      "face": "worried",
+      "text": "Your father went out to pray for the people. Now he has come home trembling, and he has cast himself upon his bed."
+    },
+    {
+      "say": "sam",
+      "face": "worried",
+      "text": "I have never seen Father like this."
+    },
+    {
+      "say": "sariah",
+      "face": "calm",
+      "text": "Let him rest, Nephi. Take the water jar to the well in the street, and bring us water."
+    },
+    {
+      "flag": "errand"
+    },
+    {
+      "flag": "introDone"
+    },
+    {
+      "objective": "Bring water from the well in the street. (Leave by the door at the bottom of the house.)"
+    },
+    {
+      "tip": "Arrow keys or WASD to walk. Enter or Space to talk. J opens the Scripture journal. Esc opens the menu."
+    },
+    {
+      "save": true
+    }
+  ],
+  "lehi_resting": [
+    {
+      "narrate": "Your father lies upon his bed, \"being overcome with the Spirit and the things which he had seen.\"",
+      "ref": "1 Nephi 1:7"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "I should do as Mother asked, and bring the water first."
+    }
+  ],
+  "sariah_errand": [
+    {
+      "say": "sariah",
+      "face": "calm",
+      "text": "The well is in the street, near the middle of the square. Go out by the door, and come straight back."
+    }
+  ],
+  "sariah_water": [
+    {
+      "say": "sariah",
+      "face": "happy",
+      "text": "Thank you, Nephi."
+    },
+    {
+      "say": "sariah",
+      "face": "worried",
+      "text": "Your father has not stirred. Go and sit with him."
+    },
+    {
+      "flag": "waterDelivered"
+    },
+    {
+      "objective": "Go to your father. He is on his bed in the room to the right."
+    },
+    {
+      "save": true
+    }
+  ],
+  "sariah_go_to_father": [
+    {
+      "say": "sariah",
+      "face": "worried",
+      "text": "Go and sit with your father, Nephi."
+    }
+  ],
+  "sariah_after": [
+    {
+      "say": "sariah",
+      "face": "worried",
+      "text": "Your father has gone out to tell the people what he saw. I fear for him."
+    }
+  ],
+  "sam": [
+    {
+      "say": "sam",
+      "face": "worried",
+      "text": "Father went out to pray for the people of the city. He came back trembling."
+    }
+  ],
+  "sam_after": [
+    {
+      "say": "sam",
+      "face": "happy",
+      "text": "Father's whole heart is filled with joy. Whatever the Lord showed him, I believe it."
+    }
+  ],
+  "laman": [
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "Father is always praying about the city. Jerusalem is not going anywhere.",
+      "note": "Flavor. Laman and Lemuel's unbelief is from 1 Nephi 2:13."
+    }
+  ],
+  "laman_after": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Now Father will go and preach in the streets? The people will not thank him for it."
+    }
+  ],
+  "lemuel": [
+    {
+      "say": "lemuel",
+      "face": "calm",
+      "text": "Laman is right. The prophets say Jerusalem will be destroyed, but I do not believe it.",
+      "note": "Flavor based on 1 Nephi 2:13."
+    }
+  ],
+  "lemuel_after": [
+    {
+      "say": "lemuel",
+      "face": "calm",
+      "text": "Father says he saw a book in a vision. Laman says it was only a dream."
+    }
+  ],
+  "shelf": [
+    {
+      "narrate": "Shelves of scrolls and clay jars."
+    }
+  ],
+  "hearth": [
+    {
+      "narrate": "The fire is warm. Bread is baking on the stones."
+    }
+  ],
+  "townsman": [
+    {
+      "say": "townsman",
+      "text": "Have you heard them, Nephi? Many prophets are in the streets, saying the people must repent, or the great city Jerusalem must be destroyed.",
+      "ref": "See 1 Nephi 1:4"
+    }
+  ],
+  "townsman_after": [
+    {
+      "say": "townsman",
+      "text": "Your father prophesies against the city now too? Many will not want to hear it."
+    }
+  ],
+  "woman": [
+    {
+      "say": "townswoman",
+      "text": "Peace be with you, Nephi. The day is warm, but the well water is cool."
+    }
+  ],
+  "woman_hint": [
+    {
+      "say": "townswoman",
+      "text": "Come to draw water for your mother? The well is right here. Step up to it and press Enter."
+    }
+  ],
+  "merchant": [
+    {
+      "say": "merchant",
+      "text": "Figs! Olives! Fresh bread! Jerusalem is the greatest of cities. Who could ever destroy it?"
+    }
+  ],
+  "merchant_mock": [
+    {
+      "say": "merchant",
+      "text": "Ha! Now Lehi says Jerusalem will be destroyed. Let him say it somewhere else!",
+      "note": "Flavor showing the mocking in 1 Nephi 1:19."
+    }
+  ],
+  "elder": [
+    {
+      "say": "elder",
+      "text": "It is the first year of the reign of Zedekiah, king of Judah. Strange times, my boy.",
+      "ref": "See 1 Nephi 1:4"
+    }
+  ],
+  "guard": [
+    {
+      "say": "guard",
+      "text": "The gate stays shut for now. Go back to your family, young man."
+    }
+  ],
+  "door_shut": [
+    {
+      "narrate": "The door is shut. This is a neighbor's house."
+    }
+  ],
+  "gate": [
+    {
+      "narrate": "The city gate is closed."
+    }
+  ],
+  "well": [
+    {
+      "if": "errand",
+      "unless": "gotWater",
+      "then": [
+        {
+          "narrate": "You lower the bucket and fill the jar with cool water."
+        },
+        {
+          "flag": "gotWater"
+        },
+        {
+          "objective": "Bring the water home to your mother."
+        },
+        {
+          "save": true
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A deep stone well. The water is cool and clear."
+        }
+      ]
+    }
+  ],
+  "vision": [
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "Father?"
+    },
+    {
+      "fade": "out",
+      "ms": 1400,
+      "color": "white"
+    },
+    {
+      "vision": "start"
+    },
+    {
+      "fade": "in",
+      "ms": 1400
+    },
+    {
+      "vision": "heavens"
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "narrate": "And being thus overcome with the Spirit, he was carried away in a vision, even that he saw the heavens open, and he thought he saw God sitting upon his throne, surrounded with numberless concourses of angels in the attitude of singing and praising their God.",
+      "ref": "1 Nephi 1:8",
+      "pos": "bottom"
+    },
+    {
+      "vision": "descend"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "narrate": "And it came to pass that he saw One descending out of the midst of heaven, and he beheld that his luster was above that of the sun at noon-day.",
+      "ref": "1 Nephi 1:9",
+      "pos": "bottom"
+    },
+    {
+      "vision": "twelve"
+    },
+    {
+      "wait": 2200
+    },
+    {
+      "narrate": "And he also saw twelve others following him, and their brightness did exceed that of the stars in the firmament.",
+      "ref": "1 Nephi 1:10",
+      "pos": "bottom"
+    },
+    {
+      "vision": "forth"
+    },
+    {
+      "wait": 2600
+    },
+    {
+      "narrate": "And they came down and went forth upon the face of the earth; and the first came and stood before my father, and gave unto him a book, and bade him that he should read.",
+      "ref": "1 Nephi 1:11",
+      "pos": "bottom"
+    },
+    {
+      "vision": "read"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "narrate": "And it came to pass that as he read, he was filled with the Spirit of the Lord.",
+      "ref": "1 Nephi 1:12",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And he read, saying: Wo, wo, unto Jerusalem, for I have seen thine abominations! Yea, and many things did my father read concerning Jerusalem—that it should be destroyed, and the inhabitants thereof; many should perish by the sword, and many should be carried away captive into Babylon.",
+      "ref": "1 Nephi 1:13",
+      "pos": "bottom"
+    },
+    {
+      "vision": "praise"
+    },
+    {
+      "narrate": "And it came to pass that when my father had read and seen many great and marvelous things, he did exclaim many things unto the Lord; such as:",
+      "ref": "1 Nephi 1:14",
+      "pos": "bottom"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "Great and marvelous are thy works, O Lord God Almighty! Thy throne is high in the heavens, and thy power, and goodness, and mercy are over all the inhabitants of the earth; and, because thou art merciful, thou wilt not suffer those who come unto thee that they shall perish!",
+      "ref": "1 Nephi 1:14"
+    },
+    {
+      "narrate": "And after this manner was the language of my father in the praising of his God; for his soul did rejoice, and his whole heart was filled, because of the things which he had seen, yea, which the Lord had shown unto him.",
+      "ref": "1 Nephi 1:15",
+      "pos": "bottom"
+    },
+    {
+      "fade": "out",
+      "ms": 1400,
+      "color": "white"
+    },
+    {
+      "vision": "end"
+    },
+    {
+      "place": "player",
+      "x": 13,
+      "y": 3,
+      "dir": "left"
+    },
+    {
+      "pose": "stand",
+      "who": "lehi",
+      "x": 12,
+      "y": 3,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 1400
+    },
+    {
+      "journal": "lehi-vision"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "Nephi, my son. The Lord has shown me great and marvelous things."
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "I must go forth among the people, and declare unto them the things which I have both seen and heard.",
+      "ref": "See 1 Nephi 1:18"
+    },
+    {
+      "walk": "lehi",
+      "path": [
+        [
+          12,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          14
+        ]
+      ]
+    },
+    {
+      "hide": "lehi"
+    },
+    {
+      "flag": "visionDone"
+    },
+    {
+      "objective": "Your father has gone out into the street to speak to the people."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true
+    }
+  ],
+  "lehi_preach": [
+    {
+      "narrate": "Therefore, I would that ye should know, that after the Lord had shown so many marvelous things unto my father, Lehi, yea, concerning the destruction of Jerusalem, behold he went forth among the people, and began to prophesy and to declare unto them concerning the things which he had both seen and heard.",
+      "ref": "1 Nephi 1:18"
+    },
+    {
+      "narrate": "(To be continued in the full chapter: 1 Nephi 1:19 to 2:4.)"
+    }
+  ]
+}

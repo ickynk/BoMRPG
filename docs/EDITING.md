@@ -1,0 +1,95 @@
+# Editing the game
+
+All story text, maps and characters live in plain text files in `data/`. You can edit them
+right on GitHub (open the file, click the pencil icon, make the change, click
+**Commit changes**) or in any text editor. After a change is on `main`, the Pages link
+updates in a minute or two.
+
+**JSON rules (the file format):** keep the quotes `"..."` around text, put a comma between
+items, and don't leave a comma after the last item in a list. If the game shows only a
+black screen after an edit, a comma or quote is usually missing. Paste the file into
+https://jsonlint.com to find the line.
+
+## 1. Swap in your own character art
+
+1. Open `assets/characters/<name>/`, for example `assets/characters/nephi/`.
+2. Draw over the plain PNG (not the `_guide` one). The steps and sizes are in
+   [assets/characters/README.md](../assets/characters/README.md).
+3. Save it with the **same file name and size**, replacing the old file.
+4. On GitHub: open the folder, click **Add file > Upload files**, drag your PNG in, and click
+   **Commit changes**. It replaces the file with the same name.
+
+Townspeople (`assets/characters/townsfolk/`) are recolored copies of Nephi's template, so you
+can draw over them the same way. Map tiles are in `assets/tiles/tileset.png` (32 x 32 each);
+`tileset_guide.png` shows each tile's number. Don't run `tools/make_art.py` after drawing your
+own tiles or townspeople, because it overwrites them.
+
+## 2. Change what someone says
+
+Open `data/scripts.json` and find the line, for example:
+
+```json
+"sam": [
+  { "say": "sam", "face": "worried", "text": "Father went out to pray for the people of the city. He came back trembling." }
+],
+```
+
+Change the words inside `"text"`. `face` is `calm`, `happy` or `worried` (which portrait is shown).
+
+**Scripture rule:** steps with a `"ref"` quote scripture word for word. Lines without a `ref`
+are invented flavor. Flavor must never add doctrine or change events.
+
+## 3. Script steps you can use
+
+A script is a list of steps that run in order:
+
+| Step | What it does |
+| --- | --- |
+| `{ "say": "lehi", "face": "happy", "text": "...", "ref": "1 Nephi 1:14" }` | Dialogue box with name and portrait. `ref` optional |
+| `{ "narrate": "...", "ref": "1 Nephi 1:5", "pos": "bottom" }` | Parchment narration box. `pos` optional (`bottom`) |
+| `{ "flag": "gotWater" }` | Remembers that something happened |
+| `{ "objective": "Bring water..." }` | Changes the Goal box (use `""` to hide it) |
+| `{ "journal": "lehi-vision" }` | Adds a Scripture journal entry (see `data/journal.json`) |
+| `{ "fade": "out", "ms": 800, "color": "white" }` | Fades the screen out or `in` |
+| `{ "wait": 1000 }` | Pauses (milliseconds; 1000 = 1 second) |
+| `{ "goto": "jerusalem_street", "x": 6, "y": 3, "dir": "down" }` | Moves Nephi to another map |
+| `{ "show": "lehi", "x": 9, "y": 13, "dir": "up" }` / `{ "hide": "lehi" }` | Shows or hides a character |
+| `{ "walk": "lehi", "path": [[9, 6], [12, 6]] }` | Walks a character through tile positions |
+| `{ "place": "player", "x": 13, "y": 3, "dir": "left" }` | Jumps a character to a tile |
+| `{ "face": "lehi", "dir": "down" }` | Turns a character |
+| `{ "pose": "lying", "who": "lehi", "x": 11, "y": 2 }` | `stand`, `kneel`, or `lying` (on a bed) |
+| `{ "effect": "pillar", "x": 10, "y": 2 }` / `{ "effect": "pillarEnd" }` | Pillar of fire |
+| `{ "effect": "tremble", "who": "lehi", "ms": 1500 }` / `{ "effect": "shake" }` | Shakes a character / the screen |
+| `{ "vision": "start" }` ... `"end"` | Lehi's vision steps (see `src/scenes/VisionScene.js`) |
+| `{ "save": true }` | Saves the game |
+| `{ "if": "flagA", "unless": "flagB", "then": [...], "else": [...] }` | Does different steps depending on flags |
+
+## 4. Who says what, and when
+
+In each map file (`data/maps/*.json`), every character has a `talk` list. The game uses the
+**first** entry whose conditions match:
+
+```json
+"talk": [
+  { "if": "visionDone", "script": "sam_after" },
+  { "script": "sam" }
+]
+```
+
+A character or object with `"if"` / `"unless"` only appears when those flags are (or are not) set.
+
+## 5. Edit a map
+
+Each map's `rows` is a picture made of letters; each letter is one 32 x 32 tile. The letters
+are listed in `data/tiles.json` (for example `.` floor, `#` wall seen from above, `U` well).
+Keep every row the same length. Positions (`x`, `y`) count tiles from 0 at the top-left
+corner: `x` goes right, `y` goes down.
+
+- `npcs`: characters on the map.
+- `objects`: things you can look at (well, shelves, doors that stay shut).
+- `exits`: tiles that take you to another map (`to`, `tx`, `ty`, `dir` = where you arrive).
+
+## 6. Add a journal entry
+
+Add an entry to `data/journal.json` with an `id`, `title`, `ref`, `verses` (number and text,
+word for word) and optional `note` and `discuss`. Then add `{ "journal": "<id>" }` to a script.

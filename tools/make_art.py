@@ -1,0 +1,448 @@
+"""Makes the placeholder art the game needs beyond the character templates.
+
+Run from the repo folder:  python3 tools/make_art.py
+
+It writes:
+  assets/tiles/tileset.png         map tiles, 32 x 32 each, 8 per row
+  assets/tiles/tileset_guide.png   the same tiles at 3x with their numbers
+  assets/characters/townsfolk/*    recolored walk sheets for townspeople
+  assets/fx/glow.png, book.png     light and book used in the vision scene
+
+Running it again OVERWRITES those files. If you have drawn your own tileset,
+do not run this script (or move your file somewhere safe first).
+Needs Pillow:  pip install pillow
+"""
+import os
+import random
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+T = 32
+COLS = 8
+
+OUT = (30, 25, 25)
+
+
+def tile():
+    return Image.new("RGBA", (T, T), (0, 0, 0, 0))
+
+
+def noise(img, base, spread, rng, box=None):
+    x0, y0, x1, y1 = box or (0, 0, T, T)
+    px = img.load()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            d = rng.randint(-spread, spread)
+            px[x, y] = tuple(max(0, min(255, c + d)) for c in base) + (255,)
+
+
+def shade(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c)
+
+
+# ---------- base surfaces ----------
+
+def floor_plaster(rng):
+    im = tile()
+    base = (200, 176, 140)
+    noise(im, base, 6, rng)
+    d = ImageDraw.Draw(im)
+    for y in (0, 16):
+        d.line([(0, y), (31, y)], fill=shade(base, 0.85))
+    for x in (0, 16):
+        d.line([(x, 0), (x, 31)], fill=shade(base, 0.88))
+    return im
+
+
+def wall_face(rng, window=False, shelf=False):
+    im = tile()
+    base = (176, 140, 98)
+    noise(im, base, 7, rng)
+    d = ImageDraw.Draw(im)
+    for i, y in enumerate(range(0, 32, 8)):
+        d.line([(0, y), (31, y)], fill=shade(base, 0.75))
+        off = 0 if i % 2 == 0 else 8
+        for x in range(off, 32, 16):
+            d.line([(x, y), (x, y + 7)], fill=shade(base, 0.75))
+    d.rectangle([0, 28, 31, 31], fill=shade(base, 0.6))  # baseboard shadow
+    if window:
+        d.rectangle([9, 6, 22, 20], fill=(60, 50, 40))
+        d.rectangle([10, 7, 21, 19], fill=(150, 200, 230))
+        d.line([(15, 7), (15, 19)], fill=(90, 70, 50))
+        d.line([(10, 13), (21, 13)], fill=(90, 70, 50))
+    if shelf:
+        d.rectangle([3, 8, 28, 10], fill=(110, 75, 45))
+        d.rectangle([3, 20, 28, 22], fill=(110, 75, 45))
+        for x in range(5, 27, 5):
+            d.rectangle([x, 3, x + 3, 7], fill=(225, 210, 170))
+            d.line([(x, 5), (x + 3, 5)], fill=(150, 110, 60))
+            d.rectangle([x, 15, x + 3, 19], fill=(215, 200, 160))
+    return im
+
+
+def wall_top(rng):
+    im = tile()
+    noise(im, (92, 66, 44), 5, rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 31, 31], outline=(70, 50, 34))
+    return im
+
+
+def void(rng):
+    im = tile()
+    ImageDraw.Draw(im).rectangle([0, 0, 31, 31], fill=(12, 10, 10))
+    return im
+
+
+def rug(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 31, 31], fill=(150, 50, 40))
+    d.rectangle([3, 3, 28, 28], outline=(220, 170, 70))
+    d.rectangle([8, 8, 23, 23], outline=(220, 170, 70))
+    d.rectangle([13, 13, 18, 18], fill=(40, 60, 110))
+    return im
+
+
+def bed(rng, top):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([2, 0 if not top else 2, 29, 31 if top else 28], fill=(120, 85, 55), outline=OUT)
+    if top:
+        d.rectangle([5, 5, 26, 16], fill=(235, 228, 210), outline=(170, 160, 140))
+        d.rectangle([4, 20, 27, 31], fill=(70, 100, 140))
+    else:
+        d.rectangle([4, 0, 27, 24], fill=(70, 100, 140))
+        d.line([(4, 12), (27, 12)], fill=(55, 80, 115))
+    return im
+
+
+def table(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([2, 6, 29, 24], fill=(130, 90, 55), outline=OUT)
+    d.line([(3, 12), (28, 12)], fill=(110, 75, 45))
+    d.line([(3, 18), (28, 18)], fill=(110, 75, 45))
+    d.rectangle([4, 25, 7, 29], fill=(100, 65, 40))
+    d.rectangle([24, 25, 27, 29], fill=(100, 65, 40))
+    d.ellipse([12, 8, 19, 13], fill=(230, 220, 200), outline=OUT)  # bread bowl
+    return im
+
+
+def jar(rng, under=None):
+    im = under(rng) if under else floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.ellipse([8, 8, 24, 29], fill=(176, 96, 56), outline=OUT)
+    d.rectangle([12, 4, 20, 10], fill=(160, 85, 50), outline=OUT)
+    d.line([(10, 16), (22, 16)], fill=(120, 60, 35))
+    return im
+
+
+def door_int(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 31, 31], fill=(60, 45, 35))
+    d.rectangle([0, 24, 31, 31], fill=(150, 130, 100))
+    return im
+
+
+def cobble(rng):
+    im = tile()
+    noise(im, (150, 140, 125), 6, rng)
+    d = ImageDraw.Draw(im)
+    for y in range(0, 32, 8):
+        off = rng.randint(0, 7)
+        for x in range(-8 + off, 32, 10):
+            d.rectangle([x + 1, y + 1, x + 8, y + 6], fill=shade((165, 155, 138), rng.uniform(0.9, 1.08)))
+    return im
+
+
+def dirt(rng):
+    im = tile()
+    noise(im, (196, 170, 120), 8, rng)
+    px = im.load()
+    for _ in range(6):
+        x, y = rng.randint(0, 31), rng.randint(0, 31)
+        px[x, y] = (150, 125, 90, 255)
+    return im
+
+
+def grass(rng):
+    im = tile()
+    noise(im, (120, 140, 70), 10, rng)
+    px = im.load()
+    for _ in range(14):
+        x, y = rng.randint(0, 31), rng.randint(1, 31)
+        px[x, y] = (90, 115, 50, 255)
+        px[x, y - 1] = (100, 128, 55, 255)
+    return im
+
+
+def bldg_wall(rng, window=False, door=False):
+    im = tile()
+    base = (220, 205, 170)
+    noise(im, base, 6, rng)
+    d = ImageDraw.Draw(im)
+    for i, y in enumerate(range(0, 32, 10)):
+        d.line([(0, y), (31, y)], fill=shade(base, 0.8))
+        off = 0 if i % 2 == 0 else 10
+        for x in range(off, 32, 20):
+            d.line([(x, y), (x, y + 9)], fill=shade(base, 0.8))
+    if window:
+        d.rectangle([10, 6, 21, 18], fill=(40, 32, 28))
+        d.rectangle([9, 18, 22, 20], fill=(180, 165, 130))
+    if door:
+        d.rectangle([7, 4, 24, 31], fill=(110, 70, 40), outline=OUT)
+        d.line([(15, 5), (15, 31)], fill=(85, 55, 30))
+        d.point((20, 18), fill=(220, 190, 80))
+    return im
+
+
+def roof(rng):
+    im = tile()
+    base = (232, 220, 190)
+    noise(im, base, 4, rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 28, 31, 31], fill=(190, 172, 135))  # parapet edge
+    return im
+
+
+def stall(rng):
+    im = cobble(rng)
+    d = ImageDraw.Draw(im)
+    for i in range(0, 32, 8):
+        d.rectangle([i, 0, i + 3, 14], fill=(200, 60, 50))
+        d.rectangle([i + 4, 0, i + 7, 14], fill=(240, 230, 200))
+    d.rectangle([2, 15, 29, 27], fill=(130, 90, 55), outline=OUT)
+    for x in (5, 13, 21):
+        d.ellipse([x, 17, x + 6, 23], fill=rng.choice([(220, 150, 40), (120, 160, 60), (160, 60, 120)]))
+    return im
+
+
+def well(rng):
+    im = cobble(rng)
+    d = ImageDraw.Draw(im)
+    d.ellipse([3, 5, 28, 30], fill=(150, 145, 140), outline=OUT)
+    d.ellipse([8, 10, 23, 25], fill=(40, 70, 110), outline=(90, 90, 90))
+    d.ellipse([12, 14, 17, 18], fill=(90, 130, 180))
+    return im
+
+
+def tree(rng, under):
+    im = under(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([14, 20, 18, 31], fill=(100, 70, 45))
+    d.ellipse([3, 1, 28, 24], fill=(100, 125, 80), outline=(60, 80, 45))
+    for _ in range(10):
+        x, y = rng.randint(7, 24), rng.randint(5, 19)
+        d.point((x, y), fill=(140, 160, 110))
+    return im
+
+
+def crates(rng):
+    im = cobble(rng)
+    d = ImageDraw.Draw(im)
+    for (x0, y0) in ((2, 12), (16, 12), (9, 1)):
+        d.rectangle([x0, y0, x0 + 13, y0 + 13], fill=(160, 115, 70), outline=OUT)
+        d.line([(x0, y0), (x0 + 13, y0 + 13)], fill=(120, 85, 50))
+    return im
+
+
+def city_wall(rng):
+    im = tile()
+    base = (190, 175, 140)
+    noise(im, base, 6, rng)
+    d = ImageDraw.Draw(im)
+    for i, y in enumerate(range(0, 32, 16)):
+        d.line([(0, y), (31, y)], fill=shade(base, 0.7))
+        off = 0 if i % 2 == 0 else 12
+        for x in range(off, 32, 24):
+            d.line([(x, y), (x, y + 15)], fill=shade(base, 0.7))
+    return im
+
+
+def gate(rng):
+    im = city_wall(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([2, 2, 29, 31], fill=(95, 60, 35), outline=OUT)
+    for x in range(6, 29, 6):
+        d.line([(x, 3), (x, 31)], fill=(70, 45, 25))
+    d.line([(3, 12), (28, 12)], fill=(50, 50, 50))
+    d.line([(3, 24), (28, 24)], fill=(50, 50, 50))
+    return im
+
+
+def big_rock(rng):
+    im = grass(rng)
+    d = ImageDraw.Draw(im)
+    d.polygon([(2, 30), (5, 9), (14, 3), (25, 6), (30, 18), (29, 30)], fill=(140, 132, 120), outline=OUT)
+    d.line([(8, 14), (16, 9)], fill=(175, 168, 155))
+    d.line([(18, 18), (25, 22)], fill=(110, 104, 95))
+    return im
+
+
+def hearth(rng):
+    im = wall_face(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([4, 10, 27, 31], fill=(110, 100, 95), outline=OUT)
+    d.rectangle([9, 17, 22, 31], fill=(30, 22, 18))
+    d.polygon([(11, 31), (15, 21), (17, 26), (20, 31)], fill=(240, 140, 40))
+    d.polygon([(13, 31), (16, 25), (18, 31)], fill=(255, 220, 90))
+    return im
+
+
+def bush(rng):
+    im = grass(rng)
+    d = ImageDraw.Draw(im)
+    d.ellipse([4, 8, 28, 30], fill=(80, 110, 60), outline=(50, 75, 40))
+    return im
+
+
+def path(rng):
+    im = dirt(rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(4):
+        x, y = rng.randint(2, 26), rng.randint(2, 26)
+        d.ellipse([x, y, x + 4, y + 3], fill=(170, 160, 140))
+    return im
+
+
+def plant_pot(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([10, 18, 21, 29], fill=(176, 96, 56), outline=OUT)
+    d.ellipse([6, 3, 25, 20], fill=(90, 130, 70), outline=(55, 85, 45))
+    return im
+
+
+def bench(rng):
+    im = cobble(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([2, 12, 29, 19], fill=(140, 100, 60), outline=OUT)
+    d.rectangle([4, 20, 7, 27], fill=(100, 70, 40))
+    d.rectangle([24, 20, 27, 27], fill=(100, 70, 40))
+    return im
+
+
+def wall_shadow_floor(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 31, 4], fill=(170, 148, 115))
+    return im
+
+
+TILES = [
+    # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
+    ("void", void),                      # 0
+    ("floor", floor_plaster),            # 1
+    ("wall_face", wall_face),            # 2
+    ("wall_top", wall_top),              # 3
+    ("rug", rug),                        # 4
+    ("bed_top", lambda r: bed(r, True)), # 5
+    ("bed_bottom", lambda r: bed(r, False)),  # 6
+    ("table", table),                    # 7
+    ("jar", jar),                        # 8
+    ("door_inside", door_int),           # 9
+    ("cobble", cobble),                  # 10
+    ("dirt", dirt),                      # 11
+    ("bldg_wall", bldg_wall),            # 12
+    ("roof", roof),                      # 13
+    ("stall", stall),                    # 14
+    ("well", well),                      # 15
+    ("olive_tree", lambda r: tree(r, cobble)),  # 16
+    ("bldg_window", lambda r: bldg_wall(r, window=True)),  # 17
+    ("crates", crates),                  # 18
+    ("city_wall", city_wall),            # 19
+    ("gate", gate),                      # 20
+    ("grass", grass),                    # 21
+    ("big_rock", big_rock),              # 22
+    ("bldg_door", lambda r: bldg_wall(r, door=True)),  # 23
+    ("wall_shelf", lambda r: wall_face(r, shelf=True)),  # 24
+    ("hearth", hearth),                  # 25
+    ("bush", bush),                      # 26
+    ("path", path),                      # 27
+    ("plant_pot", plant_pot),            # 28
+    ("bench", bench),                    # 29
+    ("wall_window", lambda r: wall_face(r, window=True)),  # 30
+    ("hill_tree", lambda r: tree(r, grass)),  # 31
+    ("floor_shadow", wall_shadow_floor), # 32
+    ("street_jar", lambda r: jar(r, cobble)),  # 33
+]
+
+
+def make_tileset():
+    rows = (len(TILES) + COLS - 1) // COLS
+    sheet = Image.new("RGBA", (COLS * T, rows * T), (0, 0, 0, 0))
+    for i, (name, fn) in enumerate(TILES):
+        rng = random.Random(1000 + i)
+        sheet.paste(fn(rng), ((i % COLS) * T, (i // COLS) * T))
+    sheet.save(os.path.join(ROOT, "assets/tiles/tileset.png"))
+
+    # guide: 3x with numbers and names
+    S = 3
+    g = sheet.resize((sheet.width * S, sheet.height * S), Image.NEAREST)
+    d = ImageDraw.Draw(g)
+    font = ImageFont.load_default()
+    for i, (name, _) in enumerate(TILES):
+        x, y = (i % COLS) * T * S, (i // COLS) * T * S
+        d.rectangle([x, y, x + T * S - 1, y + T * S - 1], outline=(255, 0, 255))
+        d.rectangle([x + 1, y + 1, x + 60, y + 12], fill=(0, 0, 0))
+        d.text((x + 3, y + 1), f"{i} {name}"[:11], fill=(255, 255, 255), font=font)
+    g.save(os.path.join(ROOT, "assets/tiles/tileset_guide.png"))
+
+
+# ---------- townsfolk: recolor Nephi's walk template ----------
+ROBE, HAIR, SKIN, BELT = (70, 110, 170), (60, 40, 25), (196, 150, 110), (200, 170, 90)
+TOWNSFOLK = {
+    "townsman": {ROBE: (140, 106, 70), HAIR: (42, 30, 20), BELT: (200, 180, 140)},
+    "townswoman": {ROBE: (180, 110, 60), HAIR: (30, 20, 16), BELT: (230, 220, 200), SKIN: (200, 155, 115)},
+    "merchant": {ROBE: (60, 120, 120), HAIR: (60, 40, 25), BELT: (200, 170, 90)},
+    "elder": {ROBE: (230, 224, 208), HAIR: (216, 216, 216), BELT: (140, 106, 70)},
+    "guard": {ROBE: (90, 90, 100), HAIR: (30, 25, 25), BELT: (150, 60, 50)},
+}
+
+
+def make_townsfolk():
+    src = Image.open(os.path.join(ROOT, "assets/characters/nephi/nephi_walk.png")).convert("RGBA")
+    out_dir = os.path.join(ROOT, "assets/characters/townsfolk")
+    os.makedirs(out_dir, exist_ok=True)
+    for name, remap in TOWNSFOLK.items():
+        im = src.copy()
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = px[x, y]
+                if (r, g, b) in remap and a == 255:
+                    px[x, y] = remap[(r, g, b)] + (255,)
+        im.save(os.path.join(out_dir, f"{name}_walk.png"))
+
+
+def make_fx():
+    size = 64
+    glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    px = glow.load()
+    c = (size - 1) / 2
+    for y in range(size):
+        for x in range(size):
+            d = ((x - c) ** 2 + (y - c) ** 2) ** 0.5 / c
+            a = max(0.0, 1 - d) ** 2
+            px[x, y] = (255, 255, 255, int(255 * a))
+    glow.save(os.path.join(ROOT, "assets/fx/glow.png"))
+
+    book = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    d = ImageDraw.Draw(book)
+    d.rectangle([3, 7, 28, 26], fill=(120, 70, 40), outline=OUT)
+    d.rectangle([5, 8, 15, 24], fill=(245, 235, 205))
+    d.rectangle([16, 8, 26, 24], fill=(245, 235, 205))
+    d.line([(15, 8), (15, 25)], fill=(150, 120, 80))
+    for y in range(11, 23, 3):
+        d.line([(7, y), (13, y)], fill=(150, 130, 100))
+        d.line([(18, y), (24, y)], fill=(150, 130, 100))
+    book.save(os.path.join(ROOT, "assets/fx/book.png"))
+
+
+if __name__ == "__main__":
+    make_tileset()
+    make_townsfolk()
+    make_fx()
+    print("Done. Wrote tileset, townsfolk sprites and fx images.")

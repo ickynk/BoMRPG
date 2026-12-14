@@ -1,0 +1,37 @@
+{
+  "_help": "Lehi's house (starting map). x and y are tile positions counted from 0 at the top-left. See docs/EDITING.md.",
+  "name": "Lehi's house",
+  "rows": [
+    "####################",
+    "#WWSWWwWWH#WWwWWWSW#",
+    "#---------#B------j#",
+    "#.........#b.......#",
+    "#..rrrr...#........#",
+    "#..rTTr............#",
+    "#..rrrr............#",
+    "#j........#....B...#",
+    "#.........#....b..p#",
+    "#########..#########",
+    "#WWWWwWWW..WWWwWWWW#",
+    "#j.................#",
+    "#..................#",
+    "#.......j....p.....#",
+    "#########DD#########"
+  ],
+  "npcs": [
+    {"id": "lehi", "char": "lehi", "x": 11, "y": 2, "dir": "down", "pose": "lying", "tiles": [[11, 2], [11, 3]], "if": "introDone", "unless": "visionDone", "talk": [{"if": "waterDelivered", "script": "vision"}, {"script": "lehi_resting"}]},
+    {"id": "sariah", "char": "sariah", "x": 3, "y": 3, "dir": "down", "talk": [{"if": "visionDone", "script": "sariah_after"}, {"if": "waterDelivered", "script": "sariah_go_to_father"}, {"if": "gotWater", "script": "sariah_water"}, {"script": "sariah_errand"}]},
+    {"id": "sam", "char": "sam", "x": 7, "y": 6, "dir": "left", "talk": [{"if": "visionDone", "script": "sam_after"}, {"script": "sam"}]},
+    {"id": "laman", "char": "laman", "x": 13, "y": 5, "dir": "right", "talk": [{"if": "visionDone", "script": "laman_after"}, {"script": "laman"}]},
+    {"id": "lemuel", "char": "lemuel", "x": 14, "y": 5, "dir": "left", "talk": [{"if": "visionDone", "script": "lemuel_after"}, {"script": "lemuel"}]}
+  ],
+  "objects": [
+    {"x": 3, "y": 1, "script": "shelf"},
+    {"x": 17, "y": 1, "script": "shelf"},
+    {"x": 9, "y": 1, "script": "hearth"}
+  ],
+  "exits": [
+    {"x": 9, "y": 14, "to": "jerusalem_street", "tx": 6, "ty": 3, "dir": "down"},
+    {"x": 10, "y": 14, "to": "jerusalem_street", "tx": 6, "ty": 3, "dir": "down"}
+  ]
+}

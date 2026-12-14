@@ -1,0 +1,50 @@
+// Loads every data file and image, builds walk animations, then opens the title screen.
+export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
+
+export class BootScene extends Phaser.Scene {
+  constructor() { super('Boot'); }
+
+  preload() {
+    const { width, height } = this.scale;
+    const bar = this.add.rectangle(width / 2 - 200, height / 2, 0, 12, 0xd8b25a).setOrigin(0, 0.5);
+    this.add.rectangle(width / 2, height / 2, 404, 16).setStrokeStyle(2, 0x8a7440);
+    this.load.on('progress', (p) => { bar.width = 400 * p; });
+
+    this.load.json('characters', 'data/characters.json');
+    this.load.json('tiles', 'data/tiles.json');
+    this.load.json('scripts', 'data/scripts.json');
+    this.load.json('journal', 'data/journal.json');
+    for (const id of ['lehi_house', 'jerusalem_street', 'hillside']) {
+      this.load.json('map-' + id, `data/maps/${id}.json`);
+    }
+    this.load.image('tiles', 'assets/tiles/tileset.png');
+    this.load.image('glow', 'assets/fx/glow.png');
+    this.load.image('book', 'assets/fx/book.png');
+
+    // Once the character list arrives, queue each character's images.
+    this.load.on('filecomplete-json-characters', (key, type, data) => {
+      for (const [id, c] of Object.entries(data)) {
+        if (id.startsWith('_')) continue;
+        this.load.spritesheet('walk-' + id, c.walk, { frameWidth: 32, frameHeight: 48 });
+        if (c.portrait) this.load.spritesheet('face-' + id, c.portrait, { frameWidth: 96, frameHeight: 96 });
+      }
+    });
+  }
+
+  create() {
+    const chars = this.cache.json.get('characters');
+    for (const id of Object.keys(chars)) {
+      if (id.startsWith('_')) continue;
+      DIRS.forEach((dir, row) => {
+        const f = row * 3;
+        this.anims.create({
+          key: `${id}-walk-${dir}`,
+          frames: this.anims.generateFrameNumbers('walk-' + id, { frames: [f, f + 1, f + 2, f + 1] }),
+          frameRate: 8,
+          repeat: -1,
+        });
+      });
+    }
+    this.scene.start('Title');
+  }
+}

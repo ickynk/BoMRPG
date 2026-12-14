@@ -1,0 +1,23 @@
+// Entry point: sets up Phaser and lists the scenes in drawing order.
+import { BootScene } from './scenes/BootScene.js';
+import { TitleScene } from './scenes/TitleScene.js';
+import { WorldScene } from './scenes/WorldScene.js';
+import { VisionScene } from './scenes/VisionScene.js';
+import { UIScene } from './scenes/UIScene.js';
+
+const config = {
+  type: Phaser.AUTO,
+  parent: 'game',
+  width: 1280,
+  height: 720,
+  backgroundColor: '#07080f',
+  pixelArt: true,
+  roundPixels: true,
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  input: { gamepad: true },
+  physics: { default: 'arcade', arcade: { debug: false } },
+  // Order matters: later scenes draw on top of earlier ones.
+  scene: [BootScene, TitleScene, WorldScene, VisionScene, UIScene],
+};
+
+window.game = new Phaser.Game(config);
