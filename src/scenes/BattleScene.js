@@ -35,16 +35,22 @@ export class BattleScene extends Phaser.Scene {
     this.tipText = null;
     this.tippedCommand = false;
     this.spiMod = 0; // party Spirit change for this battle (murmuring lowers it, Encourage raises it)
+    // "Endure" battles (data/battle.json "endure"): no attacking, just guard and heal until the turns run out.
+    this.cfg = (B.endure || {})[this.groupId] || null;
+    this.turns = 0;
+    this.anger = 1;
+    this.fled = false;
     this.drawBackground();
 
     // Party
-    this.party = B.order.map((id, i) => {
+    this.party = (this.cfg ? this.cfg.party : B.order).map((id, i) => {
       const st = State.stats(B, id);
       const saved = State.party[id];
       const f = {
         id, side: 'party', name: st.name, lv: st.lv, maxHp: st.maxHp, maxFp: st.maxFp,
         hp: Math.max(1, Math.min(saved.hp, st.maxHp)), fp: Math.min(saved.fp, st.maxFp),
-        str: st.str, spi: st.spi, spd: st.spd, skills: st.skills, atb: rand(10, 60), defending: false,
+        str: st.str, spi: st.spi, spd: st.spd, atb: rand(10, 60), defending: false,
+        skills: this.cfg ? this.cfg.skills[id].filter((k) => !B.skills[k].needs || State.has(B.skills[k].needs)) : st.skills,
       };
       const [x, y] = PARTY_POS[i];
       f.home = { x, y };
@@ -78,7 +84,8 @@ export class BattleScene extends Phaser.Scene {
       const n = this.enemies.filter((e) => e.id === id).length;
       return n > 1 ? `${n} ${B.enemies[id].plural || B.enemies[id].name + 's'}` : B.enemies[id].name;
     }).join(' and ');
-    this.say(`${names} ${this.enemies.length > 1 ? 'block' : 'blocks'} the way!`);
+    this.say(this.cfg ? this.cfg.intro : `${names} ${this.enemies.length > 1 ? 'block' : 'blocks'} the way!`);
+    if (this.cfg) this.tip(this.cfg.tip);
     if (this.tutorial) {
       this.tip('Each person has a Readiness gauge (the gold bar). When it fills, choose what they do.\n'
         + 'Up/Down to choose, Enter to confirm, Esc to go back. Gauges pause while you choose.');
@@ -196,7 +203,7 @@ export class BattleScene extends Phaser.Scene {
 
   async hit(att, target, power = 1) {
     const dmg = this.damage(att, target, power);
-    target.hp = Math.max(0, target.hp - dmg);
+    target.hp = Math.max(this.cfg ? 1 : 0, target.hp - dmg); // in an endure battle, Nephi and Sam always endure
     Audio.sfx('hit');
     if (target.side === 'party') {
       target.sprite.setFrame(3);
@@ -300,6 +307,7 @@ export class BattleScene extends Phaser.Scene {
   async enemyTurn(e) {
     e.atb = 0;
     e.defending = false;
+    if (this.cfg) return this.endureTurn(e);
     const target = pick(this.alive(this.party));
     if (!target) return;
     this.say(`${e.name} attacks ${target.name}!`);
@@ -307,6 +315,58 @@ export class BattleScene extends Phaser.Scene {
     await this.tween({ targets: e.sprite, x: e.home.x + 60, duration: 160, yoyo: true });
     await this.hit(e, target);
     await this.wait(250);
+  }
+
+  // Endure battle: the brothers' blows grow harder each turn, and a big rod strike is
+  // announced one turn ahead so the player can Defend or Shield.
+  async endureTurn(e) {
+    const C = this.cfg;
+    this.turns++;
+    this.anger = Math.min(C.maxAnger, this.anger + C.angerPerTurn);
+    const shield = this.party.find((p) => p.shielding);
+    let target = pick(this.party);
+    if (shield && target !== shield) { target = shield; this.say(`${shield.name} steps in front of his brother!`); await this.wait(600); }
+    if (!e.charging && Math.random() < C.telegraph) {
+      e.charging = true;
+      e.sprite.setTint(0xffc080);
+      this.say(`${e.name} raises ${C.weapon || 'the rod'} high! Defend!`);
+      await this.wait(900);
+      return;
+    }
+    const big = e.charging;
+    e.charging = false;
+    e.sprite.clearTint();
+    if (target.dodging) {
+      target.dodging = false;
+      this.say(`${target.name} dodges the blow!`);
+      await this.tween({ targets: e.sprite, x: e.home.x + 60, duration: 160, yoyo: true });
+      await this.tween({ targets: target.sprite, x: target.home.x + 40, duration: 120, yoyo: true });
+      this.floatText(target, 'Miss', '#ffffff');
+      await this.wait(300);
+      return;
+    }
+    this.say(big ? `${e.name} brings ${C.weapon || 'the rod'} down hard!` : `${e.name} strikes at ${target.name} with ${C.weapon || 'a rod'}.`);
+    Audio.sfx('attack');
+    await this.tween({ targets: e.sprite, x: e.home.x + 60, duration: 160, yoyo: true });
+    await this.hit(e, target, this.anger * (big ? C.bigPower : 1));
+    await this.wait(250);
+  }
+
+  // Flee (endure battles with "flee"): fails at first, then gets likelier each turn.
+  async doFlee(f) {
+    const F = this.cfg.flee;
+    const ok = this.turns >= F.maxTurns || (this.turns >= F.minTurns && Math.random() < F.chance + 0.08 * (this.turns - F.minTurns));
+    Audio.sfx('cancel');
+    if (!ok) {
+      this.say(this.cfg.fleeFail);
+      await this.tween({ targets: f.sprite, x: f.home.x + 50, duration: 180, yoyo: true });
+      await this.wait(400);
+      return;
+    }
+    this.fled = true;
+    this.say(this.cfg.fled);
+    f.sprite.setFlipX(true);
+    await this.tween({ targets: f.sprite, x: this.scale.width + 80, duration: 700 });
   }
 
   // ---------- player commands ----------
@@ -321,8 +381,14 @@ export class BattleScene extends Phaser.Scene {
       this.tip('Attack hits one enemy. Skill uses Faith. Item uses food or water. Defend halves damage until your next turn.');
     }
     this.say(`${f.name}'s turn.`);
+    f.shielding = false;
+    const attack = this.cfg && this.cfg.flee
+      ? { label: 'Flee', desc: 'Try to break away. Easier the longer you hold out.', act: () => this.run(() => this.doFlee(f)) }
+      : this.cfg
+      ? { label: 'Attack', disabled: true, why: this.cfg.noAttack }
+      : { label: 'Attack', act: () => this.chooseTarget('enemy', (t) => this.doAttack(f, t)) };
     this.menu = this.makeMenu([
-      { label: 'Attack', act: () => this.chooseTarget('enemy', (t) => this.doAttack(f, t)) },
+      attack,
       { label: 'Skill', act: () => this.skillMenu(f) },
       { label: 'Item', act: () => this.itemMenu(f) },
       { label: 'Defend', act: () => this.run(() => this.doDefend(f)) },
@@ -503,6 +569,41 @@ export class BattleScene extends Phaser.Scene {
       await this.wait(500);
       this.say('"I will go and do." Nephi is ready again!');
       await this.wait(800);
+    } else if (id === 'dodge') {
+      f.dodging = true;
+      this.say(`${f.name} watches the sword closely.`);
+      await this.wait(700);
+    } else if (id === 'shield') {
+      const other = this.party.find((p) => p !== f);
+      f.shielding = true;
+      f.defending = true;
+      Audio.sfx('defend');
+      f.sprite.setTint(0xa0c8ff);
+      this.say(`${f.name} shields ${other ? other.name : 'his brother'}. Blows aimed at him will hit ${f.name} instead, halved.`);
+      await this.wait(1100);
+      f.sprite.clearTint();
+    } else if (id === 'plead') {
+      this.anger = Math.max(1, this.anger - sk.calm);
+      this.sparkle(f, 0xfff0b0);
+      this.say(`${f.name} pleads with his brothers. Their blows grow a little softer.`);
+      await this.wait(1100);
+    } else if (id === 'bind') {
+      Audio.sfx('heal');
+      for (const p of this.party) {
+        const amt = Math.round((f.spi + this.spiMod) * 1.2 + 8);
+        p.hp = Math.min(p.maxHp, p.hp + amt);
+        this.sparkle(p, 0x90ffa0);
+        this.floatText(p, '+' + amt, '#90ff90');
+      }
+      await this.wait(900);
+    } else if (id === 'befaithful') {
+      this.spiMod = Math.min(4, this.spiMod + 2);
+      this.addMurmur('laman', -sk.murmur);
+      this.addMurmur('lemuel', -sk.murmur);
+      for (const p of this.party) if (p.hp > 0) this.sparkle(p, 0xfff0b0);
+      await this.wait(700);
+      this.say('"Let us be faithful." The whole family\'s Spirit rises.');
+      await this.wait(900);
     } else if (id === 'mend') {
       const amt = Math.round((f.spi + this.spiMod) * 2.2 + 12);
       t.hp = Math.min(t.maxHp, t.hp + amt);
@@ -539,6 +640,10 @@ export class BattleScene extends Phaser.Scene {
 
   // ---------- end of battle ----------
   checkEnd() {
+    if (this.cfg) {
+      if (this.cfg.flee ? this.fled : this.turns >= this.cfg.turns) { this.endured(); return true; }
+      return false;
+    }
     if (this.alive(this.enemies).length === 0) { this.win(); return true; }
     if (this.alive(this.party).length === 0) { this.lose(); return true; }
     return false;
@@ -581,6 +686,20 @@ export class BattleScene extends Phaser.Scene {
     await this.wait(600);
     this.showResult(lines.join('\n'));
     if (leveled) this.time.delayedCall(700, () => Audio.sfx('level_up'));
+    this.result = { won: true };
+  }
+
+  async endured() {
+    this.mode = 'end';
+    this.closeMenus();
+    this.active = null;
+    this.cursor.setVisible(false);
+    this.clearTip();
+    for (const f of this.party) { State.party[f.id].hp = f.hp; State.party[f.id].fp = f.fp; }
+    for (const e of this.enemies) { e.sprite.clearTint(); e.charging = false; }
+    this.say('...');
+    await this.wait(700);
+    this.showResult(this.cfg.done);
     this.result = { won: true };
   }
 

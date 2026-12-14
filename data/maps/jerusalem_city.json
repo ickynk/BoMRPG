@@ -1,0 +1,239 @@
+{
+  "_help": "Jerusalem, the whole city, for the return in 1 Nephi 3-4. Laban's large house is in the north-west (door at x 10, y 8); the town square with the well is in the middle; the gate is in the south wall. Buildings, streets and townspeople are flavor. 'chase' lists who runs after the player and when: the first entry whose flags match is used.",
+  "name": "Jerusalem",
+  "music": "city",
+  "rows": [
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,RRRRRRRRRRRRRRRR,,RRR,RRR,,,,,RRRRRRR,,,,,,RRR,,RRRRRRRCC",
+    "CC,RRRRRRRRRRRRRRRR,,RRR,RRR,,,,,RRRRRRR,,RRR,RRR,,RRRRRRRCC",
+    "CC,RRRRRRRRRRRRRRRR,,RRR,RRR,,,,,RRRRRRR,,RRR,RRR,,RRRRRRRCC",
+    "CC,RRRRRRRRRRRRRRRR,,RRR,RRR,,,,,RRRRRRR,,RRR,RRR,,RRRRRRRCC",
+    "CC,RRRRRRRRRRRRRRRR,,RRR,RRR,,,,,RRRRRRR,,RRR,LeL,,RRRRRRRCC",
+    "CC,LOLLOLLdLLOLLOLL,,LeL,LeL,,,,,LOLLeLL,,LeL,,,,,,LeLLOLLCC",
+    "CC,,,,,,I,,,I,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,,,,,,,,,,,,,,,,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CCXRRR,RRR,,RRR,RRR,,RRRRRRR,,,,,RRR,RRR,,,,,,RRR,,RRRRRRRCC",
+    "CC,RRR,RRR,,RRR,RRR,,RRRRRRR,,,,,RRR,RRR,,RRR,RRR,,RRRRRRRCC",
+    "CC,RRR,RRR,,RRR,RRR,,RRRRRRR,,,,,RRR,RRR,,RRR,RRR,,RRRRRRRCC",
+    "CC,RRR,RRR,,RRR,RRR,,RRRRRRR,,,,,RRR,RRR,,RRR,RRR,,RRRRRRRCC",
+    "CC,RRRXRRR,,RRR,RRR,,RRRRRRR,,,,,RRR,RRR,,RRR,LeL,,RRRRRRRCC",
+    "CC,LeL,LeL,,LeL,LeL,,LOLLeLL,,,,,LeL,LeL,,LeL,,,,,,LOLeOLLCC",
+    "CC,,,,,,,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,,,,,,,,,,,X,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,RRRRRRR,,RRR,RRR,,,,,,,,,,,,,,,,,,,,,,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRRRRRR,,RRR,RRR,,,,MMMMX,,,,,,,,,,,,,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRRRRRR,,RRR,RRR,,,,,,,,,,,,,,,,,,,,,,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRRRRRR,,RRR,RRR,,,,,,,,,,,,,,,Y,,,,,,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRRRRRR,,RRR,RRR,,,Y,,,,,,,,,,,,,,,Y,,,RRRRRRR,,RRR,LeLCC",
+    "CC,LeLLOLL,,LeL,LeL,,,,,,,,,,,,,,,,,,,,,,,LOLLeLL,,LeL,,,,CC",
+    "CC,,,,,,,,,,,,,,,,,,,,,,,,,,,,U,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,,,,,,,,,,,,,,,,,,,,,,n,,,,,,,,,,,n,,,,,,,,J,,,,,,,,,,,,CC",
+    "CC,RRR,RRR,,RRR,RRR,,,,,,,Y,,,,,,,,,,,,,,,RRR,RRR,,,,,,RRRCC",
+    "CC,RRR,RRR,,RRR,RRRX,,,,,,,,,,,,,,,,,,Y,,,RRR,RRR,,RRR,RRRCC",
+    "CC,RRR,RRR,,RRR,RRR,,,Y,,,,,,,,,,,,,,,,,,,RRR,RRR,,RRR,RRRCC",
+    "CC,RRR,RRR,,RRR,RRR,,,,,,,,,,,,,,,,,,,,,,,RRR,RRR,,RRR,RRRCC",
+    "CC,RRR,RRR,,RRR,RRR,,,,,,,,,,,,,,XMMMM,,,,RRR,LeL,,RRR,RRRCC",
+    "CC,LeL,LeL,,LeL,LeL,,,,,,,,,,,,,,,,,,,,,,,LeL,,,,,,LeL,LeLCC",
+    "CCJ,,,,,,,,,,,,,,,,,,,,,,,,J,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,,,,,,,,J,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,RRR,RRR,,RRRRRRR,,RRRRRRR,,,,,RRRRRRR,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRR,RRR,,RRRRRRR,,RRRRRRR,,,,,RRRRRRR,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRR,RRR,,RRRRRRR,,RRRRRRR,,,,,RRRRRRR,,RRRRRRR,,RRR,RRRCC",
+    "CC,RRR,RRR,,RRRRRRR,,RRRRRRR,,,,,RRRRRRR,XRRRRRRR,,RRR,RRRCC",
+    "CC,LeL,LeL,,LOeLOLL,,LOLLeLL,,,,,LOLLOeL,,LOLLOeL,,LeL,LeLCC",
+    "CC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CC,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCGGCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+  ],
+  "respawn": {
+    "x": 30,
+    "y": 38,
+    "dir": "up"
+  },
+  "chase": [
+    {
+      "if": "lamanFleeing",
+      "char": "servant",
+      "spawn": [
+        [
+          10,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "speed": 70,
+      "delay": 1200,
+      "battle": "laman_servants"
+    },
+    {
+      "if": "fleeing",
+      "unless": "escaped",
+      "char": "servant",
+      "spawn": [
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "speed": 78,
+      "delay": 1200,
+      "battle": "servants3",
+      "posts": [
+        [
+          24,
+          22
+        ],
+        [
+          36,
+          22
+        ],
+        [
+          23,
+          29
+        ],
+        [
+          37,
+          29
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          30,
+          17
+        ],
+        [
+          44,
+          25
+        ],
+        [
+          15,
+          25
+        ]
+      ],
+      "postRadius": 5
+    }
+  ],
+  "npcs": [
+    {
+      "id": "merchant",
+      "char": "merchant",
+      "x": 25,
+      "y": 21,
+      "dir": "down",
+      "talk": [
+        {
+          "script": "city_merchant"
+        }
+      ]
+    },
+    {
+      "id": "elder",
+      "char": "elder",
+      "x": 33,
+      "y": 26,
+      "dir": "left",
+      "talk": [
+        {
+          "script": "city_elder"
+        }
+      ]
+    },
+    {
+      "id": "townswoman",
+      "char": "townswoman",
+      "x": 31,
+      "y": 26,
+      "dir": "up",
+      "talk": [
+        {
+          "script": "city_woman"
+        }
+      ]
+    },
+    {
+      "id": "townsman",
+      "char": "townsman",
+      "x": 45,
+      "y": 9,
+      "dir": "down",
+      "talk": [
+        {
+          "script": "city_man"
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "char": "guard",
+      "x": 27,
+      "y": 39,
+      "dir": "right",
+      "talk": [
+        {
+          "script": "guard_return"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "x": 30,
+      "y": 24,
+      "script": "well_city"
+    }
+  ],
+  "exits": [
+    {
+      "x": 29,
+      "y": 41,
+      "to": "jerusalem_outside",
+      "tx": 15,
+      "ty": 5,
+      "dir": "down"
+    },
+    {
+      "x": 30,
+      "y": 41,
+      "to": "jerusalem_outside",
+      "tx": 16,
+      "ty": 5,
+      "dir": "down"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "to": "laban_house",
+      "tx": 10,
+      "ty": 11,
+      "dir": "up",
+      "if": "lamanTurn",
+      "unless": "lamanThrustOut"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "to": "laban_house",
+      "tx": 10,
+      "ty": 11,
+      "dir": "up",
+      "if": "gotRiches",
+      "unless": "thrustOut"
+    }
+  ]
+}

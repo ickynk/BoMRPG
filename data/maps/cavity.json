@@ -39,6 +39,10 @@
       "if": "escaped",
       "talk": [
         {
+          "if": "angelCame",
+          "script": "sam_after_angel"
+        },
+        {
           "script": "sam_cave"
         }
       ]
@@ -52,7 +56,11 @@
       "if": "escaped",
       "talk": [
         {
-          "script": "laman_cave"
+          "unless": "angelCame",
+          "script": "brothers_smite"
+        },
+        {
+          "script": "laman_after_angel"
         }
       ]
     },
@@ -64,6 +72,10 @@
       "dir": "left",
       "if": "escaped",
       "talk": [
+        {
+          "unless": "angelCame",
+          "script": "brothers_smite"
+        },
         {
           "script": "lemuel_cave"
         }

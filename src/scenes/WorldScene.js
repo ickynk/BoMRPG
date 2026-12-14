@@ -102,6 +102,9 @@ export class WorldScene extends Phaser.Scene {
       if (n.pose) this.setPose(a, n.pose, n.x, n.y);
     }
 
+    // Who you control: Nephi, or Laman during his turn at Laban's house (1 Nephi 3:11-14).
+    const as = State.has('playingLaman') ? 'laman' : 'nephi';
+    if (this.player.charId !== as) { this.player.charId = as; this.player.setTexture('walk-' + as, 1); }
     this.placePlayer(tx, ty, dir);
     this.player.setVisible(!opts.hidePlayer);
     if (opts.hidePlayer) {
@@ -136,29 +139,45 @@ export class WorldScene extends Phaser.Scene {
   // A map's "chase" makes characters run after Nephi. If one catches him, a battle starts;
   // afterwards they start again from where they came in. See docs/EDITING.md.
   setupChase() {
-    const c = this.mapData.chase;
-    if (!c || !State.check(c)) return;
-    this.chase = { def: c, list: [], startAt: this.time.now + (c.delay ?? 1500) };
+    // "chase" can be one entry or a list; the first whose flags match is used.
+    const list = [].concat(this.mapData.chase || []);
+    const c = list.find((e) => State.check(e));
+    if (!c) return;
+    this.chase = { def: c, list: [], posts: [], startAt: this.time.now + (c.delay ?? 1500) };
+    this.placePosts();
+  }
+
+  // Servants already standing in the streets (posts). They join the chase when Nephi comes close.
+  placePosts() {
+    const c = this.chase;
+    c.posts.forEach((s) => s.destroy());
+    c.posts = (c.def.posts || []).map(([x, y]) => {
+      const s = this.makeChaser(x, y);
+      s.waiting = true;
+      return s;
+    });
+  }
+
+  makeChaser(x, y) {
+    const c = this.chase;
+    const p = tileToPx(x, y);
+    const s = this.physics.add.sprite(p.x, p.y, 'walk-' + c.def.char, 1).setOrigin(0.5, 1);
+    s.body.setSize(18, 12).setOffset(7, 34);
+    s.charId = c.def.char;
+    s.dir = 'down';
+    s.lag = Math.random() * 0.15; // each one a little slower, so they don't stack up
+    this.physics.add.collider(s, this.layer);
+    return s;
   }
 
   clearChase() {
-    if (this.chase) this.chase.list.forEach((s) => s.destroy());
+    if (this.chase) { this.chase.list.forEach((s) => s.destroy()); this.chase.posts.forEach((s) => s.destroy()); }
     this.chase = null;
   }
 
   spawnChasers() {
     const c = this.chase;
-    c.list.forEach((s) => s.destroy());
-    c.list = c.def.spawn.map(([x, y], i) => {
-      const p = tileToPx(x, y);
-      const s = this.physics.add.sprite(p.x, p.y, 'walk-' + c.def.char, 1).setOrigin(0.5, 1);
-      s.body.setSize(18, 12).setOffset(7, 34);
-      s.charId = c.def.char;
-      s.dir = 'down';
-      s.lag = i * 0.12; // each one is a little slower, so they don't stack up
-      this.physics.add.collider(s, this.layer);
-      return s;
-    });
+    c.list.push(...c.def.spawn.map(([x, y]) => this.makeChaser(x, y)));
     Audio.sfx('encounter');
   }
 
@@ -166,11 +185,21 @@ export class WorldScene extends Phaser.Scene {
     const c = this.chase;
     if (!c || this.busy) { if (c) c.list.forEach((s) => { s.setVelocity(0, 0); s.anims.stop(); }); return; }
     const p = this.player;
-    if (!c.list.length) {
+    // Posted servants who spot Nephi join in.
+    const R = (c.def.postRadius || 5) * TILE;
+    for (const s of [...c.posts]) {
+      s.setDepth(s.y);
+      if (Math.hypot(p.x - s.x, p.y - s.y) < R) {
+        c.posts.splice(c.posts.indexOf(s), 1);
+        s.waiting = false;
+        c.list.push(s);
+        this.floatMark(s);
+      }
+    }
+    if (!c.spawned) {
       // They come in only once Nephi has a head start (at least 5 tiles from where they appear).
       const near = c.def.spawn.some(([x, y]) => { const q = tileToPx(x, y); return Math.hypot(q.x - p.x, q.y - p.y) < 160; });
-      if (this.time.now >= c.startAt && !near) this.spawnChasers();
-      return;
+      if (this.time.now >= c.startAt && !near) { this.spawnChasers(); c.spawned = true; }
     }
     for (const s of c.list) {
       s.setDepth(s.y);
@@ -181,7 +210,8 @@ export class WorldScene extends Phaser.Scene {
         c.list.forEach((o) => o.destroy());
         c.list = [];
         await this.runScript([{ battle: c.def.battle }]);
-        if (this.chase === c) c.startAt = this.time.now + (c.def.delay ?? 1500) + 2000;
+        // Afterwards the ones from the door come again, with a head start for Nephi.
+        if (this.chase === c) { c.startAt = this.time.now + (c.def.delay ?? 1500) + 2000; c.spawned = false; }
         return;
       }
       // Head for the next tile on the shortest path, so market stalls and walls don't stop them.
@@ -227,6 +257,13 @@ export class WorldScene extends Phaser.Scene {
     if (step[0] === b.x && step[1] === b.y) { s.goal = null; return { x: target.x, y: target.y }; }
     s.goal = { x: step[0] * TILE + TILE / 2, y: step[1] * TILE + TILE / 2 };
     return { x: s.goal.x, y: s.goal.y + 6 };
+  }
+
+  // A "!" over a servant who has just spotted Nephi.
+  floatMark(s) {
+    const t = this.add.text(s.x, s.y - 52, '!', { fontFamily: 'Georgia, serif', fontSize: '18px', color: '#ffe680', fontStyle: 'bold' })
+      .setOrigin(0.5).setDepth(6000).setStroke('#000000', 3);
+    this.tweens.add({ targets: t, y: t.y - 10, alpha: 0, duration: 700, delay: 300, onComplete: () => t.destroy() });
   }
 
   rollEncounter() {
@@ -532,7 +569,8 @@ export class WorldScene extends Phaser.Scene {
       this.time.delayedCall(1200, () => fx.forEach((o) => o.destroy()));
     } else if (c.effect === 'light') {
       // A soft light from above on someone (shown only as light).
-      const a = c.who ? this.actors[c.who] : this.player;
+      // At a tile (x, y), on someone ("who"), or on Nephi.
+      const a = c.x !== undefined ? tileToPx(c.x, c.y) : (c.who ? this.actors[c.who] : this.player);
       const g = this.add.image(a.x, a.y - 60, 'glow').setOrigin(0.5, 0.5).setScale(0.8, 4).setTint(0xfff2c0).setAlpha(0)
         .setBlendMode(Phaser.BlendModes.ADD).setDepth(5000);
       const halo = this.add.image(a.x, a.y - 20, 'glow').setScale(1.2).setTint(0xfff8e0).setAlpha(0)
@@ -586,7 +624,7 @@ export class WorldScene extends Phaser.Scene {
       else if (vx && !vy) dir = vx > 0 ? 'right' : 'left';
       else if (!(DIR_VEC[dir][0] === vx || DIR_VEC[dir][1] === vy)) dir = vx > 0 ? 'right' : 'left';
       p.dir = dir;
-      p.anims.play(`nephi-walk-${dir}`, true);
+      p.anims.play(`${p.charId}-walk-${dir}`, true);
     } else {
       p.setVelocity(0, 0);
       if (p.anims.isPlaying) this.face(p, p.dir);

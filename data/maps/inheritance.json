@@ -1,5 +1,5 @@
 {
-  "_help": "The land of Lehi's inheritance (1 Nephi 3:16, 22). The house, the storehouse and the fields are flavor. The three chests are the gold, the silver and the precious things.",
+  "_help": "Lehi's house and land, outside the city: the land of his inheritance (1 Nephi 2:4; 3:16, 22). In Chapter 1 it is the family's home: the door leads into Lehi's house and the road west leads to the Jerusalem street. After the family leaves, the road west leads outside the walls, and the brothers come back for the riches. The house, storehouse and fields are flavor.",
   "name": "The land of our inheritance",
   "music": "home",
   "rows": [
@@ -8,7 +8,7 @@
     "kggggggggggggggggggggggggggggk",
     "kggyggyggyggggRRRRRRRRgggggggk",
     "kgggggggggggggRRRRRRRRgggggggk",
-    "kgggyggyggygg=LLOLeLOLgggggggk",
+    "kgggyggyggygg=LLOLdLOLgggggggk",
     "kgggggggggggg=gVgg=ggggggggggk",
     "kggyggygggggg======ggggggggggk",
     "kgggggggggggg=gggggggggggggggk",
@@ -31,6 +31,7 @@
   },
   "onEnter": [
     {
+      "if": "lamanBack",
       "unless": "atInheritance",
       "script": "inheritance_arrive"
     }
@@ -47,7 +48,8 @@
         {
           "script": "sam_inheritance"
         }
-      ]
+      ],
+      "if": "lamanBack"
     },
     {
       "id": "laman",
@@ -60,7 +62,8 @@
         {
           "script": "laman_inheritance"
         }
-      ]
+      ],
+      "if": "lamanBack"
     },
     {
       "id": "lemuel",
@@ -73,7 +76,8 @@
         {
           "script": "lemuel_inheritance"
         }
-      ]
+      ],
+      "if": "lamanBack"
     }
   ],
   "objects": [
@@ -81,29 +85,52 @@
       "x": 15,
       "y": 6,
       "unless": "gotGold",
-      "script": "gather_gold"
+      "script": "gather_gold",
+      "if": "lamanBack"
     },
     {
       "x": 24,
       "y": 13,
       "unless": "gotSilver",
-      "script": "gather_silver"
+      "script": "gather_silver",
+      "if": "lamanBack"
     },
     {
       "x": 6,
       "y": 12,
       "unless": "gotPrecious",
-      "script": "gather_precious"
+      "script": "gather_precious",
+      "if": "lamanBack"
     },
     {
       "x": 18,
       "y": 5,
-      "script": "inheritance_door"
+      "script": "inheritance_door",
+      "if": "leftCity"
     },
     {
       "x": 25,
       "y": 12,
-      "script": "inheritance_door"
+      "script": "inheritance_door",
+      "if": "leftCity"
+    },
+    {
+      "x": 15,
+      "y": 6,
+      "unless": "leftCity",
+      "script": "chest_gold"
+    },
+    {
+      "x": 24,
+      "y": 13,
+      "unless": "leftCity",
+      "script": "chest_gold"
+    },
+    {
+      "x": 6,
+      "y": 12,
+      "unless": "leftCity",
+      "script": "chest_gold"
     }
   ],
   "changes": [
@@ -130,11 +157,32 @@
     {
       "x": 0,
       "y": 9,
+      "to": "jerusalem_street",
+      "tx": 36,
+      "ty": 9,
+      "dir": "left",
+      "sfx": "none",
+      "unless": "leftCity"
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "to": "jerusalem_street",
+      "tx": 36,
+      "ty": 10,
+      "dir": "left",
+      "sfx": "none",
+      "unless": "leftCity"
+    },
+    {
+      "x": 0,
+      "y": 9,
       "to": "jerusalem_outside",
       "tx": 29,
       "ty": 9,
       "dir": "left",
-      "sfx": "none"
+      "sfx": "none",
+      "if": "leftCity"
     },
     {
       "x": 0,
@@ -143,7 +191,17 @@
       "tx": 29,
       "ty": 10,
       "dir": "left",
-      "sfx": "none"
+      "sfx": "none",
+      "if": "leftCity"
+    },
+    {
+      "x": 18,
+      "y": 5,
+      "to": "lehi_house",
+      "tx": 9,
+      "ty": 13,
+      "dir": "up",
+      "unless": "leftCity"
     }
   ]
 }

@@ -384,6 +384,56 @@
         }
       ],
       "discuss": "The brothers did their best and still lost everything. Does doing the right thing always work out right away?"
+    },
+    {
+      "id": "angel-in-cave",
+      "title": "An angel stops the rod",
+      "ref": "1 Nephi 3:28-30",
+      "verses": [
+        {
+          "v": 28,
+          "text": "And it came to pass that Laman was angry with me, and also with my father; and also was Lemuel, for he hearkened unto the words of Laman. Wherefore Laman and Lemuel did speak many hard words unto us, their younger brothers, and they did smite us even with a rod."
+        },
+        {
+          "v": 29,
+          "text": "And it came to pass as they smote us with a rod, behold, an angel of the Lord came and stood before them, and he spake unto them, saying: Why do ye smite your younger brother with a rod? Know ye not that the Lord hath chosen him to be a ruler over you, and this because of your iniquities? Behold ye shall go up to Jerusalem again, and the Lord will deliver Laban into your hands."
+        },
+        {
+          "v": 30,
+          "text": "And after the angel had spoken unto us, he departed."
+        }
+      ],
+      "note": "In the game, Nephi and Sam only guard and heal during this fight. The text does not say they struck back.",
+      "discuss": "Nephi and Sam were hurt by their own brothers. How did the Lord help them? How can we help someone who is being treated unkindly?"
+    },
+    {
+      "id": "strong-like-moses",
+      "title": "\"Let us be strong like unto Moses\"",
+      "ref": "1 Nephi 3:31; 4:1-4",
+      "verses": [
+        {
+          "v": "3:31",
+          "text": "And after the angel had departed, Laman and Lemuel again began to murmur, saying: How is it possible that the Lord will deliver Laban into our hands? Behold, he is a mighty man, and he can command fifty, yea, even he can slay fifty; then why not us?"
+        },
+        {
+          "v": "4:1",
+          "text": "And it came to pass that I spake unto my brethren, saying: Let us go up again unto Jerusalem, and let us be faithful in keeping the commandments of the Lord; for behold he is mightier than all the earth, then why not mightier than Laban and his fifty, yea, or even than his tens of thousands?"
+        },
+        {
+          "v": "4:2",
+          "text": "Therefore let us go up; let us be strong like unto Moses; for he truly spake unto the waters of the Red Sea and they divided hither and thither, and our fathers came through, out of captivity, on dry ground, and the armies of Pharaoh did follow and were drowned in the waters of the Red Sea."
+        },
+        {
+          "v": "4:3",
+          "text": "Now behold ye know that this is true; and ye also know that an angel hath spoken unto you; wherefore can ye doubt? Let us go up; the Lord is able to deliver us, even as our fathers, and to destroy Laban, even as the Egyptians."
+        },
+        {
+          "v": "4:4",
+          "text": "Now when I had spoken these words, they were yet wroth, and did still continue to murmur; nevertheless they did follow me up until we came without the walls of Jerusalem."
+        }
+      ],
+      "note": "The Temptation battle in this scene is symbolic. The whispers echo the brothers' murmuring in 1 Nephi 3:31.",
+      "discuss": "Nephi remembered how the Lord helped Moses. What is a time the Lord helped you or your family that you can remember when things are hard?"
     }
   ]
 }
