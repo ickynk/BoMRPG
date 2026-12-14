@@ -10,6 +10,7 @@ export class TitleScene extends Phaser.Scene {
   create() {
     const { width: W, height: H } = this.scale;
     this.controls = new Controls(this);
+    this.starting = false;
 
     // Night sky with gently twinkling stars over a city-wall silhouette.
     this.add.rectangle(0, 0, W, H, 0x0b1030).setOrigin(0);
@@ -33,6 +34,7 @@ export class TitleScene extends Phaser.Scene {
     this.options = [];
     if (State.hasSave()) this.options.push({ label: 'Continue', act: () => this.start(true) });
     this.options.push({ label: 'New game', act: () => this.start(false) });
+    this.options.push({ label: 'Battle test', act: () => this.battleTest() });
     this.optionTexts = this.options.map((o, i) =>
       this.add.text(W / 2, 380 + i * 50, o.label, { fontFamily: FONT, fontSize: '32px', color: '#ffffff' }).setOrigin(0.5));
     this.cursor = this.add.text(0, 0, '▶', { fontFamily: FONT, fontSize: '24px', color: '#f1dca0' }).setOrigin(0.5);
@@ -61,6 +63,24 @@ export class TitleScene extends Phaser.Scene {
       this.scene.start('World', { continue: cont });
       this.scene.launch('Vision');
       this.scene.launch('UI');
+    });
+  }
+
+  // Jumps straight into a random fight to try out combat. Uses the saved party if there is one.
+  battleTest() {
+    if (this.starting) return;
+    this.starting = true;
+    if (!State.load()) State.reset();
+    const B = this.cache.json.get('battle');
+    State.ensureParty(B);
+    const groups = Object.keys(B.groups);
+    const group = groups[Phaser.Math.Between(0, groups.length - 1)];
+    this.cameras.main.fadeOut(300, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.start('Battle', {
+        group, tutorial: group === 'tutorial',
+        onDone: () => { State.healParty(B); this.scene.start('Title'); },
+      });
     });
   }
 

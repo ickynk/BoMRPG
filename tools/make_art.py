@@ -7,6 +7,7 @@ It writes:
   assets/tiles/tileset_guide.png   the same tiles at 3x with their numbers
   assets/characters/townsfolk/*    recolored walk sheets for townspeople
   assets/fx/glow.png, book.png     light and book used in the vision scene
+  assets/enemies/*.png             enemy battle sprites (128 x 64: idle, hurt)
 
 Running it again OVERWRITES those files. If you have drawn your own tileset,
 do not run this script (or move your file somewhere safe first).
@@ -331,6 +332,126 @@ def wall_shadow_floor(rng):
     return im
 
 
+
+# ---------- part 2: packing, wilderness and camp ----------
+
+def tent_bundle(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([3, 10, 28, 27], radius=6, fill=(150, 110, 70), outline=OUT)
+    for x in (9, 16, 23):
+        d.line([(x, 10), (x, 27)], fill=(110, 75, 45))
+    d.line([(3, 18), (28, 18)], fill=(200, 170, 120))
+    return im
+
+
+def chest(rng):
+    im = floor_plaster(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([4, 10, 27, 27], fill=(120, 75, 40), outline=OUT)
+    d.rectangle([4, 10, 27, 15], fill=(140, 90, 50), outline=OUT)
+    for x, c in ((8, (240, 200, 60)), (14, (210, 210, 220)), (20, (240, 200, 60))):
+        d.ellipse([x, 5, x + 5, 10], fill=c, outline=(120, 90, 20))
+    d.rectangle([14, 16, 17, 20], fill=(220, 190, 80))
+    return im
+
+
+def sand(rng):
+    im = tile()
+    noise(im, (214, 190, 140), 6, rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(2):
+        y = rng.randint(4, 28)
+        x = rng.randint(0, 16)
+        d.arc([x, y, x + 14, y + 6], 200, 340, fill=(190, 165, 115))
+    return im
+
+
+def desert_rock(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    d.polygon([(3, 29), (6, 14), (13, 8), (24, 10), (29, 20), (28, 29)], fill=(165, 140, 110), outline=OUT)
+    d.line([(9, 16), (15, 12)], fill=(195, 175, 145))
+    return im
+
+
+def palm(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    d.line([(16, 31), (15, 12)], fill=(120, 85, 50), width=3)
+    for (x1, y1) in ((2, 12), (30, 12), (6, 2), (26, 3), (16, 0)):
+        d.line([(16, 10), (x1, y1)], fill=(70, 120, 55), width=3)
+    d.ellipse([12, 7, 20, 14], fill=(90, 140, 60))
+    return im
+
+
+def shrub(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(5):
+        x, y = rng.randint(6, 20), rng.randint(10, 20)
+        d.ellipse([x, y, x + 9, y + 8], fill=(120, 130, 70), outline=(85, 95, 50))
+    return im
+
+
+def tent_part(rng, part):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    cloth, dark = (165, 120, 80), (120, 85, 55)
+    if part == "tl":
+        d.polygon([(31, 4), (31, 31), (4, 31)], fill=cloth, outline=OUT)
+        d.line([(31, 4), (12, 31)], fill=dark)
+    elif part == "tr":
+        d.polygon([(0, 4), (27, 31), (0, 31)], fill=cloth, outline=OUT)
+        d.line([(0, 4), (19, 31)], fill=dark)
+    elif part == "bl":
+        d.rectangle([4, 0, 31, 26], fill=cloth, outline=OUT)
+        d.polygon([(22, 0), (31, 0), (31, 26), (18, 26)], fill=(60, 40, 30))
+    else:
+        d.rectangle([0, 0, 27, 26], fill=cloth, outline=OUT)
+        d.polygon([(0, 0), (9, 0), (13, 26), (0, 26)], fill=(60, 40, 30))
+    return im
+
+
+def water(rng):
+    im = tile()
+    noise(im, (60, 110, 160), 6, rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(3):
+        x, y = rng.randint(0, 24), rng.randint(2, 28)
+        d.line([(x, y), (x + 6, y)], fill=(150, 190, 220))
+    return im
+
+
+def altar(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    for (x, y) in ((4, 18), (13, 18), (22, 18), (8, 10), (17, 10), (12, 3)):
+        d.rounded_rectangle([x, y, x + 8, y + 8], radius=2, fill=(160, 150, 135), outline=OUT)
+    return im
+
+
+def campfire(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    for a in range(0, 360, 45):
+        import math
+        x = 16 + int(11 * math.cos(math.radians(a)))
+        y = 20 + int(7 * math.sin(math.radians(a)))
+        d.ellipse([x - 3, y - 2, x + 3, y + 2], fill=(130, 125, 115), outline=OUT)
+    d.polygon([(10, 22), (16, 6), (22, 22)], fill=(240, 140, 40))
+    d.polygon([(13, 22), (16, 12), (19, 22)], fill=(255, 220, 90))
+    return im
+
+
+def spring(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    d.ellipse([3, 6, 28, 28], fill=(60, 110, 160), outline=(120, 110, 90))
+    d.line([(10, 15), (18, 15)], fill=(150, 190, 220))
+    return im
+
+
 TILES = [
     # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
     ("void", void),                      # 0
@@ -367,6 +488,20 @@ TILES = [
     ("hill_tree", lambda r: tree(r, grass)),  # 31
     ("floor_shadow", wall_shadow_floor), # 32
     ("street_jar", lambda r: jar(r, cobble)),  # 33
+    ("tent_bundle", tent_bundle),        # 34
+    ("chest_gold", chest),               # 35
+    ("desert_rock", desert_rock),        # 36
+    ("sand", sand),                      # 37
+    ("palm", palm),                      # 38
+    ("shrub", shrub),                    # 39
+    ("tent_tl", lambda r: tent_part(r, "tl")),  # 40
+    ("tent_tr", lambda r: tent_part(r, "tr")),  # 41
+    ("water", water),                    # 42
+    ("altar", altar),                    # 43
+    ("campfire", campfire),              # 44
+    ("spring", spring),                  # 45
+    ("tent_bl", lambda r: tent_part(r, "bl")),  # 46
+    ("tent_br", lambda r: tent_part(r, "br")),  # 47
 ]
 
 
@@ -441,8 +576,55 @@ def make_fx():
     book.save(os.path.join(ROOT, "assets/fx/book.png"))
 
 
+# ---------- battle: enemies (face RIGHT, toward the party) ----------
+# Each enemy sheet is 128 x 64: 2 frames of 64 x 64 (idle, hurt).
+
+def quadruped(d, ox, body, dark, hurt=False):
+    dy = 2 if hurt else 0
+    # legs
+    for x in (14, 22, 38, 46):
+        d.rectangle([ox + x, 44 + dy, ox + x + 4, 58], fill=dark, outline=OUT)
+    # tail
+    d.polygon([(ox + 10, 34 + dy), (ox + 1, 26 + dy), (ox + 4, 38 + dy)], fill=body, outline=OUT)
+    # body
+    d.ellipse([ox + 8, 28 + dy, ox + 52, 48 + dy], fill=body, outline=OUT)
+    # head
+    d.ellipse([ox + 42, 18 + dy, ox + 60, 34 + dy], fill=body, outline=OUT)
+    d.polygon([(ox + 54, 26 + dy), (ox + 63, 29 + dy), (ox + 55, 32 + dy)], fill=body, outline=OUT)
+    d.polygon([(ox + 45, 20 + dy), (ox + 47, 10 + dy), (ox + 51, 19 + dy)], fill=dark, outline=OUT)
+    d.point((ox + 53, 24 + dy), fill=(20, 20, 20))
+    d.ellipse([ox + 14, 58, ox + 50, 62], fill=(0, 0, 0, 70))
+
+
+def make_enemies():
+    out_dir = os.path.join(ROOT, "assets/enemies")
+    os.makedirs(out_dir, exist_ok=True)
+    for name, body, dark in (("jackal", (196, 150, 90), (140, 100, 60)), ("wolf", (140, 140, 145), (90, 90, 95))):
+        im = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        quadruped(d, 0, body, dark)
+        quadruped(d, 64, shade(body, 0.85), dark, hurt=True)
+        im.save(os.path.join(out_dir, f"{name}.png"))
+
+    # Road robber: Laman's battle template recolored, flipped to face right.
+    src = Image.open(os.path.join(ROOT, "assets/characters/laman/laman_battle.png")).convert("RGBA")
+    remap = {(150, 60, 50): (70, 60, 55), (90, 60, 40): (150, 40, 40), (30, 25, 20): (40, 35, 30)}
+    px = src.load()
+    for y in range(src.height):
+        for x in range(src.width):
+            r, g, b, a = px[x, y]
+            if a == 255 and (r, g, b) in remap:
+                px[x, y] = remap[(r, g, b)] + (255,)
+    sheet = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    for i, f in enumerate((0, 3)):
+        frame = src.crop((f * 64, 0, f * 64 + 64, 64)).transpose(Image.FLIP_LEFT_RIGHT)
+        sheet.paste(frame, (i * 64, 0))
+    sheet.save(os.path.join(out_dir, "robber.png"))
+
+
 if __name__ == "__main__":
     make_tileset()
     make_townsfolk()
     make_fx()
+    make_enemies()
     print("Done. Wrote tileset, townsfolk sprites and fx images.")

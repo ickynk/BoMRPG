@@ -531,7 +531,9 @@
       "save": true
     },
     {
-      "endSlice": true
+      "endSlice": true,
+      "title": "Part 1 complete",
+      "text": "Find your father in the street to continue the story.\nYou can open the Scripture journal any time with J."
     }
   ],
   "lehi_preach": [
@@ -540,7 +542,546 @@
       "ref": "1 Nephi 1:18"
     },
     {
-      "narrate": "(To be continued in the full chapter: 1 Nephi 1:19 to 2:4.)"
+      "say": "townsman",
+      "text": "Wickedness? Abominations? Who is he to speak to us like this?"
+    },
+    {
+      "say": "merchant",
+      "text": "A visionary! Next he will tell us a Messiah is coming. Ha!"
+    },
+    {
+      "narrate": "And it came to pass that the Jews did mock him because of the things which he testified of them; for he truly testified of their wickedness and their abominations; and he testified that the things which he saw and heard, and also the things which he read in the book, manifested plainly of the coming of a Messiah, and also the redemption of the world.",
+      "ref": "1 Nephi 1:19"
+    },
+    {
+      "narrate": "And when the Jews heard these things they were angry with him; yea, even as with the prophets of old, whom they had cast out, and stoned, and slain; and they also sought his life, that they might take it away. But behold, I, Nephi, will show unto you that the tender mercies of the Lord are over all those whom he hath chosen, because of their faith, to make them mighty even unto the power of deliverance.",
+      "ref": "1 Nephi 1:20"
+    },
+    {
+      "journal": "lehi-preaches"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Come, Nephi. Let us go home."
+    },
+    {
+      "flag": "preached"
+    },
+    {
+      "fade": "out",
+      "ms": 1000
+    },
+    {
+      "goto": "lehi_house",
+      "x": 13,
+      "y": 6,
+      "dir": "up"
+    },
+    {
+      "tint": "night"
+    },
+    {
+      "show": "lehi",
+      "x": 11,
+      "y": 2,
+      "dir": "down"
+    },
+    {
+      "pose": "lying",
+      "who": "lehi",
+      "x": 11,
+      "y": 2
+    },
+    {
+      "fade": "in",
+      "ms": 1000
+    },
+    {
+      "narrate": "That night...",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "For behold, it came to pass that the Lord spake unto my father, yea, even in a dream, and said unto him: Blessed art thou Lehi, because of the things which thou hast done; and because thou hast been faithful and declared unto this people the things which I commanded thee, behold, they seek to take away thy life.",
+      "ref": "1 Nephi 2:1",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that the Lord commanded my father, even in a dream, that he should take his family and depart into the wilderness.",
+      "ref": "1 Nephi 2:2",
+      "pos": "bottom"
+    },
+    {
+      "fade": "out",
+      "ms": 1000
+    },
+    {
+      "tint": "none"
+    },
+    {
+      "pose": "stand",
+      "who": "lehi",
+      "x": 12,
+      "y": 4,
+      "dir": "down"
+    },
+    {
+      "place": "player",
+      "x": 12,
+      "y": 6,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 1000
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Nephi, the Lord has commanded me in a dream that I should take my family and depart into the wilderness.",
+      "ref": "See 1 Nephi 2:2"
+    },
+    {
+      "narrate": "And it came to pass that he was obedient unto the word of the Lord, wherefore he did as the Lord commanded him.",
+      "ref": "1 Nephi 2:3"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "We will leave our house, and the land of our inheritance, and our gold and our silver. We will take only our family, and provisions, and tents.",
+      "ref": "See 1 Nephi 2:4"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "Help your mother. Gather the provisions, the water skins, and the tents."
+    },
+    {
+      "flag": "packing"
+    },
+    {
+      "objective": "Pack for the journey: provisions (the big jar by the door), water skins (the jar by the west wall), and tents (the rolled cloth in the east room)."
+    },
+    {
+      "save": true
+    }
+  ],
+  "pack_food": [
+    {
+      "if": "packing",
+      "unless": "gotFood",
+      "then": [
+        {
+          "narrate": "You fill a sack with bread, dried figs and grain. Provisions packed."
+        },
+        {
+          "flag": "gotFood"
+        },
+        {
+          "run": "pack_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A big clay jar for grain."
+        }
+      ]
+    }
+  ],
+  "pack_waterskins": [
+    {
+      "if": "packing",
+      "unless": "gotWaterskins",
+      "then": [
+        {
+          "narrate": "You take down the water skins and fill them. Water skins packed."
+        },
+        {
+          "flag": "gotWaterskins"
+        },
+        {
+          "run": "pack_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A clay jar."
+        }
+      ]
+    }
+  ],
+  "pack_tents": [
+    {
+      "if": "packing",
+      "unless": "gotTents",
+      "then": [
+        {
+          "narrate": "You lift the heavy rolls of tent cloth onto your shoulder. Tents packed."
+        },
+        {
+          "flag": "gotTents"
+        },
+        {
+          "run": "pack_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "Rolled-up tent cloth."
+        }
+      ]
+    }
+  ],
+  "pack_check": [
+    {
+      "if": [
+        "gotFood",
+        "gotWaterskins",
+        "gotTents"
+      ],
+      "then": [
+        {
+          "objective": "Everything is packed. Talk to your father."
+        },
+        {
+          "save": true
+        }
+      ],
+      "else": [
+        {
+          "narrate": "(Keep packing: provisions, water skins and tents.)"
+        }
+      ]
+    }
+  ],
+  "chest_gold": [
+    {
+      "if": "packing",
+      "then": [
+        {
+          "narrate": "Gold, silver and precious things. Father said to leave them behind.",
+          "ref": "See 1 Nephi 2:4"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A heavy chest of gold, silver and precious things."
+        }
+      ]
+    }
+  ],
+  "lehi_packing": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Gather the provisions, the water skins, and the tents, my son."
+    }
+  ],
+  "sariah_packing": [
+    {
+      "say": "sariah",
+      "face": "worried",
+      "text": "Leave our home... If the Lord has commanded it, we will go. The bread and grain are in the big jar by the door."
+    }
+  ],
+  "sam_packing": [
+    {
+      "say": "sam",
+      "face": "calm",
+      "text": "I'll help carry whatever Father needs. The tent cloth is rolled up in the east room."
+    }
+  ],
+  "laman_packing": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Leave the land of our inheritance? Our gold? Our silver? All because of a dream?",
+      "note": "Flavor based on 1 Nephi 2:11."
+    }
+  ],
+  "lemuel_packing": [
+    {
+      "say": "lemuel",
+      "face": "worried",
+      "text": "We will perish out there in the wilderness. You'll see.",
+      "note": "Flavor based on 1 Nephi 2:11."
+    }
+  ],
+  "depart": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "It is time. Come."
+    },
+    {
+      "fade": "out",
+      "ms": 1200
+    },
+    {
+      "narrate": "And it came to pass that he departed into the wilderness. And he left his house, and the land of his inheritance, and his gold, and his silver, and his precious things, and took nothing with him, save it were his family, and provisions, and tents, and departed into the wilderness.",
+      "ref": "1 Nephi 2:4"
+    },
+    {
+      "journal": "lehi-departs"
+    },
+    {
+      "flag": "leftCity"
+    },
+    {
+      "goto": "wilderness",
+      "x": 2,
+      "y": 21,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 1200
+    }
+  ],
+  "wilderness_start": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "We travel toward the borders near the shore of the Red Sea. Keep close, my sons.",
+      "ref": "See 1 Nephi 2:5"
+    },
+    {
+      "say": "sam",
+      "face": "worried",
+      "text": "Nephi, look! Jackals, coming out of the rocks!"
+    },
+    {
+      "battle": "tutorial",
+      "tutorial": true
+    },
+    {
+      "flag": "tutorialDone"
+    },
+    {
+      "say": "sam",
+      "face": "happy",
+      "text": "We did it. Father and Mother are going on ahead."
+    },
+    {
+      "objective": "Follow the path through the wilderness to the northeast. Wild beasts and robbers may attack. Drink at the spring to recover."
+    },
+    {
+      "tip": "Esc > Party shows everyone's health, level and items. Laman and Lemuel's Murmur goes up when they're hurt; Nephi's Encourage skill lowers it."
+    },
+    {
+      "save": true
+    }
+  ],
+  "spring": [
+    {
+      "narrate": "Cool water bubbles up between the rocks. Everyone drinks and rests. Health and Faith are restored."
+    },
+    {
+      "heal": true
+    },
+    {
+      "save": true
+    }
+  ],
+  "lehi_wilderness": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "The valley is just ahead, to the east. We will pitch our tent there."
+    }
+  ],
+  "sariah_wilderness": [
+    {
+      "say": "sariah",
+      "face": "worried",
+      "text": "Are you hurt, Nephi? Stay close to your brothers."
+    }
+  ],
+  "arrive_valley": [
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "A river! And a valley beside it."
+    },
+    {
+      "narrate": "And he came down by the borders near the shore of the Red Sea; and he traveled in the wilderness in the borders which are nearer the Red Sea; and he did travel in the wilderness with his family, which consisted of my mother, Sariah, and my elder brothers, who were Laman, Lemuel, and Sam.",
+      "ref": "1 Nephi 2:5",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that when he had traveled three days in the wilderness, he pitched his tent in a valley by the side of a river of water.",
+      "ref": "1 Nephi 2:6",
+      "pos": "bottom"
+    },
+    {
+      "fade": "out",
+      "ms": 800
+    },
+    {
+      "tile": "A",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "flag": "altarBuilt"
+    },
+    {
+      "place": "player",
+      "x": 14,
+      "y": 8,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 800
+    },
+    {
+      "narrate": "And it came to pass that he built an altar of stones, and made an offering unto the Lord, and gave thanks unto the Lord our God.",
+      "ref": "1 Nephi 2:7",
+      "pos": "bottom"
+    },
+    {
+      "journal": "valley-of-lemuel"
+    },
+    {
+      "narrate": "And it came to pass that he called the name of the river, Laman, and it emptied into the Red Sea; and the valley was in the borders near the mouth thereof.",
+      "ref": "1 Nephi 2:8",
+      "pos": "bottom"
+    },
+    {
+      "face": "lehi",
+      "dir": "right"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "O that thou mightest be like unto this river, continually running into the fountain of all righteousness!",
+      "ref": "1 Nephi 2:9 (spoken to Laman)"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "O that thou mightest be like unto this valley, firm and steadfast, and immovable in keeping the commandments of the Lord!",
+      "ref": "1 Nephi 2:10 (spoken to Lemuel)"
+    },
+    {
+      "narrate": "Now this he spake because of the stiffneckedness of Laman and Lemuel; for behold they did murmur in many things against their father, because he was a visionary man, and had led them out of the land of Jerusalem, to leave the land of their inheritance, and their gold, and their silver, and their precious things, to perish in the wilderness. And this they said he had done because of the foolish imaginations of his heart.",
+      "ref": "1 Nephi 2:11",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "You are a visionary man, Father. You have led us out of Jerusalem to perish in the wilderness!",
+      "ref": "See 1 Nephi 2:11"
+    },
+    {
+      "say": "lemuel",
+      "face": "worried",
+      "text": "Our gold, our silver, our precious things, all left behind!",
+      "ref": "See 1 Nephi 2:11"
+    },
+    {
+      "narrate": "And thus Laman and Lemuel, being the eldest, did murmur against their father. And they did murmur because they knew not the dealings of that God who had created them.",
+      "ref": "1 Nephi 2:12",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Neither did they believe that Jerusalem, that great city, could be destroyed according to the words of the prophets. And they were like unto the Jews who were at Jerusalem, who sought to take away the life of my father.",
+      "ref": "1 Nephi 2:13",
+      "pos": "bottom"
+    },
+    {
+      "effect": "shake",
+      "ms": 800
+    },
+    {
+      "narrate": "And it came to pass that my father did speak unto them in the valley of Lemuel, with power, being filled with the Spirit, until their frames did shake before him. And he did confound them, that they durst not utter against him; wherefore, they did as he commanded them.",
+      "ref": "1 Nephi 2:14",
+      "pos": "bottom"
+    },
+    {
+      "journal": "murmuring"
+    },
+    {
+      "flag": "arrivedValley"
+    },
+    {
+      "heal": true
+    },
+    {
+      "objective": "Rest at the tent and talk with your family."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 2",
+      "text": "Thank you for playing! Explore the camp, or try the Battle test on the title screen.\nNext time: Nephi prays, and his heart is softened (1 Nephi 2:16)."
+    }
+  ],
+  "rest_tent": [
+    {
+      "narrate": "You rest in the tent. Everyone's Health and Faith are restored, and the game is saved."
+    },
+    {
+      "heal": true
+    },
+    {
+      "save": true
+    }
+  ],
+  "campfire": [
+    {
+      "narrate": "The fire crackles. Mother has bread warming on the stones."
+    }
+  ],
+  "altar_look": [
+    {
+      "narrate": "The altar of stones Father built, where he gave thanks unto the Lord.",
+      "ref": "See 1 Nephi 2:7"
+    }
+  ],
+  "river_look": [
+    {
+      "narrate": "The river Laman, running down toward the Red Sea.",
+      "ref": "See 1 Nephi 2:8"
+    }
+  ],
+  "lehi_camp": [
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "We have come safely through the wilderness. The Lord be thanked."
+    }
+  ],
+  "sariah_camp": [
+    {
+      "say": "sariah",
+      "face": "calm",
+      "text": "Rest now, Nephi. The tent is pitched."
+    }
+  ],
+  "sam_camp": [
+    {
+      "say": "sam",
+      "face": "calm",
+      "text": "Father spoke with such power that Laman and Lemuel shook. I have never seen anything like it."
+    }
+  ],
+  "laman_camp": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "...We will do as Father commands. For now."
+    }
+  ],
+  "lemuel_camp": [
+    {
+      "say": "lemuel",
+      "face": "worried",
+      "text": "Did you see how Father spoke? I could not say a word against him."
     }
   ]
 }

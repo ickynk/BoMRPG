@@ -20,6 +20,9 @@ export class UIScene extends Phaser.Scene {
     // Full-screen fade (starts black; the world fades it in).
     this.fadeRect = this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0).setDepth(9).setAlpha(1);
 
+    // Night / evening tint over the world (below boxes, above the map)
+    this.tintRect = this.add.rectangle(0, 0, W, H, 0x101840, 0).setOrigin(0).setDepth(1);
+
     // Goal (top-left)
     this.objBg = this.add.rectangle(20, 20, 10, 10, 0x0a0f24, 0.8).setOrigin(0).setStrokeStyle(2, 0xb89a5a).setDepth(8);
     this.objText = this.add.text(36, 30, '', { fontFamily: FONT, fontSize: '20px', color: '#f3ead2', wordWrap: { width: 520 } }).setDepth(8.5);
@@ -58,6 +61,12 @@ export class UIScene extends Phaser.Scene {
     if (text) this.objBg.setSize(this.objText.width + 32, this.objText.height + 20);
   }
 
+  setTint(kind) {
+    const tints = { none: [0x000000, 0], night: [0x0a1040, 0.55], evening: [0x402010, 0.25] };
+    const [color, alpha] = tints[kind] || tints.none;
+    this.tintRect.setFillStyle(color, alpha);
+  }
+
   setHudVisible(v) {
     this.hudHidden = !v;
     this.objText.setVisible(v);
@@ -75,8 +84,9 @@ export class UIScene extends Phaser.Scene {
   }
 
   showTip(text) {
-    const t = this.add.text(this.W / 2, this.H - 60, text, {
+    const t = this.add.text(this.W / 2, 150, text, {
       fontFamily: FONT, fontSize: '20px', color: '#ffffff', backgroundColor: '#0a0f24cc', padding: { x: 16, y: 10 },
+      wordWrap: { width: 1000 }, align: 'center',
     }).setOrigin(0.5).setDepth(30);
     this.tweens.add({ targets: t, alpha: 0, delay: 7000, duration: 800, onComplete: () => t.destroy() });
   }
@@ -272,6 +282,7 @@ export class UIScene extends Phaser.Scene {
     const items = [
       { label: 'Resume', act: () => this.closeMenu() },
       { label: 'Scripture journal', act: () => this.openJournal() },
+      { label: 'Party', act: () => this.openParty() },
       { label: 'Controls', act: () => this.showTip('Arrows/WASD: walk.  Enter/Space: talk or continue.  J: journal.  Esc: menu.  Gamepad: stick, A, B, Y, Start.') },
       { label: 'Return to title', act: () => this.toTitle() },
     ];
@@ -289,6 +300,29 @@ export class UIScene extends Phaser.Scene {
     };
     this.menu.show();
     this.overlay = 'menu';
+  }
+
+  // Party status: levels, health, Faith, stats, Murmur and items.
+  openParty() {
+    const B = this.cache.json.get('battle');
+    State.ensureParty(B);
+    const W = this.W, H = this.H;
+    const parts = [this.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0).setDepth(50)];
+    parts.push(this.makePanel(140, 60, W - 280, H - 120, 'box').setDepth(51));
+    parts.push(this.add.text(180, 84, 'Party', { fontFamily: FONT, fontSize: '32px', color: '#f1dca0' }).setDepth(52));
+    parts.push(this.add.text(W - 180, 96, 'Esc: close', { fontFamily: FONT, fontSize: '16px', color: '#c8bfa8' }).setOrigin(1, 0).setDepth(52));
+    B.order.forEach((id, i) => {
+      const st = State.stats(B, id), p = State.party[id];
+      const mur = State.murmur[id] !== undefined ? `     Murmur ${State.murmur[id]}` : '';
+      const line = `${st.name}   Lv ${st.lv}   Health ${p.hp}/${st.maxHp}   Faith ${p.fp}/${st.maxFp}
+`
+        + `Strength ${st.str}   Spirit ${st.spi}   Speed ${st.spd}   Next level: ${st.lv * B.levels.xpPerLevel - p.xp} exp${mur}`;
+      parts.push(this.add.text(180, 150 + i * 92, line, { fontFamily: FONT, fontSize: '21px', color: '#ffffff', lineSpacing: 8 }).setDepth(52));
+    });
+    const items = Object.entries(B.items).map(([k, it]) => `${it.name} x${State.items[k] || 0}`).join('     ');
+    parts.push(this.add.text(180, H - 130, 'Items:  ' + items, { fontFamily: FONT, fontSize: '21px', color: '#d9c08a' }).setDepth(52));
+    this.partyView = { parts };
+    this.overlay = 'party';
   }
 
   closeMenu() {
@@ -332,6 +366,14 @@ export class UIScene extends Phaser.Scene {
     const s = this.controls.update();
     if (this.overlay === 'journal') return this.updateJournal(s);
     if (this.overlay === 'menu') return this.updateMenu(s);
+    if (this.overlay === 'party') {
+      if (s.cancel || s.confirm || s.menu) {
+        this.partyView.parts.forEach((p) => p.destroy());
+        this.partyView = null;
+        this.overlay = this.menu ? 'menu' : null;
+      }
+      return;
+    }
     if (this.overlay === 'banner') {
       if (time - this.banner.openedAt > 400 && (s.confirm || s.cancel)) {
         this.banner.parts.forEach((p) => p.destroy());

@@ -1,0 +1,54 @@
+{
+  "_help": "The valley of Lemuel, by the river Laman (1 Nephi 2:6-10). The altar appears once Lehi builds it.",
+  "name": "The valley of Lemuel",
+  "rows": [
+    "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssssssssssssssssshsPggg~~~~~~",
+    "kssshssssssssssssssssggg~~~~~~",
+    "kssssssss12ssssssssssggg~~~~~~",
+    "kssssssss34ssssssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssksssssssssssssssssggg~~~~~~",
+    "ksssssssssssFsssssssPggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssssssPsssssssssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "ksssshssssssssssssssPggg~~~~~~",
+    "kssssssssssssskssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kssssssssssssssssssssggg~~~~~~",
+    "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~"
+  ],
+  "respawn": {"x": 11, "y": 9, "dir": "down"},
+  "changes": [
+    {"if": "altarBuilt", "x": 16, "y": 5, "ch": "A"}
+  ],
+  "onEnter": [
+    {"unless": "arrivedValley", "script": "arrive_valley"}
+  ],
+  "npcs": [
+    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "up", "talk": [{"script": "lehi_camp"}]},
+    {"id": "sariah", "char": "sariah", "x": 11, "y": 7, "dir": "down", "talk": [{"script": "sariah_camp"}]},
+    {"id": "sam", "char": "sam", "x": 8, "y": 9, "dir": "right", "talk": [{"script": "sam_camp"}]},
+    {"id": "laman", "char": "laman", "x": 19, "y": 11, "dir": "left", "talk": [{"script": "laman_camp"}]},
+    {"id": "lemuel", "char": "lemuel", "x": 20, "y": 12, "dir": "left", "talk": [{"script": "lemuel_camp"}]}
+  ],
+  "objects": [
+    {"x": 10, "y": 5, "script": "rest_tent"},
+    {"x": 9, "y": 5, "script": "rest_tent"},
+    {"x": 12, "y": 8, "script": "campfire"},
+    {"x": 16, "y": 5, "if": "altarBuilt", "script": "altar_look"},
+    {"x": 24, "y": 6, "script": "river_look"},
+    {"x": 24, "y": 7, "script": "river_look"},
+    {"x": 24, "y": 8, "script": "river_look"},
+    {"x": 24, "y": 9, "script": "river_look"},
+    {"x": 24, "y": 10, "script": "river_look"},
+    {"x": 24, "y": 11, "script": "river_look"},
+    {"x": 24, "y": 12, "script": "river_look"}
+  ],
+  "exits": []
+}

@@ -14,7 +14,8 @@ export class BootScene extends Phaser.Scene {
     this.load.json('tiles', 'data/tiles.json');
     this.load.json('scripts', 'data/scripts.json');
     this.load.json('journal', 'data/journal.json');
-    for (const id of ['lehi_house', 'jerusalem_street', 'hillside']) {
+    this.load.json('battle', 'data/battle.json');
+    for (const id of ['lehi_house', 'jerusalem_street', 'hillside', 'wilderness', 'valley_camp']) {
       this.load.json('map-' + id, `data/maps/${id}.json`);
     }
     this.load.image('tiles', 'assets/tiles/tileset.png');
@@ -27,7 +28,13 @@ export class BootScene extends Phaser.Scene {
         if (id.startsWith('_')) continue;
         this.load.spritesheet('walk-' + id, c.walk, { frameWidth: 32, frameHeight: 48 });
         if (c.portrait) this.load.spritesheet('face-' + id, c.portrait, { frameWidth: 96, frameHeight: 96 });
+        if (c.battle) this.load.spritesheet('battle-' + id, c.battle, { frameWidth: 64, frameHeight: 64 });
       }
+    });
+    // Enemy battle sprites (128 x 64: idle, hurt)
+    this.load.on('filecomplete-json-battle', (key, type, data) => {
+      const sprites = new Set(Object.values(data.enemies).map((e) => e.sprite));
+      for (const sp of sprites) this.load.spritesheet('enemy-' + sp, `assets/enemies/${sp}.png`, { frameWidth: 64, frameHeight: 64 });
     });
   }
 

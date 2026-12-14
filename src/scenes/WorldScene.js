@@ -64,7 +64,12 @@ export class WorldScene extends Phaser.Scene {
     this.actors = { player: this.player };
     this.stopEffects();
 
-    const rows = m.rows;
+    // Tiles that change once a flag is set (for example the altar after it is built).
+    const rows = m.rows.map((r) => r);
+    for (const ch of m.changes || []) {
+      if (State.check(ch)) rows[ch.y] = rows[ch.y].slice(0, ch.x) + ch.ch + rows[ch.y].slice(ch.x + 1);
+    }
+    this.rows = rows;
     const h = rows.length;
     const w = rows[0].length;
     const data = rows.map((r) => [...r].map((ch) => (this.legend[ch] ? this.legend[ch].tile : 0)));
@@ -103,6 +108,65 @@ export class WorldScene extends Phaser.Scene {
     State.map = id;
     State.pos = { x: tx, y: ty, dir };
     this.ui && this.ui.showMapName && this.ui.showMapName(m.name);
+    this.walked = 0;
+    this.nextEncounter = this.rollEncounter();
+    if (this.ui && this.ui.setTint) this.ui.setTint(m.tint || 'none');
+    // A script that runs when you arrive (only if its conditions match).
+    // It waits until any script that is running now (like the door fade) has finished.
+    const enter = (m.onEnter || []).find((e) => State.check(e));
+    this.pendingEnter = enter ? enter.script : null;
+    if (enter && !this.busy) this.time.delayedCall(50, () => this.flushEnter());
+  }
+
+  flushEnter() {
+    const script = this.pendingEnter;
+    if (!script || this.busy) return;
+    this.pendingEnter = null;
+    this.runScript(script).then(() => this.autoSave());
+  }
+
+  rollEncounter() {
+    const e = this.mapData && this.mapData.encounters;
+    if (!e) return Infinity;
+    return Phaser.Math.Between(e.distance[0], e.distance[1]);
+  }
+
+  // Change one map tile while playing (for example, Lehi builds the altar).
+  setTile(x, y, ch) {
+    const t = this.layer.getTileAt(x, y);
+    const L = this.legend[ch];
+    if (!t || !L) return;
+    t.index = L.tile;
+    t.setCollision(!!L.solid, !!L.solid, !!L.solid, !!L.solid);
+    this.rows[y] = this.rows[y].slice(0, x) + ch + this.rows[y].slice(x + 1);
+  }
+
+  // Starts a battle and waits for it to finish. Losing never ends the game.
+  async startBattle(group, opts = {}) {
+    const B = this.cache.json.get('battle');
+    State.ensureParty(B);
+    this.player.setVelocity(0, 0);
+    this.player.anims.stop();
+    this.cameras.main.flash(250, 255, 255, 255);
+    this.cameras.main.shake(300, 0.006);
+    await new Promise((r) => this.time.delayedCall(450, r));
+    const result = await new Promise((resolve) => {
+      this.scene.setVisible(false, 'UI');
+      this.scene.pause();
+      this.scene.launch('Battle', { group, tutorial: opts.tutorial, onDone: resolve });
+    });
+    this.scene.resume();
+    this.scene.setVisible(true, 'UI');
+    this.walked = 0;
+    this.nextEncounter = this.rollEncounter();
+    if (!result.won) {
+      State.healParty(B);
+      const r = this.mapData.respawn;
+      if (r) this.placePlayer(r.x, r.y, r.dir || 'down');
+      await this.ui.showNarration({ text: 'The family rests and recovers. Everyone is back to full health.' });
+    }
+    State.save();
+    return result;
   }
 
   // ---------- characters ----------
@@ -202,6 +266,7 @@ export class WorldScene extends Phaser.Scene {
     if (outer) {
       this.busy = false;
       this.lockUntil = this.time.now + 250;
+      if (this.pendingEnter) this.flushEnter();
     }
   }
 
@@ -280,7 +345,21 @@ export class WorldScene extends Phaser.Scene {
       this.savePosition();
       State.save();
     } else if (c.endSlice) {
-      await ui.showBanner('End of the playable slice', 'Thank you for playing! Keep exploring, read the Scripture journal (J),\nor find your father in the street.');
+      await ui.showBanner(c.title || 'End of the playable slice', c.text || 'Thank you for playing!');
+    } else if (c.battle) {
+      const res = await this.startBattle(c.battle, { tutorial: c.tutorial });
+      if (res.won && c.ifWon) for (const s of c.ifWon) await this.runStep(s);
+    } else if (c.tile) {
+      this.setTile(c.x, c.y, c.tile);
+    } else if (c.run) {
+      await this.runScript(c.run);
+    } else if (c.tint) {
+      ui.setTint(c.tint);
+    } else if (c.heal) {
+      State.healParty(this.cache.json.get('battle'));
+    } else if (c.item) {
+      State.ensureParty(this.cache.json.get('battle'));
+      State.items[c.item] = (State.items[c.item] || 0) + (c.count || 1);
     } else if (c.music) {
       // reserved for later: music
     } else {
@@ -364,6 +443,16 @@ export class WorldScene extends Phaser.Scene {
 
     if (s.confirm) { this.tryInteract(); return; }
     this.checkExits();
+    this.checkEncounter(vx || vy);
+  }
+
+  checkEncounter(moving) {
+    const e = this.mapData.encounters;
+    if (!e || !moving || this.busy || !State.check(e)) return;
+    this.walked += SPEED * (this.game.loop.delta / 1000);
+    if (this.walked < this.nextEncounter) return;
+    const group = Phaser.Utils.Array.GetRandom(e.groups);
+    this.runScript([{ battle: group }]).then(() => this.autoSave());
   }
 
   feetTile(a = this.player) {

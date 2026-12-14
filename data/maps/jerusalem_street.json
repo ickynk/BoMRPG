@@ -31,7 +31,7 @@
     {"id": "merchant", "char": "merchant", "x": 25, "y": 4, "dir": "down", "talk": [{"if": "visionDone", "script": "merchant_mock"}, {"script": "merchant"}]},
     {"id": "elder", "char": "elder", "x": 13, "y": 12, "dir": "left", "talk": [{"script": "elder"}]},
     {"id": "guard", "char": "guard", "x": 37, "y": 9, "dir": "left", "talk": [{"script": "guard"}]},
-    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "down", "if": "visionDone", "talk": [{"script": "lehi_preach"}]}
+    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "down", "if": "visionDone", "talk": [{"script": "lehi_preach"}], "unless": "preached"}
   ],
   "objects": [
     {"x": 14, "y": 9, "script": "well"},
