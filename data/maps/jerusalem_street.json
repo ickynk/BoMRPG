@@ -1,26 +1,19 @@
 {
-  "_help": "A street in Jerusalem near Lehi's house. Townspeople and their lines are flavor (not in the scripture text) unless a script gives a verse reference. On the return to Jerusalem (1 Nephi 3) the gate opens to the outside, the door at x 28 is the house of Laban, and Laban's servants chase Nephi after he is thrust out.",
-  "respawn": {"x": 34, "y": 9, "dir": "right"},
-  "changes": [
-    {"if": "returnedJerusalem", "x": 38, "y": 9, "ch": ","},
-    {"if": "returnedJerusalem", "x": 38, "y": 10, "ch": ","},
-    {"if": "gotRiches", "unless": "thrustOut", "x": 28, "y": 2, "ch": "d"}
-  ],
-  "chase": {"if": "fleeing", "unless": "escaped", "char": "servant", "spawn": [[28, 3], [27, 3]], "speed": 72, "delay": 1400, "battle": "servants"},
+  "_help": "A street in Jerusalem near Lehi's house. Townspeople and their lines are flavor (not in the scripture text) unless a script gives a verse reference. The opening on the east side leads along the road to Lehi's land and house.",
   "name": "Jerusalem",
   "music": "city",
   "rows": [
     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
     "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRCC",
-    "LOLLLLdLOLLeLLOLLLeLLOLLLOLLeLLOLLOLLLCC",
+    "LOLLLLeLOLLeLLOLLLeLLOLLLOLLeLLOLLOLLLCC",
     ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
     ",J,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,J,,,,CC",
     ",,,,,,,,,,,,,,,,,,,,,,,,MMMMX,,,,,,,,,CC",
     ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CC",
     ",,,,,,,,,,,,,::::,,,,,,,,,,,,,,Y,,,,,,CC",
     ",,,,,,,,,,,,:::::,,,,,,,,,,,,,,,,,,,,,CC",
-    ",,,,,,,,,,,,::U::,,,,,,,,,,,,,,,,,,,,,GC",
-    ",,,,,,,,,,,,:::::,,,,,,,,,,,,,,,,,,,,,GC",
+    ",,,,,,,,,,,,::U::,,,,,,,,,,,,,,,,,,,,,,C",
+    ",,,,,,,,,,,,:::::,,,,,,,,,,,,,,,,,,,,,,C",
     ",,,,,,,,,,,,,::::,,,,,,,,,,,,,,,,,,,,,CC",
     ",,,,Y,,,,,,,n,,,,,,,,,,,,,,,,,,,,,,,,,CC",
     ",,,,,,,,,,,,,,,,,,,,,,,XMMMM,,,,,,,,,,CC",
@@ -38,22 +31,18 @@
     {"id": "townswoman", "char": "townswoman", "x": 13, "y": 10, "dir": "up", "talk": [{"if": "errand", "unless": "gotWater", "script": "woman_hint"}, {"script": "woman"}]},
     {"id": "merchant", "char": "merchant", "x": 25, "y": 4, "dir": "down", "talk": [{"if": "visionDone", "script": "merchant_mock"}, {"script": "merchant"}]},
     {"id": "elder", "char": "elder", "x": 13, "y": 12, "dir": "left", "talk": [{"script": "elder"}]},
-    {"id": "guard", "char": "guard", "x": 37, "y": 9, "dir": "left", "unless": "returnedJerusalem", "talk": [{"script": "guard"}]},
-    {"id": "guard", "char": "guard", "x": 37, "y": 7, "dir": "down", "if": "returnedJerusalem", "talk": [{"script": "guard_return"}]},
+    {"id": "guard", "char": "guard", "x": 37, "y": 7, "dir": "down", "talk": [{"script": "guard"}]},
     {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "down", "if": "visionDone", "talk": [{"script": "lehi_preach"}], "unless": "preached"}
   ],
   "objects": [
     {"x": 14, "y": 9, "script": "well"},
     {"x": 11, "y": 2, "script": "door_shut"},
     {"x": 18, "y": 2, "script": "door_shut"},
-    {"x": 28, "y": 2, "unless": "gotRiches", "script": "door_shut"},
-    {"x": 38, "y": 9, "unless": "returnedJerusalem", "script": "gate"},
-    {"x": 38, "y": 10, "unless": "returnedJerusalem", "script": "gate"}
+    {"x": 28, "y": 2, "script": "door_shut"},
+    {"x": 6, "y": 2, "script": "door_shut"}
   ],
   "exits": [
-    {"x": 6, "y": 2, "to": "lehi_house", "tx": 9, "ty": 13, "dir": "up", "unless": "leftCity"},
-    {"x": 38, "y": 9, "to": "jerusalem_outside", "tx": 15, "ty": 5, "dir": "down", "if": "returnedJerusalem"},
-    {"x": 38, "y": 10, "to": "jerusalem_outside", "tx": 16, "ty": 5, "dir": "down", "if": "returnedJerusalem"},
-    {"x": 28, "y": 2, "to": "laban_house", "tx": 10, "ty": 11, "dir": "up", "if": "gotRiches", "unless": "thrustOut"}
+    {"x": 38, "y": 9, "to": "inheritance", "tx": 1, "ty": 9, "dir": "right", "sfx": "none"},
+    {"x": 38, "y": 10, "to": "inheritance", "tx": 1, "ty": 10, "dir": "right", "sfx": "none"}
   ]
 }

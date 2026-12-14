@@ -29,29 +29,52 @@
     "y": 6,
     "dir": "down"
   },
-  "chase": {
-    "if": "fleeing",
-    "unless": "escaped",
-    "char": "servant",
-    "spawn": [
-      [
-        15,
-        3
+  "chase": [
+    {
+      "if": "fleeing",
+      "unless": "escaped",
+      "char": "servant",
+      "spawn": [
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ]
       ],
-      [
-        16,
-        3
-      ]
-    ],
-    "speed": 72,
-    "delay": 1400,
-    "battle": "servants"
-  },
+      "speed": 72,
+      "delay": 1400,
+      "battle": "servants"
+    },
+    {
+      "if": "lamanFleeing",
+      "char": "servant",
+      "spawn": [
+        [
+          15,
+          3
+        ],
+        [
+          16,
+          3
+        ]
+      ],
+      "speed": 66,
+      "delay": 1400,
+      "battle": "laman_servants"
+    }
+  ],
   "onEnter": [
     {
       "if": "returnedJerusalem",
       "unless": "lotsCast",
       "script": "lots_cast"
+    },
+    {
+      "if": "lamanFleeing",
+      "script": "laman_escapes"
     }
   ],
   "npcs": [
@@ -103,19 +126,19 @@
     {
       "x": 15,
       "y": 3,
-      "to": "jerusalem_street",
-      "tx": 36,
-      "ty": 9,
-      "dir": "left",
+      "to": "jerusalem_city",
+      "tx": 29,
+      "ty": 39,
+      "dir": "up",
       "unless": "fleeing"
     },
     {
       "x": 16,
       "y": 3,
-      "to": "jerusalem_street",
-      "tx": 36,
-      "ty": 10,
-      "dir": "left",
+      "to": "jerusalem_city",
+      "tx": 30,
+      "ty": 39,
+      "dir": "up",
       "unless": "fleeing"
     },
     {
@@ -126,7 +149,7 @@
       "ty": 9,
       "dir": "right",
       "sfx": "none",
-      "if": "lotsCast",
+      "if": "lamanBack",
       "unless": "fleeing"
     },
     {
@@ -137,7 +160,7 @@
       "ty": 10,
       "dir": "right",
       "sfx": "none",
-      "if": "lotsCast",
+      "if": "lamanBack",
       "unless": "fleeing"
     },
     {

@@ -676,6 +676,29 @@ def make_enemies():
         sheet.paste(frame, (i * 64, 0))
     sheet.save(os.path.join(out_dir, "robber.png"))
 
+    # Laman and Lemuel as opponents (only in the cave, 1 Nephi 3:28): their battle templates flipped.
+    for who in ("laman", "lemuel"):
+        src2 = Image.open(os.path.join(ROOT, f"assets/characters/{who}/{who}_battle.png")).convert("RGBA")
+        sh = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+        for i, f in enumerate((2, 3)):
+            sh.paste(src2.crop((f * 64, 0, f * 64 + 64, 64)).transpose(Image.FLIP_LEFT_RIGHT), (i * 64, 0))
+        sh.save(os.path.join(out_dir, f"{who}_foe.png"))
+
+    # Laban (the short fight in 1 Nephi 3:13, where Laman only defends and flees):
+    # Laman's battle template recolored in rich purple and gold, flipped.
+    src3 = Image.open(os.path.join(ROOT, "assets/characters/laman/laman_battle.png")).convert("RGBA")
+    remap3 = {(150, 60, 50): (100, 45, 120), (90, 60, 40): (210, 180, 70), (30, 25, 20): (70, 66, 62)}
+    px3 = src3.load()
+    for y in range(src3.height):
+        for x in range(src3.width):
+            r, g, b, a = px3[x, y]
+            if a == 255 and (r, g, b) in remap3:
+                px3[x, y] = remap3[(r, g, b)] + (255,)
+    sh = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    for i, f in enumerate((2, 3)):
+        sh.paste(src3.crop((f * 64, 0, f * 64 + 64, 64)).transpose(Image.FLIP_LEFT_RIGHT), (i * 64, 0))
+    sh.save(os.path.join(out_dir, "laban_foe.png"))
+
     # Laban's servant: the robber recolored in Laban's dark red.
     im = sheet.copy()
     px = im.load()

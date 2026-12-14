@@ -166,7 +166,7 @@
       "flag": "introDone"
     },
     {
-      "objective": "Bring water from the well in the street. (Leave by the door at the bottom of the house.)"
+      "objective": "Bring water from the well in the city street. (Leave the house by the door at the bottom, then follow the road west.)"
     },
     {
       "tip": "Arrow keys or WASD to walk. Enter or Space to talk. J opens the Scripture journal. Esc opens the menu."
@@ -190,7 +190,7 @@
     {
       "say": "sariah",
       "face": "calm",
-      "text": "The well is in the street, near the middle of the square. Go out by the door, and come straight back."
+      "text": "The well is in the city street. Go out the door, follow the road west into the city, and come straight back."
     }
   ],
   "sariah_water": [
@@ -330,7 +330,7 @@
   "guard": [
     {
       "say": "guard",
-      "text": "The gate stays shut for now. Go back to your family, young man."
+      "text": "Off home to your father's land? The road east goes straight there."
     }
   ],
   "door_shut": [
@@ -358,7 +358,7 @@
           "flag": "gotWater"
         },
         {
-          "objective": "Bring the water home to your mother."
+          "objective": "Bring the water home to your mother (east along the road, out of the city)."
         },
         {
           "save": true
@@ -1458,168 +1458,33 @@
     {
       "say": "laman",
       "face": "worried",
-      "text": "The lot is mine, then. I will go."
+      "text": "The lot is mine, then. Wait here. I will go."
     },
     {
       "fade": "out",
-      "ms": 700
+      "ms": 600
     },
     {
-      "goto": "laban_house",
-      "x": 10,
-      "y": 11,
-      "dir": "up",
-      "hidePlayer": true
+      "flag": "lamanTurn"
     },
     {
-      "show": "laman",
-      "x": 10,
-      "y": 12,
+      "flag": "playingLaman"
+    },
+    {
+      "goto": "jerusalem_city",
+      "x": 29,
+      "y": 39,
       "dir": "up"
     },
     {
       "fade": "in",
-      "ms": 700
+      "ms": 600
     },
     {
-      "walk": "laman",
-      "path": [
-        [
-          10,
-          6
-        ]
-      ]
+      "objective": "You are Laman. Go in unto the house of Laban: the large house in the north-west of the city, with pillars by its door."
     },
     {
-      "narrate": "And he desired of Laban the records which were engraven upon the plates of brass, which contained the genealogy of my father.",
-      "ref": "1 Nephi 3:12",
-      "pos": "bottom"
-    },
-    {
-      "say": "laman",
-      "face": "calm",
-      "text": "Give me the records engraven upon the plates of brass, which contain the genealogy of my father.",
-      "ref": "See 1 Nephi 3:12"
-    },
-    {
-      "effect": "shake",
-      "ms": 500
-    },
-    {
-      "narrate": "And behold, it came to pass that Laban was angry, and thrust him out from his presence; and he would not that he should have the records.",
-      "ref": "1 Nephi 3:13",
-      "pos": "bottom"
-    },
-    {
-      "say": "laban",
-      "face": "worried",
-      "text": "Behold thou art a robber, and I will slay thee.",
-      "ref": "1 Nephi 3:13"
-    },
-    {
-      "walk": "laman",
-      "path": [
-        [
-          10,
-          12
-        ]
-      ]
-    },
-    {
-      "fade": "out",
-      "ms": 700
-    },
-    {
-      "goto": "jerusalem_outside",
-      "x": 15,
-      "y": 7,
-      "dir": "right"
-    },
-    {
-      "show": "sam",
-      "x": 13,
-      "y": 7,
-      "dir": "right"
-    },
-    {
-      "show": "laman",
-      "x": 17,
-      "y": 6,
-      "dir": "left"
-    },
-    {
-      "show": "lemuel",
-      "x": 17,
-      "y": 7,
-      "dir": "left"
-    },
-    {
-      "fade": "in",
-      "ms": 700
-    },
-    {
-      "narrate": "But Laman fled out of his presence, and told the things which Laban had done, unto us. And we began to be exceedingly sorrowful, and my brethren were about to return unto my father in the wilderness.",
-      "ref": "1 Nephi 3:14",
-      "pos": "bottom"
-    },
-    {
-      "journal": "lots-cast"
-    },
-    {
-      "say": "laman",
-      "face": "worried",
-      "text": "Laban would have slain me! We go back to Father. Now.",
-      "ref": "See 1 Nephi 3:13-14"
-    },
-    {
-      "say": "nephi",
-      "face": "calm",
-      "text": "As the Lord liveth, and as we live, we will not go down unto our father in the wilderness until we have accomplished the thing which the Lord hath commanded us.",
-      "ref": "1 Nephi 3:15"
-    },
-    {
-      "say": "nephi",
-      "face": "calm",
-      "text": "Wherefore, let us be faithful in keeping the commandments of the Lord; therefore let us go down to the land of our father's inheritance, for behold he left gold and silver, and all manner of riches. And all this he hath done because of the commandments of the Lord.",
-      "ref": "1 Nephi 3:16"
-    },
-    {
-      "say": "nephi",
-      "face": "calm",
-      "text": "For he knew that Jerusalem must be destroyed, because of the wickedness of the people.",
-      "ref": "1 Nephi 3:17"
-    },
-    {
-      "say": "nephi",
-      "face": "calm",
-      "text": "For behold, they have rejected the words of the prophets. Wherefore, if my father should dwell in the land after he hath been commanded to flee out of the land, behold, he would also perish. Wherefore, it must needs be that he flee out of the land.",
-      "ref": "1 Nephi 3:18"
-    },
-    {
-      "say": "nephi",
-      "face": "calm",
-      "text": "And behold, it is wisdom in God that we should obtain these records, that we may preserve unto our children the language of our fathers;",
-      "ref": "1 Nephi 3:19"
-    },
-    {
-      "say": "nephi",
-      "face": "calm",
-      "text": "And also that we may preserve unto them the words which have been spoken by the mouth of all the holy prophets, which have been delivered unto them by the Spirit and power of God, since the world began, even down unto this present time.",
-      "ref": "1 Nephi 3:20"
-    },
-    {
-      "narrate": "And it came to pass that after this manner of language did I persuade my brethren, that they might be faithful in keeping the commandments of God.",
-      "ref": "1 Nephi 3:21",
-      "pos": "bottom"
-    },
-    {
-      "journal": "be-faithful"
-    },
-    {
-      "objective": "Go down to the land of your father's inheritance (follow the road east) and gather the gold, the silver and the precious things."
-    },
-    {
-      "save": true
+      "tip": "You are playing as Laman for a while."
     }
   ],
   "sam_outside": [
@@ -1773,7 +1638,7 @@
           "flag": "gotRiches"
         },
         {
-          "objective": "Go up again unto the house of Laban: through the city gate, then the door just above the market stalls."
+          "objective": "Go up again unto the house of Laban: through the city gate, then to the large house with pillars in the north-west of the city."
         },
         {
           "save": true
@@ -1836,16 +1701,16 @@
       "music": "battle"
     },
     {
-      "objective": "Flee! Run out of the city gate (east end of the street), then hide in the cavity of a rock, in the cliffs south-west of the gate."
+      "objective": "Flee! Run through the city to the gate in the south wall, then hide in the cavity of a rock, in the cliffs south-west of the gate outside."
     },
     {
       "fade": "out",
       "ms": 400
     },
     {
-      "goto": "jerusalem_street",
-      "x": 28,
-      "y": 3,
+      "goto": "jerusalem_city",
+      "x": 10,
+      "y": 9,
       "dir": "down"
     },
     {
@@ -1853,7 +1718,7 @@
       "ms": 400
     },
     {
-      "tip": "Laban's servants are chasing you! If one catches you, you'll have to fight. Keep running."
+      "tip": "Laban's servants are chasing you, and more are waiting in the town square. If one catches you, you'll have to fight. Keep running!"
     }
   ],
   "escaped": [
@@ -1906,15 +1771,10 @@
       "text": "They did not overtake us. But everything is gone."
     },
     {
-      "objective": "Rest in the cave with your brothers. (Coming next: Laman and Lemuel's anger, and an angel, 1 Nephi 3:28-31.)"
+      "objective": "Talk to Laman."
     },
     {
       "save": true
-    },
-    {
-      "endSlice": true,
-      "title": "End of part 4",
-      "text": "Thank you for playing!\nNext time: Laman and Lemuel's anger, and an angel of the Lord (1 Nephi 3:28-31)."
     }
   ],
   "sam_cave": [
@@ -1934,6 +1794,330 @@
       "say": "lemuel",
       "face": "worried",
       "text": "All our gold, Nephi. All of it."
+    }
+  ],
+  "brothers_smite": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "This is your doing, Nephi, yours and Father's! Everything is gone!",
+      "ref": "See 1 Nephi 3:28"
+    },
+    {
+      "narrate": "And it came to pass that Laman was angry with me, and also with my father; and also was Lemuel, for he hearkened unto the words of Laman. Wherefore Laman and Lemuel did speak many hard words unto us, their younger brothers, and they did smite us even with a rod.",
+      "ref": "1 Nephi 3:28",
+      "pos": "bottom"
+    },
+    {
+      "battle": "brothers_rod"
+    },
+    {
+      "effect": "light",
+      "x": 10,
+      "y": 4
+    },
+    {
+      "narrate": "And it came to pass as they smote us with a rod, behold, an angel of the Lord came and stood before them, and he spake unto them, saying:",
+      "ref": "1 Nephi 3:29",
+      "pos": "bottom"
+    },
+    {
+      "say": "An angel of the Lord",
+      "text": "Why do ye smite your younger brother with a rod? Know ye not that the Lord hath chosen him to be a ruler over you, and this because of your iniquities? Behold ye shall go up to Jerusalem again, and the Lord will deliver Laban into your hands.",
+      "ref": "1 Nephi 3:29"
+    },
+    {
+      "narrate": "And after the angel had spoken unto us, he departed.",
+      "ref": "1 Nephi 3:30",
+      "pos": "bottom"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "journal": "angel-in-cave"
+    },
+    {
+      "narrate": "And after the angel had departed, Laman and Lemuel again began to murmur, saying:",
+      "ref": "1 Nephi 3:31",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "How is it possible that the Lord will deliver Laban into our hands? Behold, he is a mighty man, and he can command fifty, yea, even he can slay fifty; then why not us?",
+      "ref": "1 Nephi 3:31"
+    },
+    {
+      "temptation": "how_possible"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Let us go up again unto Jerusalem, and let us be faithful in keeping the commandments of the Lord; for behold he is mightier than all the earth, then why not mightier than Laban and his fifty, yea, or even than his tens of thousands?",
+      "ref": "1 Nephi 4:1"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Therefore let us go up; let us be strong like unto Moses; for he truly spake unto the waters of the Red Sea and they divided hither and thither, and our fathers came through, out of captivity, on dry ground, and the armies of Pharaoh did follow and were drowned in the waters of the Red Sea.",
+      "ref": "1 Nephi 4:2"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Now behold ye know that this is true; and ye also know that an angel hath spoken unto you; wherefore can ye doubt? Let us go up; the Lord is able to deliver us, even as our fathers, and to destroy Laban, even as the Egyptians.",
+      "ref": "1 Nephi 4:3"
+    },
+    {
+      "narrate": "Now when I had spoken these words, they were yet wroth, and did still continue to murmur; nevertheless they did follow me up until we came without the walls of Jerusalem.",
+      "ref": "1 Nephi 4:4",
+      "pos": "bottom"
+    },
+    {
+      "journal": "strong-like-moses"
+    },
+    {
+      "flag": "angelCame"
+    },
+    {
+      "heal": true
+    },
+    {
+      "tip": "Nephi learned Be Faithful. In battle it raises the whole family's Spirit and calms Laman and Lemuel."
+    },
+    {
+      "objective": "Coming next: by night, Nephi goes into the city alone, led by the Spirit (1 Nephi 4:5-6)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 5",
+      "text": "Thank you for playing!\nNext time: Nephi creeps into Jerusalem by night, led by the Spirit (1 Nephi 4:5-6)."
+    }
+  ],
+  "laman_after_angel": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "...We will follow you. For now."
+    }
+  ],
+  "sam_after_angel": [
+    {
+      "say": "sam",
+      "face": "happy",
+      "text": "An angel, Nephi. The Lord has not forgotten us."
+    }
+  ],
+  "laban_laman": [
+    {
+      "walk": "player",
+      "path": [
+        [
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "narrate": "And he desired of Laban the records which were engraven upon the plates of brass, which contained the genealogy of my father.",
+      "ref": "1 Nephi 3:12",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "Give me the records engraven upon the plates of brass, which contain the genealogy of my father.",
+      "ref": "See 1 Nephi 3:12"
+    },
+    {
+      "effect": "shake",
+      "ms": 500
+    },
+    {
+      "narrate": "And behold, it came to pass that Laban was angry, and thrust him out from his presence; and he would not that he should have the records.",
+      "ref": "1 Nephi 3:13",
+      "pos": "bottom"
+    },
+    {
+      "say": "laban",
+      "face": "worried",
+      "text": "Behold thou art a robber, and I will slay thee.",
+      "ref": "1 Nephi 3:13"
+    },
+    {
+      "battle": "laban_flee"
+    },
+    {
+      "flag": "lamanThrustOut"
+    },
+    {
+      "flag": "lamanFleeing"
+    },
+    {
+      "music": "battle"
+    },
+    {
+      "objective": "Flee! Get out of Jerusalem through the city gate (south wall) and back to your brothers."
+    },
+    {
+      "fade": "out",
+      "ms": 300
+    },
+    {
+      "goto": "jerusalem_city",
+      "x": 10,
+      "y": 9,
+      "dir": "down"
+    },
+    {
+      "fade": "in",
+      "ms": 300
+    },
+    {
+      "tip": "Laban's servants are after Laman! Run for the gate in the south wall."
+    }
+  ],
+  "laman_escapes": [
+    {
+      "unflag": "lamanFleeing"
+    },
+    {
+      "unflag": "playingLaman"
+    },
+    {
+      "flag": "lamanBack"
+    },
+    {
+      "music": "map"
+    },
+    {
+      "fade": "out",
+      "ms": 500
+    },
+    {
+      "goto": "jerusalem_outside",
+      "x": 15,
+      "y": 7,
+      "dir": "right"
+    },
+    {
+      "show": "sam",
+      "x": 13,
+      "y": 7,
+      "dir": "right"
+    },
+    {
+      "show": "laman",
+      "x": 17,
+      "y": 6,
+      "dir": "left"
+    },
+    {
+      "show": "lemuel",
+      "x": 17,
+      "y": 7,
+      "dir": "left"
+    },
+    {
+      "fade": "in",
+      "ms": 500
+    },
+    {
+      "narrate": "But Laman fled out of his presence, and told the things which Laban had done, unto us. And we began to be exceedingly sorrowful, and my brethren were about to return unto my father in the wilderness.",
+      "ref": "1 Nephi 3:14",
+      "pos": "bottom"
+    },
+    {
+      "journal": "lots-cast"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Laban would have slain me! We go back to Father. Now.",
+      "ref": "See 1 Nephi 3:13-14"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "As the Lord liveth, and as we live, we will not go down unto our father in the wilderness until we have accomplished the thing which the Lord hath commanded us.",
+      "ref": "1 Nephi 3:15"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Wherefore, let us be faithful in keeping the commandments of the Lord; therefore let us go down to the land of our father's inheritance, for behold he left gold and silver, and all manner of riches. And all this he hath done because of the commandments of the Lord.",
+      "ref": "1 Nephi 3:16"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "For he knew that Jerusalem must be destroyed, because of the wickedness of the people.",
+      "ref": "1 Nephi 3:17"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "For behold, they have rejected the words of the prophets. Wherefore, if my father should dwell in the land after he hath been commanded to flee out of the land, behold, he would also perish. Wherefore, it must needs be that he flee out of the land.",
+      "ref": "1 Nephi 3:18"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "And behold, it is wisdom in God that we should obtain these records, that we may preserve unto our children the language of our fathers;",
+      "ref": "1 Nephi 3:19"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "And also that we may preserve unto them the words which have been spoken by the mouth of all the holy prophets, which have been delivered unto them by the Spirit and power of God, since the world began, even down unto this present time.",
+      "ref": "1 Nephi 3:20"
+    },
+    {
+      "narrate": "And it came to pass that after this manner of language did I persuade my brethren, that they might be faithful in keeping the commandments of God.",
+      "ref": "1 Nephi 3:21",
+      "pos": "bottom"
+    },
+    {
+      "journal": "be-faithful"
+    },
+    {
+      "objective": "Go down to the land of your father's inheritance (follow the road east) and gather the gold, the silver and the precious things."
+    },
+    {
+      "save": true
+    }
+  ],
+  "city_merchant": [
+    {
+      "say": "merchant",
+      "text": "Figs! Fresh figs! ...You look like you've walked a long way."
+    }
+  ],
+  "city_elder": [
+    {
+      "say": "elder",
+      "text": "Laban commands fifty men. Best not to cross him, young one."
+    }
+  ],
+  "city_woman": [
+    {
+      "say": "townswoman",
+      "text": "The well in the square has the sweetest water in the city."
+    }
+  ],
+  "city_man": [
+    {
+      "say": "townsman",
+      "text": "Laban's house is the big one with the pillars, past the market."
+    }
+  ],
+  "well_city": [
+    {
+      "narrate": "The town square's well. The water is cool and clear."
     }
   ]
 }

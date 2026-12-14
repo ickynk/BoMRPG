@@ -20,7 +20,7 @@ export class BootScene extends Phaser.Scene {
     this.load.json('audio', 'data/audio.json');
     this.load.json('temptation', 'data/temptation.json');
     for (const id of ['lehi_house', 'jerusalem_street', 'hillside', 'wilderness', 'valley_camp',
-      'jerusalem_outside', 'laban_house', 'inheritance', 'cavity']) {
+      'jerusalem_outside', 'jerusalem_city', 'laban_house', 'inheritance', 'cavity']) {
       this.load.json('map-' + id, `data/maps/${id}.json`);
     }
     this.load.image('tiles', 'assets/tiles/tileset.png');

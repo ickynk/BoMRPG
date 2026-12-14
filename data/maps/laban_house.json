@@ -25,6 +25,11 @@
   },
   "onEnter": [
     {
+      "if": "lamanTurn",
+      "unless": "lamanThrustOut",
+      "script": "laban_laman"
+    },
+    {
       "if": "gotRiches",
       "unless": "thrustOut",
       "script": "laban_offer"
@@ -49,9 +54,9 @@
     {
       "x": 10,
       "y": 13,
-      "to": "jerusalem_street",
-      "tx": 28,
-      "ty": 3,
+      "to": "jerusalem_city",
+      "tx": 10,
+      "ty": 9,
       "dir": "down"
     }
   ]

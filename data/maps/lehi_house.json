@@ -37,7 +37,7 @@
     {"x": 18, "y": 7, "script": "chest_gold"}
   ],
   "exits": [
-    {"x": 9, "y": 14, "to": "jerusalem_street", "tx": 6, "ty": 3, "dir": "down"},
-    {"x": 10, "y": 14, "to": "jerusalem_street", "tx": 6, "ty": 3, "dir": "down"}
+    {"x": 9, "y": 14, "to": "inheritance", "tx": 18, "ty": 7, "dir": "down"},
+    {"x": 10, "y": 14, "to": "inheritance", "tx": 18, "ty": 7, "dir": "down"}
   ]
 }

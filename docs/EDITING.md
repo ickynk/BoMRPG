@@ -64,7 +64,7 @@ A script is a list of steps that run in order:
 | `{ "save": true }` | Saves the game |
 | `{ "if": "flagA", "unless": "flagB", "then": [...], "else": [...] }` | Does different steps depending on flags |
 | `{ "temptation": "softened" }` | Starts a Temptation battle from `data/temptation.json` (always ends in Nephi's favor) |
-| `{ "effect": "light" }` / `{ "effect": "lightEnd" }` | A soft light from above on Nephi (add `"who": "lehi"` for someone else) |
+| `{ "effect": "light" }` / `{ "effect": "lightEnd" }` | A soft light from above on Nephi (add `"who": "lehi"` for someone else, or `"x"`/`"y"` for a tile) |
 | `{ "battle": "wolfpack" }` | Starts a battle with a group from `data/battle.json` (add `"tutorial": true` for tips) |
 | `{ "run": "pack_check" }` | Runs another script, then carries on |
 | `{ "tile": "A", "x": 16, "y": 5 }` | Changes one map tile (here: an altar appears) |
@@ -106,7 +106,10 @@ corner: `x` goes right, `y` goes down.
   they look like, `spawn` is where they come in (tile x, y), `speed` (Nephi walks at 110),
   `delay` in milliseconds, and `battle` is the group fought if one catches him. They find
   their way around walls and stalls, and only come in once Nephi is 5 tiles away. Add
-  `if`/`unless` flags to say when the chase is on.
+  `if`/`unless` flags to say when the chase is on. `posts` (optional) are characters already
+  standing in the streets; they join in when Nephi comes within `postRadius` tiles. A map can
+  list several chases; the first whose flags match is used.
+- While the flag `playingLaman` is set, you control Laman instead of Nephi.
 - `objects`: things you can look at (well, shelves, doors that stay shut).
 - `exits`: tiles that take you to another map (`to`, `tx`, `ty`, `dir` = where you arrive).
 
@@ -121,6 +124,13 @@ Open `data/battle.json`:
 - `levels`: experience needed per level and how much stats grow (`0.08` = 8% per level).
 - `learn` (under a party member): story skills and the flag that unlocks each, for example
   `"pray": "learnedPray"`. The Temptation battle sets that flag when Nephi wins.
+
+**Endure battles** (`endure` in `data/battle.json`): fights where the family will not strike
+back, like Laman and Lemuel's rod in the cave (1 Nephi 3:28). Attack is greyed out, Nephi and
+Sam never drop below 1 health, and the battle ends after `turns` enemy turns. `telegraph` is
+the chance a brother raises the rod high first, so the player can Defend or Shield.
+With `flee`, Attack becomes **Flee** and the battle ends when it works (it can't work before
+`minTurns`, always works by `maxTurns`), like Laman escaping Laban.
 
 **Temptation battles** live in `data/temptation.json`. Each one has an `intro`, a `note`
 (shown to say it is symbolic), a list of `rounds`, and a `final` choice. In each round the

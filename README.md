@@ -23,7 +23,8 @@ Choose **Continue** on the title screen to pick up where you left off.
 **Part 1: Jerusalem (1 Nephi 1:1–15)**
 1. Title, then Nephi's opening words (1 Nephi 1:1–4) on a scroll.
 2. Cutscene: Lehi prays outside the city and a pillar of fire dwells on a rock (1:5–7).
-3. Lehi comes home and lies on his bed. You control Nephi.
+3. Lehi comes home and lies on his bed. You control Nephi. The family's home is Lehi's house
+   on the land of his inheritance, outside the city; a road leads west to the Jerusalem street.
 4. Sariah sends Nephi to the well (a small *flavor* errand). Talk to the townspeople.
 5. Bring the water home, then go to your father: the vision of God's throne, the One
    descending, the twelve, and the book (1:8–15).
@@ -46,13 +47,23 @@ Choose **Continue** on the title screen to pick up where you left off.
     Temptation battle, and "I will go and do" (3:7–8). Nephi learns *Go and Do*.
 
 **Part 4: Back to Jerusalem (1 Nephi 3:9–27)**
-14. Talk to Lehi again to set out. Outside the walls the brothers cast lots; Laman goes in to
-    Laban and is thrust out (3:9–14). Nephi's "let us be faithful" speech (3:15–21).
-15. Follow the road east to the land of inheritance and gather the gold, silver and precious
-    things (3:22–23).
-16. Go through the city gate to Laban's house (the door above the market stalls). Laban takes
-    the riches and sends his servants (3:24–25). **Run!** Out the gate and into the cavity of a
-    rock in the south-west cliffs. If a servant catches you, you fight them off (3:26–27).
+14. Talk to Lehi again to set out. Outside the walls the brothers cast lots and the lot falls
+    on Laman (3:9–11). **You play as Laman**: walk through the city to Laban's house (the big
+    house with pillars, north-west). Laban threatens him (3:12–13) and draws his sword: a short
+    fight where Laman can only Dodge, Defend and Flee. Then run out of the city, with servants
+    after him.
+15. Back with Nephi: "let us be faithful" (3:14–21). Follow the road east to the land of
+    inheritance and gather the gold, silver and precious things (3:22–23).
+16. Through the city to Laban's house again. Laban takes the riches and sends his servants
+    (3:24–25). **Run!** Servants come out of Laban's door, more are posted around the town
+    square and join in when they spot you, and a catch means a fight. Out the south gate and
+    into the cavity of a rock in the cliffs (3:26–27).
+
+**Part 5: The angel (1 Nephi 3:28 to 4:4)**
+17. In the cave, Laman and Lemuel strike Nephi and Sam with a rod. Nephi and Sam only guard
+    and heal (Shield Sam, Plead, Mend, Bind Wounds) until an angel appears, shown only as
+    light (3:28–30). "How is it possible?" brings the third Temptation battle, and Nephi's
+    "let us be strong like unto Moses" (3:31–4:4). Nephi learns *Be Faithful*.
 
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or

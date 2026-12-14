@@ -2,7 +2,7 @@
   "_help": "Battle numbers. 'learn' lists story skills and the flag that unlocks each one. Change these to make fights easier or harder. hp = Endurance (health), fp = Faith (skill points), str = Strength, spi = Spirit (defense and healing), spd = Speed (how fast the Readiness gauge fills).",
   "order": ["nephi", "sam", "laman", "lemuel"],
   "party": {
-    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"], "learn": { "pray": "learnedPray", "goanddo": "learnedGoAndDo" } },
+    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"], "learn": { "pray": "learnedPray", "goanddo": "learnedGoAndDo", "befaithful": "learnedBeFaithful" } },
     "sam":    { "name": "Sam",    "hp": 56, "fp": 26, "str": 9,  "spi": 13, "spd": 9,  "skills": ["mend"] },
     "laman":  { "name": "Laman",  "hp": 76, "fp": 10, "str": 15, "spi": 6,  "spd": 8,  "skills": ["heavy"] },
     "lemuel": { "name": "Lemuel", "hp": 60, "fp": 10, "str": 11, "spi": 6,  "spd": 13, "skills": ["twin"] }
@@ -12,8 +12,13 @@
     "mend":      { "name": "Mend",        "fp": 6, "target": "ally",  "desc": "Heals one family member." },
     "heavy":     { "name": "Heavy Blow",  "fp": 4, "target": "enemy", "power": 1.6, "desc": "A slow, strong hit." },
     "twin":      { "name": "Twin Strike", "fp": 4, "target": "enemy", "power": 0.75, "hits": 2, "desc": "Two quick hits." },
-    "pray":      { "name": "Pray",        "fp": 0, "target": "none",  "faith": 8, "murmur": 15, "desc": "Restores 8 Faith to everyone and calms Laman and Lemuel a little. Learned in 1 Nephi 2:16." },
-    "goanddo":   { "name": "Go and Do",   "fp": 6, "target": "none",  "oncePerBattle": true, "desc": "Nephi's Readiness fills again at once, so he acts twice. Once per battle. From 1 Nephi 3:7." }
+    "pray":      { "name": "Pray",        "fp": 0, "target": "none",  "faith": 8, "murmur": 15, "needs": "learnedPray", "desc": "Restores 8 Faith to everyone and calms Laman and Lemuel a little. Learned in 1 Nephi 2:16." },
+    "goanddo":   { "name": "Go and Do",   "fp": 6, "target": "none",  "oncePerBattle": true, "desc": "Nephi's Readiness fills again at once, so he acts twice. Once per battle. From 1 Nephi 3:7." },
+    "dodge":     { "name": "Dodge",       "fp": 0, "target": "none",  "desc": "Laman watches the sword. The next blow aimed at him misses." },
+    "befaithful":{ "name": "Be Faithful", "fp": 6, "target": "none",  "murmur": 25, "desc": "Raises the whole family's Spirit (defense and healing) and calms Laman and Lemuel. From 1 Nephi 4:1." },
+    "shield":    { "name": "Shield Sam",  "fp": 0, "target": "none",  "desc": "Until Nephi's next turn, blows aimed at Sam hit Nephi instead, and Nephi takes half damage." },
+    "plead":     { "name": "Plead",       "fp": 4, "target": "none",  "calm": 0.3, "desc": "Nephi pleads with his brothers. Their blows grow softer." },
+    "bind":      { "name": "Bind Wounds", "fp": 5, "target": "none",  "desc": "Sam binds both brothers' wounds a little." }
   },
   "items": {
     "bread": { "name": "Bread",     "hp": 35, "desc": "Heals 35 health." },
@@ -25,6 +30,9 @@
     "jackal": { "name": "Jackal", "plural": "jackals", "sprite": "jackal", "hp": 26, "str": 8,  "def": 2, "spd": 12, "xp": 6 },
     "wolf":   { "name": "Wolf", "plural": "wolves", "sprite": "wolf",   "hp": 44, "str": 11, "def": 3, "spd": 11, "xp": 10 },
     "robber": { "name": "Road robber", "plural": "road robbers", "sprite": "robber", "hp": 52, "str": 12, "def": 4, "spd": 8, "xp": 12, "drop": "bread" },
+    "laman_foe":  { "name": "Laman",  "sprite": "laman_foe",  "hp": 999, "str": 9, "def": 0, "spd": 8,  "xp": 0 },
+    "lemuel_foe": { "name": "Lemuel", "sprite": "lemuel_foe", "hp": 999, "str": 7, "def": 0, "spd": 11, "xp": 0 },
+    "laban_foe":  { "name": "Laban", "sprite": "laban_foe", "hp": 999, "str": 10, "def": 0, "spd": 9, "xp": 0 },
     "servant": { "name": "Laban's servant", "plural": "of Laban's servants", "sprite": "servant", "hp": 46, "str": 11, "def": 3, "spd": 10, "xp": 11, "drop": "water" }
   },
   "groups": {
@@ -34,7 +42,11 @@
     "wolves":    ["wolf", "wolf"],
     "robbers":   ["robber", "robber"],
     "ambush":    ["robber", "jackal"],
-    "servants":  ["servant", "servant"]
+    "servants":  ["servant", "servant"],
+    "servants3": ["servant", "servant", "servant"],
+    "laban_flee": ["laban_foe"],
+    "laman_servants": ["servant", "servant"],
+    "brothers_rod": ["laman_foe", "lemuel_foe"]
   },
   "murmur": {
     "_help": "Laman and Lemuel's Murmur meter (0-100). Above refuseAbove they may refuse to act. Played seriously, with lines based on 1 Nephi 2:11-13.",
@@ -48,6 +60,41 @@
         { "text": "Jerusalem will not be destroyed. Why are we out here?", "ref": "See 1 Nephi 2:13" },
         { "text": "Laman is right. These are the foolish imaginations of Father's heart.", "ref": "See 1 Nephi 2:11" }
       ]
+    }
+  },
+  "endure": {
+    "laman_servants": {
+      "party": ["laman"],
+      "skills": { "laman": ["dodge"] },
+      "flee": { "minTurns": 1, "chance": 0.55, "maxTurns": 5 },
+      "telegraph": 0.2, "bigPower": 1.6, "angerPerTurn": 0.03, "maxAnger": 1.3,
+      "weapon": "a club", "intro": "Laban's servants grab at Laman!",
+      "tip": "Break away! Dodge, Defend, and choose Flee.",
+      "noAttack": "Laman just wants to get away.",
+      "fleeFail": "The servants cut him off!", "fled": "Laman shakes them off and runs!",
+      "done": "Laman got away. Keep running!"
+    },
+    "laban_flee": {
+      "party": ["laman"],
+      "skills": { "laman": ["dodge"] },
+      "flee": { "minTurns": 2, "chance": 0.45, "maxTurns": 7 },
+      "telegraph": 0.3, "bigPower": 1.8, "angerPerTurn": 0.05, "maxAnger": 1.5,
+      "weapon": "his sword", "intro": "Laban draws his sword!",
+      "tip": "Laman can't win this. Dodge and Defend, and choose Flee to try to break away. It gets easier the longer he holds out.",
+      "noAttack": "Laman will not strike Laban.",
+      "fleeFail": "Laban blocks the way!",
+      "fled": "Laman breaks away and runs!",
+      "done": "Laman fled out of Laban's presence."
+    },
+    "_help": "Endure battles: no attacking (as in the text), only guarding and healing until 'turns' enemy turns have passed. Nephi and Sam never fall below 1 health. 'telegraph' is the chance a brother winds up a big strike (shown a turn ahead).",
+    "brothers_rod": {
+      "party": ["nephi", "sam"],
+      "skills": { "nephi": ["shield", "plead", "pray"], "sam": ["mend", "bind"] },
+      "turns": 12, "telegraph": 0.3, "bigPower": 2.0, "angerPerTurn": 0.06, "maxAnger": 1.7,
+      "intro": "Laman and Lemuel strike their younger brothers with a rod!",
+      "tip": "Nephi and Sam will not strike back. Defend, shield and heal until it is over. When a brother raises the rod high, Defend or Shield before it falls.",
+      "noAttack": "Nephi and Sam will not strike their brothers.",
+      "done": "Nephi and Sam endured.\nThen a light fills the cave..."
     }
   },
   "levels": { "xpPerLevel": 20, "growth": 0.08 }
