@@ -73,7 +73,11 @@ export class BattleScene extends Phaser.Scene {
     this.buildUi();
     Audio.playMusic('battle', 300);
     this.cameras.main.fadeIn(400, 0, 0, 0);
-    const names = [...new Set(this.enemies.map((e) => B.enemies[e.id].name))].join(' and ');
+    const kinds = [...new Set(this.enemies.map((e) => e.id))];
+    const names = kinds.map((id) => {
+      const n = this.enemies.filter((e) => e.id === id).length;
+      return n > 1 ? `${n} ${B.enemies[id].plural || B.enemies[id].name + 's'}` : B.enemies[id].name;
+    }).join(' and ');
     this.say(`${names} ${this.enemies.length > 1 ? 'block' : 'blocks'} the way!`);
     if (this.tutorial) {
       this.tip('Each person has a Readiness gauge (the gold bar). When it fills, choose what they do.\n'

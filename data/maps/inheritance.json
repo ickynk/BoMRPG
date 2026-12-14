@@ -1,0 +1,149 @@
+{
+  "_help": "The land of Lehi's inheritance (1 Nephi 3:16, 22). The house, the storehouse and the fields are flavor. The three chests are the gold, the silver and the precious things.",
+  "name": "The land of our inheritance",
+  "music": "home",
+  "rows": [
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "kggggggggggggggggggggggggggggk",
+    "kggggggggggggggggggggggggggggk",
+    "kggyggyggyggggRRRRRRRRgggggggk",
+    "kgggggggggggggRRRRRRRRgggggggk",
+    "kgggyggyggygg=LLOLeLOLgggggggk",
+    "kgggggggggggg=gVgg=ggggggggggk",
+    "kggyggygggggg======ggggggggggk",
+    "kgggggggggggg=gggggggggggggggk",
+    "==============gggggggggggggggk",
+    "==============gggggggggggggggk",
+    "kgggggggggggg=gggggggggRRRRggk",
+    "kgggggVgggggg=gggggggggLLeLggk",
+    "kgfffffffffgg=ggggggggggVggggk",
+    "kgfffffffffgg=gggggg*ggggggggk",
+    "kgfffffffffgggggg*gggggggggygk",
+    "kgfffffffffgggggggggggggyggggk",
+    "kgfffffffffgggggggggggyggggggk",
+    "kggggggggggggggggggggggggggggk",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "respawn": {
+    "x": 3,
+    "y": 10,
+    "dir": "right"
+  },
+  "onEnter": [
+    {
+      "unless": "atInheritance",
+      "script": "inheritance_arrive"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sam",
+      "char": "sam",
+      "x": 12,
+      "y": 8,
+      "dir": "right",
+      "unless": "gotRiches",
+      "talk": [
+        {
+          "script": "sam_inheritance"
+        }
+      ]
+    },
+    {
+      "id": "laman",
+      "char": "laman",
+      "x": 17,
+      "y": 8,
+      "dir": "down",
+      "unless": "gotRiches",
+      "talk": [
+        {
+          "script": "laman_inheritance"
+        }
+      ]
+    },
+    {
+      "id": "lemuel",
+      "char": "lemuel",
+      "x": 19,
+      "y": 8,
+      "dir": "down",
+      "unless": "gotRiches",
+      "talk": [
+        {
+          "script": "lemuel_inheritance"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "x": 15,
+      "y": 6,
+      "unless": "gotGold",
+      "script": "gather_gold"
+    },
+    {
+      "x": 24,
+      "y": 13,
+      "unless": "gotSilver",
+      "script": "gather_silver"
+    },
+    {
+      "x": 6,
+      "y": 12,
+      "unless": "gotPrecious",
+      "script": "gather_precious"
+    },
+    {
+      "x": 18,
+      "y": 5,
+      "script": "inheritance_door"
+    },
+    {
+      "x": 25,
+      "y": 12,
+      "script": "inheritance_door"
+    }
+  ],
+  "changes": [
+    {
+      "if": "gotGold",
+      "x": 15,
+      "y": 6,
+      "ch": "g"
+    },
+    {
+      "if": "gotSilver",
+      "x": 24,
+      "y": 13,
+      "ch": "g"
+    },
+    {
+      "if": "gotPrecious",
+      "x": 6,
+      "y": 12,
+      "ch": "g"
+    }
+  ],
+  "exits": [
+    {
+      "x": 0,
+      "y": 9,
+      "to": "jerusalem_outside",
+      "tx": 29,
+      "ty": 9,
+      "dir": "left",
+      "sfx": "none"
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "to": "jerusalem_outside",
+      "tx": 29,
+      "ty": 10,
+      "dir": "left",
+      "sfx": "none"
+    }
+  ]
+}

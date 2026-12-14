@@ -1,0 +1,153 @@
+{
+  "_help": "Outside the walls of Jerusalem (1 Nephi 3:9-27). The gate leads into the city, the road east to the land of inheritance, and the cave in the south-west cliffs is the 'cavity of a rock' (1 Nephi 3:27).",
+  "name": "Outside the walls of Jerusalem",
+  "music": "wilderness",
+  "rows": [
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "CCCCCCCCCCCCCCCGGCCCCCCCCCCCCCCC",
+    "kssssssssssssss==ssssssssssssssk",
+    "ksssshsssssssss==sssggsssssssksk",
+    "ksssssssggsssss==sssssgssshssssk",
+    "kssssssssgsssss==ssssssssssssssk",
+    "kssssssssssssss==ssssssksssssssk",
+    "kssssssssskssss==ssssssssssssssk",
+    "kssssshssssssss=================",
+    "kssssssssssssss=================",
+    "kssssssssssskss==ssssssssssssssk",
+    "kkkkkkkkkssssss==ssssssssssssssk",
+    "k^^c^^^^^ssssss==sssssssggsssssk",
+    "kssssssssssssss==sssssssssgssssk",
+    "kssssssssssssss==ssksssssssshssk",
+    "kssssssssssssss==ssssshssssssssk",
+    "ksssssssPsshsss==ssssssssssPsssk",
+    "kssssssssssssss==ssssssssssssssk",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+  ],
+  "respawn": {
+    "x": 15,
+    "y": 6,
+    "dir": "down"
+  },
+  "chase": {
+    "if": "fleeing",
+    "unless": "escaped",
+    "char": "servant",
+    "spawn": [
+      [
+        15,
+        3
+      ],
+      [
+        16,
+        3
+      ]
+    ],
+    "speed": 72,
+    "delay": 1400,
+    "battle": "servants"
+  },
+  "onEnter": [
+    {
+      "if": "returnedJerusalem",
+      "unless": "lotsCast",
+      "script": "lots_cast"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sam",
+      "char": "sam",
+      "x": 13,
+      "y": 7,
+      "dir": "right",
+      "if": "lotsCast",
+      "unless": "gotRiches",
+      "talk": [
+        {
+          "script": "sam_outside"
+        }
+      ]
+    },
+    {
+      "id": "laman",
+      "char": "laman",
+      "x": 18,
+      "y": 6,
+      "dir": "left",
+      "if": "lotsCast",
+      "unless": "gotRiches",
+      "talk": [
+        {
+          "script": "laman_outside"
+        }
+      ]
+    },
+    {
+      "id": "lemuel",
+      "char": "lemuel",
+      "x": 18,
+      "y": 7,
+      "dir": "left",
+      "if": "lotsCast",
+      "unless": "gotRiches",
+      "talk": [
+        {
+          "script": "lemuel_outside"
+        }
+      ]
+    }
+  ],
+  "objects": [],
+  "exits": [
+    {
+      "x": 15,
+      "y": 3,
+      "to": "jerusalem_street",
+      "tx": 36,
+      "ty": 9,
+      "dir": "left",
+      "unless": "fleeing"
+    },
+    {
+      "x": 16,
+      "y": 3,
+      "to": "jerusalem_street",
+      "tx": 36,
+      "ty": 10,
+      "dir": "left",
+      "unless": "fleeing"
+    },
+    {
+      "x": 31,
+      "y": 9,
+      "to": "inheritance",
+      "tx": 1,
+      "ty": 9,
+      "dir": "right",
+      "sfx": "none",
+      "if": "lotsCast",
+      "unless": "fleeing"
+    },
+    {
+      "x": 31,
+      "y": 10,
+      "to": "inheritance",
+      "tx": 1,
+      "ty": 10,
+      "dir": "right",
+      "sfx": "none",
+      "if": "lotsCast",
+      "unless": "fleeing"
+    },
+    {
+      "x": 3,
+      "y": 13,
+      "to": "cavity",
+      "tx": 9,
+      "ty": 8,
+      "dir": "up",
+      "sfx": "none"
+    }
+  ]
+}

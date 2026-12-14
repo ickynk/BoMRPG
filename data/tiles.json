@@ -49,6 +49,11 @@
     "~": {"tile": 42, "solid": true, "name": "river water"},
     "A": {"tile": 43, "solid": true, "name": "altar of stones"},
     "F": {"tile": 44, "solid": true, "name": "campfire"},
-    "o": {"tile": 45, "solid": true, "name": "small spring"}
+    "o": {"tile": 45, "solid": true, "name": "small spring"},
+    "^": {"tile": 48, "solid": true, "name": "rocky cliff"},
+    "c": {"tile": 49, "solid": false, "name": "cave mouth (needs an exit)"},
+    "f": {"tile": 50, "solid": false, "name": "field of grain"},
+    "m": {"tile": 51, "solid": false, "name": "marble floor"},
+    "I": {"tile": 52, "solid": true, "name": "marble pillar"}
   }
 }

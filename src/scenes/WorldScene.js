@@ -67,6 +67,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [key, a] of Object.entries(this.actors)) if (key !== 'player') a.destroy();
     this.actors = { player: this.player };
     this.stopEffects();
+    this.clearChase();
 
     // Tiles that change once a flag is set (for example the altar after it is built).
     const rows = m.rows.map((r) => r);
@@ -116,6 +117,7 @@ export class WorldScene extends Phaser.Scene {
     this.walked = 0;
     this.nextEncounter = this.rollEncounter();
     if (this.ui && this.ui.setTint) this.ui.setTint(m.tint || 'none');
+    this.setupChase();
     // A script that runs when you arrive (only if its conditions match).
     // It waits until any script that is running now (like the door fade) has finished.
     const enter = (m.onEnter || []).find((e) => State.check(e));
@@ -128,6 +130,103 @@ export class WorldScene extends Phaser.Scene {
     if (!script || this.busy) return;
     this.pendingEnter = null;
     this.runScript(script).then(() => this.autoSave());
+  }
+
+  // ---------- chases (Laban's servants, 1 Nephi 3:25-27) ----------
+  // A map's "chase" makes characters run after Nephi. If one catches him, a battle starts;
+  // afterwards they start again from where they came in. See docs/EDITING.md.
+  setupChase() {
+    const c = this.mapData.chase;
+    if (!c || !State.check(c)) return;
+    this.chase = { def: c, list: [], startAt: this.time.now + (c.delay ?? 1500) };
+  }
+
+  clearChase() {
+    if (this.chase) this.chase.list.forEach((s) => s.destroy());
+    this.chase = null;
+  }
+
+  spawnChasers() {
+    const c = this.chase;
+    c.list.forEach((s) => s.destroy());
+    c.list = c.def.spawn.map(([x, y], i) => {
+      const p = tileToPx(x, y);
+      const s = this.physics.add.sprite(p.x, p.y, 'walk-' + c.def.char, 1).setOrigin(0.5, 1);
+      s.body.setSize(18, 12).setOffset(7, 34);
+      s.charId = c.def.char;
+      s.dir = 'down';
+      s.lag = i * 0.12; // each one is a little slower, so they don't stack up
+      this.physics.add.collider(s, this.layer);
+      return s;
+    });
+    Audio.sfx('encounter');
+  }
+
+  async updateChase() {
+    const c = this.chase;
+    if (!c || this.busy) { if (c) c.list.forEach((s) => { s.setVelocity(0, 0); s.anims.stop(); }); return; }
+    const p = this.player;
+    if (!c.list.length) {
+      // They come in only once Nephi has a head start (at least 5 tiles from where they appear).
+      const near = c.def.spawn.some(([x, y]) => { const q = tileToPx(x, y); return Math.hypot(q.x - p.x, q.y - p.y) < 160; });
+      if (this.time.now >= c.startAt && !near) this.spawnChasers();
+      return;
+    }
+    for (const s of c.list) {
+      s.setDepth(s.y);
+      const dx = p.x - s.x, dy = p.y - s.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 16) {
+        // Caught: fight, then they start over from where they came in.
+        c.list.forEach((o) => o.destroy());
+        c.list = [];
+        await this.runScript([{ battle: c.def.battle }]);
+        if (this.chase === c) c.startAt = this.time.now + (c.def.delay ?? 1500) + 2000;
+        return;
+      }
+      // Head for the next tile on the shortest path, so market stalls and walls don't stop them.
+      const goal = this.nextStep(s, p);
+      const gx = goal.x - s.x, gy = goal.y - s.y, gd = Math.hypot(gx, gy) || 1;
+      const sp = (c.def.speed || 70) * (1 - s.lag);
+      s.setVelocity((gx / gd) * sp, (gy / gd) * sp);
+      const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+      s.anims.play(`${s.charId}-walk-${dir}`, true);
+    }
+  }
+
+  // Shortest walkable path (breadth-first over the tiles) from a chaser to Nephi.
+  // Returns the point to walk toward next; recomputed a few times a second.
+  nextStep(s, target) {
+    const now = this.time.now;
+    if (s.pathAt && now - s.pathAt < 300 && s.goal) {
+      if (Math.hypot(s.goal.x - s.x, s.goal.y - (s.y - 6)) > 4) return { x: s.goal.x, y: s.goal.y + 6 };
+    }
+    s.pathAt = now;
+    const ft = (a) => ({ x: Math.floor(a.x / TILE), y: Math.floor((a.y - 6) / TILE) });
+    const a = ft(s), b = ft(target);
+    const w = this.rows[0].length, h = this.rows.length;
+    const solid = (x, y) => x < 0 || y < 0 || x >= w || y >= h || !!(this.legend[this.rows[y][x]] || {}).solid;
+    const prev = new Map();
+    const key = (x, y) => y * w + x;
+    const q = [[a.x, a.y]];
+    prev.set(key(a.x, a.y), null);
+    let found = false;
+    while (q.length && !found) {
+      const [x, y] = q.shift();
+      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+        if (solid(nx, ny) || prev.has(key(nx, ny))) continue;
+        prev.set(key(nx, ny), [x, y]);
+        if (nx === b.x && ny === b.y) { found = true; break; }
+        q.push([nx, ny]);
+      }
+    }
+    if (!found) { s.goal = null; return { x: target.x, y: target.y }; }
+    // Walk back from Nephi to the first step.
+    let cur = [b.x, b.y], step = cur;
+    while (cur && !(cur[0] === a.x && cur[1] === a.y)) { step = cur; cur = prev.get(key(cur[0], cur[1])); }
+    if (step[0] === b.x && step[1] === b.y) { s.goal = null; return { x: target.x, y: target.y }; }
+    s.goal = { x: step[0] * TILE + TILE / 2, y: step[1] * TILE + TILE / 2 };
+    return { x: s.goal.x, y: s.goal.y + 6 };
   }
 
   rollEncounter() {
@@ -472,6 +571,7 @@ export class WorldScene extends Phaser.Scene {
     const p = this.player;
     if (this.busy || !this.ui || !this.ui.ready || this.ui.isBlocking() || time < this.lockUntil) {
       if (!this.busy) { p.setVelocity(0, 0); p.anims.stop(); if (p.anims.currentAnim) this.face(p, p.dir); }
+      if (this.chase) this.chase.list.forEach((c) => { c.setVelocity(0, 0); c.anims.stop(); });
       return;
     }
 
@@ -492,6 +592,7 @@ export class WorldScene extends Phaser.Scene {
       if (p.anims.isPlaying) this.face(p, p.dir);
     }
 
+    this.updateChase();
     if (s.confirm) { this.tryInteract(); return; }
     this.checkExits();
     this.checkEncounter(vx || vy);

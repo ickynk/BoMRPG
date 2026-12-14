@@ -22,9 +22,10 @@
   },
   "startItems": { "bread": 4, "oil": 1, "water": 2 },
   "enemies": {
-    "jackal": { "name": "Jackal", "sprite": "jackal", "hp": 26, "str": 8,  "def": 2, "spd": 12, "xp": 6 },
-    "wolf":   { "name": "Wolf",   "sprite": "wolf",   "hp": 44, "str": 11, "def": 3, "spd": 11, "xp": 10 },
-    "robber": { "name": "Road robber", "sprite": "robber", "hp": 52, "str": 12, "def": 4, "spd": 8, "xp": 12, "drop": "bread" }
+    "jackal": { "name": "Jackal", "plural": "jackals", "sprite": "jackal", "hp": 26, "str": 8,  "def": 2, "spd": 12, "xp": 6 },
+    "wolf":   { "name": "Wolf", "plural": "wolves", "sprite": "wolf",   "hp": 44, "str": 11, "def": 3, "spd": 11, "xp": 10 },
+    "robber": { "name": "Road robber", "plural": "road robbers", "sprite": "robber", "hp": 52, "str": 12, "def": 4, "spd": 8, "xp": 12, "drop": "bread" },
+    "servant": { "name": "Laban's servant", "plural": "of Laban's servants", "sprite": "servant", "hp": 46, "str": 11, "def": 3, "spd": 10, "xp": 11, "drop": "water" }
   },
   "groups": {
     "tutorial":  ["jackal", "jackal"],
@@ -32,7 +33,8 @@
     "wolfpack":  ["wolf", "jackal"],
     "wolves":    ["wolf", "wolf"],
     "robbers":   ["robber", "robber"],
-    "ambush":    ["robber", "jackal"]
+    "ambush":    ["robber", "jackal"],
+    "servants":  ["servant", "servant"]
   },
   "murmur": {
     "_help": "Laman and Lemuel's Murmur meter (0-100). Above refuseAbove they may refuse to act. Played seriously, with lines based on 1 Nephi 2:11-13.",
