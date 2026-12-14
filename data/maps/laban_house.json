@@ -1,0 +1,58 @@
+{
+  "_help": "The house of Laban in Jerusalem (1 Nephi 3:11-13, 24-25). The layout is flavor.",
+  "name": "The house of Laban",
+  "music": "city",
+  "rows": [
+    "####################",
+    "#WWWWWSWWWWWWSWWWWW#",
+    "#mpmmmmmmTmTmmmmmpm#",
+    "#mmmImmmmmmmmmmImmm#",
+    "#mmmmmmmrrrrrmmmmmm#",
+    "#mmmmmmmrrrrrmmmmmm#",
+    "#mmmImmmrrrrrmmImmm#",
+    "#mmmmmmmrrrrrmmmmmm#",
+    "#mmmmmmmrrrrrmmmmmm#",
+    "#mmmImmmrrrrrmmImmm#",
+    "#mmmmmmmrrrrrmmmmmm#",
+    "#mpmmmmmrrrrrmmmmpm#",
+    "#mmmmmmmmmmmmmmmmmm#",
+    "##########D#########"
+  ],
+  "respawn": {
+    "x": 10,
+    "y": 11,
+    "dir": "up"
+  },
+  "onEnter": [
+    {
+      "if": "gotRiches",
+      "unless": "thrustOut",
+      "script": "laban_offer"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "laban",
+      "char": "laban",
+      "x": 10,
+      "y": 3,
+      "dir": "down",
+      "talk": [
+        {
+          "script": "laban_look"
+        }
+      ]
+    }
+  ],
+  "objects": [],
+  "exits": [
+    {
+      "x": 10,
+      "y": 13,
+      "to": "jerusalem_street",
+      "tx": 28,
+      "ty": 3,
+      "dir": "down"
+    }
+  ]
+}

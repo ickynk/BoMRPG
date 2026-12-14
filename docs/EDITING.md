@@ -102,6 +102,11 @@ corner: `x` goes right, `y` goes down.
 - `onEnter` (optional): a script that runs when you arrive, if its `if`/`unless` match.
 - `changes` (optional): tiles that change once a flag is set (the altar in the valley).
 - `respawn`: where the family wakes up after losing a battle.
+- `chase` (optional): characters who run after Nephi, like Laban's servants. `char` is who
+  they look like, `spawn` is where they come in (tile x, y), `speed` (Nephi walks at 110),
+  `delay` in milliseconds, and `battle` is the group fought if one catches him. They find
+  their way around walls and stalls, and only come in once Nephi is 5 tiles away. Add
+  `if`/`unless` flags to say when the chase is on.
 - `objects`: things you can look at (well, shelves, doors that stay shut).
 - `exits`: tiles that take you to another map (`to`, `tx`, `ty`, `dir` = where you arrive).
 

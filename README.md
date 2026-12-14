@@ -45,6 +45,15 @@ Choose **Continue** on the title screen to pick up where you left off.
 13. Go to Lehi: the dream and the charge to get the brass plates (3:1–6), a second
     Temptation battle, and "I will go and do" (3:7–8). Nephi learns *Go and Do*.
 
+**Part 4: Back to Jerusalem (1 Nephi 3:9–27)**
+14. Talk to Lehi again to set out. Outside the walls the brothers cast lots; Laman goes in to
+    Laban and is thrust out (3:9–14). Nephi's "let us be faithful" speech (3:15–21).
+15. Follow the road east to the land of inheritance and gather the gold, silver and precious
+    things (3:22–23).
+16. Go through the city gate to Laban's house (the door above the market stalls). Laban takes
+    the riches and sends his servants (3:24–25). **Run!** Out the gate and into the cavity of a
+    rock in the south-west cliffs. If a servant catches you, you fight them off (3:26–27).
+
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or
   **Defend**. Gauges pause while you choose, so nobody is rushed.

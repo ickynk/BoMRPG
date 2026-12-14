@@ -12,5 +12,6 @@
   "townswoman": { "name": "Woman at the well", "walk": "assets/characters/townsfolk/townswoman_walk.png" },
   "merchant":   { "name": "Merchant",          "walk": "assets/characters/townsfolk/merchant_walk.png" },
   "elder":      { "name": "Old man",           "walk": "assets/characters/townsfolk/elder_walk.png" },
-  "guard":      { "name": "Gate guard",        "walk": "assets/characters/townsfolk/guard_walk.png" }
+  "guard":      { "name": "Gate guard",        "walk": "assets/characters/townsfolk/guard_walk.png" },
+  "servant":    { "name": "Laban's servant",   "walk": "assets/characters/townsfolk/servant_walk.png" }
 }

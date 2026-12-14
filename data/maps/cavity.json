@@ -1,0 +1,86 @@
+{
+  "_help": "The cavity of a rock outside Jerusalem, where the brothers hid from Laban's servants (1 Nephi 3:27).",
+  "name": "The cavity of a rock",
+  "music": "wilderness",
+  "tint": "night",
+  "rows": [
+    "k^^^^^^^^^^^^^^^^^^k",
+    "kkkkkkkkkkkkkkkkkkkk",
+    "kssssssssssssssssssk",
+    "kskssssssssssssssksk",
+    "kssssssssssssssssssk",
+    "kksssssssssssssssssk",
+    "kssssssssssssssssssk",
+    "kssssssssssssssksssk",
+    "kssksssssssssssssssk",
+    "kssssssssssssssssskk",
+    "kssssssssssssssssssk",
+    "kkkkkkkkkckkkkkkkkkk"
+  ],
+  "respawn": {
+    "x": 9,
+    "y": 8,
+    "dir": "up"
+  },
+  "onEnter": [
+    {
+      "if": "fleeing",
+      "unless": "escaped",
+      "script": "escaped"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "sam",
+      "char": "sam",
+      "x": 7,
+      "y": 5,
+      "dir": "right",
+      "if": "escaped",
+      "talk": [
+        {
+          "script": "sam_cave"
+        }
+      ]
+    },
+    {
+      "id": "laman",
+      "char": "laman",
+      "x": 12,
+      "y": 5,
+      "dir": "left",
+      "if": "escaped",
+      "talk": [
+        {
+          "script": "laman_cave"
+        }
+      ]
+    },
+    {
+      "id": "lemuel",
+      "char": "lemuel",
+      "x": 13,
+      "y": 6,
+      "dir": "left",
+      "if": "escaped",
+      "talk": [
+        {
+          "script": "lemuel_cave"
+        }
+      ]
+    }
+  ],
+  "objects": [],
+  "exits": [
+    {
+      "x": 9,
+      "y": 11,
+      "to": "jerusalem_outside",
+      "tx": 3,
+      "ty": 15,
+      "dir": "down",
+      "sfx": "none",
+      "unless": "fleeing"
+    }
+  ]
+}
