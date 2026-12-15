@@ -29,6 +29,7 @@
   "startItems": { "bread": 4, "oil": 1, "water": 2 },
   "enemies": {
     "jackal": { "name": "Jackal", "plural": "jackals", "sprite": "jackal", "hp": 26, "str": 8,  "def": 2, "spd": 12, "xp": 6 },
+    "ibex":      { "name": "Wild goat", "plural": "wild goats", "sprite": "ibex", "hp": 30, "str": 6, "def": 2, "spd": 13, "xp": 7, "drop": "bread" },
     "wolf":   { "name": "Wolf", "plural": "wolves", "sprite": "wolf",   "hp": 44, "str": 11, "def": 3, "spd": 11, "xp": 10 },
     "robber": { "name": "Road robber", "plural": "road robbers", "sprite": "robber", "hp": 52, "str": 12, "def": 4, "spd": 8, "xp": 12, "drop": "bread" },
     "laman_foe":  { "name": "Laman",  "sprite": "laman_foe",  "hp": 999, "str": 9, "def": 0, "spd": 8,  "xp": 0 },
@@ -37,6 +38,9 @@
     "servant": { "name": "Laban's servant", "plural": "of Laban's servants", "sprite": "servant", "hp": 46, "str": 11, "def": 3, "spd": 10, "xp": 11, "drop": "water" }
   },
   "groups": {
+    "hunt": ["ibex", "ibex"],
+    "hunt3": ["ibex", "ibex", "ibex"],
+    "hunt_wolf": ["ibex", "wolf"],
     "tutorial":  ["jackal", "jackal"],
     "jackals":   ["jackal", "jackal", "jackal"],
     "wolfpack":  ["wolf", "jackal"],

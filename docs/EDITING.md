@@ -124,6 +124,10 @@ corner: `x` goes right, `y` goes down.
   `dirs` every `every` milliseconds, and their lantern lights `range` tiles ahead. If Nephi
   stands in the light, `script` runs. `path: { to: [x, y] }` draws the soft light that leads
   Nephi there. A list works like `chase`: the first whose flags match is used.
+- `liahona` (optional): `{ "to": [x, y], "murmurEvery": 480 }` shows the Liahona once the flag
+  `haveLiahona` is set. It points along the way to `to`, and grows faint when Laman and Lemuel's
+  Murmur is high. Walking raises Murmur by 2 every `murmurEvery` pixels. The script step
+  `{ "calm": 40 }` lowers it (used at the spring).
 - Pose `fallen` lays a character on the ground (Laban, 1 Nephi 4:7). Pose `bound` kneels with cords
   (1 Nephi 7:16); it works on the player too (`"who": "player"`).
 - The effect `labanDeath` is the cutscene for 1 Nephi 4:18:

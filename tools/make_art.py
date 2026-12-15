@@ -673,7 +673,8 @@ def quadruped(d, ox, body, dark, hurt=False):
 def make_enemies():
     out_dir = os.path.join(ROOT, "assets/enemies")
     os.makedirs(out_dir, exist_ok=True)
-    for name, body, dark in (("jackal", (196, 150, 90), (140, 100, 60)), ("wolf", (140, 140, 145), (90, 90, 95))):
+    for name, body, dark in (("jackal", (196, 150, 90), (140, 100, 60)), ("wolf", (140, 140, 145), (90, 90, 95)),
+                             ("ibex", (170, 130, 90), (110, 80, 50))):
         im = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         quadruped(d, 0, body, dark)

@@ -4072,7 +4072,7 @@
       "heal": true
     },
     {
-      "objective": "Coming next: the Liahona, and the journey to Shazer (1 Nephi 16)."
+      "objective": "Lehi has news for the family. Talk to Lehi."
     },
     {
       "save": true
@@ -4080,7 +4080,304 @@
     {
       "endSlice": true,
       "title": "End of part 9",
-      "text": "Nephi saw the things his father saw, and taught his brothers that the rod of iron is the word of God.\nThank you for playing!\nNext: the Liahona (1 Nephi 16)."
+      "text": "Nephi saw the things his father saw, and taught his brothers that the rod of iron is the word of God.\nThank you for playing!\nNext: talk to Lehi (1 Nephi 16)."
+    }
+  ],
+  "liahona_found": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Thou hast declared unto us hard things, more than we are able to bear.",
+      "ref": "1 Nephi 16:1"
+    },
+    {
+      "narrate": "And it came to pass that I said unto them that I knew that I had spoken hard things against the wicked, according to the truth; and the righteous have I justified, and testified that they should be lifted up at the last day; wherefore, the guilty taketh the truth to be hard, for it cutteth them to the very center.",
+      "ref": "1 Nephi 16:2",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "My brethren, if ye were righteous and were willing to hearken to the truth, and give heed unto it, that ye might walk uprightly before God, then ye would not murmur because of the truth, and say: Thou speakest hard things against us.",
+      "ref": "1 Nephi 16:3"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, did exhort my brethren, with all diligence, to keep the commandments of the Lord.",
+      "ref": "1 Nephi 16:4",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that they did humble themselves before the Lord; insomuch that I had joy and great hopes of them, that they would walk in the paths of righteousness.",
+      "ref": "1 Nephi 16:5",
+      "pos": "bottom"
+    },
+    {
+      "journal": "hard-things"
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, took one of the daughters of Ishmael to wife; and also, my brethren took of the daughters of Ishmael to wife; and also Zoram took the eldest daughter of Ishmael to wife.",
+      "ref": "1 Nephi 16:7",
+      "pos": "center"
+    },
+    {
+      "narrate": "And thus my father had fulfilled all the commandments of the Lord which had been given unto him. And also, I, Nephi, had been blessed of the Lord exceedingly.",
+      "ref": "1 Nephi 16:8",
+      "pos": "center"
+    },
+    {
+      "narrate": "And it came to pass that the voice of the Lord spake unto my father by night, and commanded him that on the morrow he should take his journey into the wilderness.",
+      "ref": "1 Nephi 16:9",
+      "pos": "center"
+    },
+    {
+      "tint": "evening"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "tint": "none"
+    },
+    {
+      "walk": "lehi",
+      "path": [
+        [
+          13,
+          7
+        ],
+        [
+          11,
+          6
+        ]
+      ]
+    },
+    {
+      "face": "lehi",
+      "dir": "down"
+    },
+    {
+      "effect": "light",
+      "who": "lehi"
+    },
+    {
+      "narrate": "And it came to pass that as my father arose in the morning, and went forth to the tent door, to his great astonishment he beheld upon the ground a round ball of curious workmanship; and it was of fine brass. And within the ball were two spindles; and the one pointed the way whither we should go into the wilderness.",
+      "ref": "1 Nephi 16:10",
+      "pos": "bottom"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "sfx": "item"
+    },
+    {
+      "flag": "haveLiahona"
+    },
+    {
+      "journal": "liahona"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "See, my son: one spindle points the way whither we should go into the wilderness.",
+      "ref": "See 1 Nephi 16:10"
+    },
+    {
+      "narrate": "And it came to pass that we did gather together whatsoever things we should carry into the wilderness, and all the remainder of our provisions which the Lord had given unto us; and we did take seed of every kind that we might carry into the wilderness.",
+      "ref": "1 Nephi 16:11",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that we did take our tents and depart into the wilderness, across the river Laman.",
+      "ref": "1 Nephi 16:12",
+      "pos": "bottom"
+    },
+    {
+      "objective": "Follow the Liahona south-southeast through the wilderness to a place to camp."
+    },
+    {
+      "save": true
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "goto": "wilderness_road",
+      "x": 2,
+      "y": 2,
+      "dir": "down"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "tip": "The Liahona (top right) points the way. It works by faith: when Laman and Lemuel murmur, it grows faint. Use Encourage or Be Faithful in battle, or rest at a spring, to calm them."
+    }
+  ],
+  "road_spring": [
+    {
+      "narrate": "A spring in the wilderness. The family drinks and rests a while, and the grumbling quiets."
+    },
+    {
+      "sfx": "heal"
+    },
+    {
+      "heal": true
+    },
+    {
+      "calm": 40
+    }
+  ],
+  "shazer_arrive": [
+    {
+      "narrate": "And it came to pass that we traveled for the space of four days, nearly a south-southeast direction, and we did pitch our tents again; and we did call the name of the place Shazer.",
+      "ref": "1 Nephi 16:13",
+      "pos": "bottom"
+    },
+    {
+      "flag": "atShazer"
+    },
+    {
+      "journal": "shazer"
+    },
+    {
+      "objective": "Take your bow and go hunting for food: the hunting grounds are at the east edge of Shazer."
+    },
+    {
+      "save": true
+    }
+  ],
+  "hunt": [
+    {
+      "if": "huntedTwice",
+      "then": [
+        {
+          "narrate": "There is enough food for now."
+        }
+      ],
+      "else": [
+        {
+          "narrate": "Nephi and his brothers take their bows and their arrows and go forth to slay food for their families.",
+          "ref": "See 1 Nephi 16:14"
+        },
+        {
+          "if": "huntedOnce",
+          "then": [
+            {
+              "battle": "hunt_wolf",
+              "ifWon": [
+                {
+                  "flag": "huntedTwice"
+                },
+                {
+                  "run": "hunt_done"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "battle": "hunt",
+              "ifWon": [
+                {
+                  "flag": "huntedOnce"
+                },
+                {
+                  "narrate": "They bring food back to the families at Shazer. One more hunt will be enough for the journey."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hunt_done": [
+    {
+      "narrate": "And it came to pass that we did take our bows and our arrows, and go forth into the wilderness to slay food for our families; and after we had slain food for our families we did return again to our families in the wilderness, to the place of Shazer. And we did go forth again in the wilderness, following the same direction, keeping in the most fertile parts of the wilderness, which were in the borders near the Red Sea.",
+      "ref": "1 Nephi 16:14",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that we did travel for the space of many days, slaying food by the way, with our bows and our arrows and our stones and our slings.",
+      "ref": "1 Nephi 16:15",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And we did follow the directions of the ball, which led us in the more fertile parts of the wilderness.",
+      "ref": "1 Nephi 16:16",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And after we had traveled for the space of many days, we did pitch our tents for the space of a time, that we might again rest ourselves and obtain food for our families.",
+      "ref": "1 Nephi 16:17",
+      "pos": "bottom"
+    },
+    {
+      "journal": "slaying-food"
+    },
+    {
+      "flag": "part10Done"
+    },
+    {
+      "objective": "Coming next: Nephi's bow breaks (1 Nephi 16:18)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 10",
+      "text": "The family follows the Liahona to Shazer and hunts in the wilderness.\nThank you for playing!\nNext: the broken bow (1 Nephi 16:18-32)."
+    }
+  ],
+  "lehi_shazer": [
+    {
+      "say": "lehi",
+      "text": "The ball led us here, to the most fertile parts of the wilderness. The Lord is mindful of us."
+    }
+  ],
+  "sariah_shazer": [
+    {
+      "say": "sariah",
+      "text": "Four days of travel. Thank you for the food you bring, my son."
+    }
+  ],
+  "sam_shazer": [
+    {
+      "say": "sam",
+      "text": "Bows ready, brother? The hunting grounds are to the east."
+    }
+  ],
+  "laman_shazer": [
+    {
+      "say": "laman",
+      "text": "More walking, more wilderness. At least there is game here."
+    }
+  ],
+  "lemuel_shazer": [
+    {
+      "say": "lemuel",
+      "text": "How far will this ball take us?"
+    }
+  ],
+  "zoram_shazer": [
+    {
+      "say": "zoram",
+      "text": "I keep my oath gladly. Shazer is a good place to rest."
+    }
+  ],
+  "ishmael_shazer": [
+    {
+      "say": "ishmael",
+      "text": "My old legs are tired, but the Lord leads us."
     }
   ]
 }
