@@ -533,6 +533,7 @@ export class BattleScene extends Phaser.Scene {
   async doSkill(f, id, t) {
     const sk = this.B.skills[id];
     f.fp -= sk.fp;
+    if (sk.oncePerBattle) f.used = { ...(f.used || {}), [id]: true };
     f.sprite.setFrame(2);
     Audio.sfx('skill');
     this.say(`${f.name} uses ${sk.name}!`);

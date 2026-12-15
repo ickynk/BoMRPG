@@ -1,207 +1,207 @@
 {
-  "_help": "Lehi's house and land, outside the city: the land of his inheritance (1 Nephi 2:4; 3:16, 22). In Chapter 1 it is the family's home: the door leads into Lehi's house and the road west leads to the Jerusalem street. After the family leaves, the road west leads outside the walls, and the brothers come back for the riches. The house, storehouse and fields are flavor.",
-  "name": "The land of our inheritance",
-  "music": "home",
-  "rows": [
-    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-    "kggggggggggggggggggggggggggggk",
-    "kggggggggggggggggggggggggggggk",
-    "kggyggyggyggggRRRRRRRRgggggggk",
-    "kgggggggggggggRRRRRRRRgggggggk",
-    "kgggyggyggygg=LLOLdLOLgggggggk",
-    "kgggggggggggg=gVgg=ggggggggggk",
-    "kggyggygggggg======ggggggggggk",
-    "kgggggggggggg=gggggggggggggggk",
-    "==============gggggggggggggggk",
-    "==============gggggggggggggggk",
-    "kgggggggggggg=gggggggggRRRRggk",
-    "kgggggVgggggg=gggggggggLLeLggk",
-    "kgfffffffffgg=ggggggggggVggggk",
-    "kgfffffffffgg=gggggg*ggggggggk",
-    "kgfffffffffgggggg*gggggggggygk",
-    "kgfffffffffgggggggggggggyggggk",
-    "kgfffffffffgggggggggggyggggggk",
-    "kggggggggggggggggggggggggggggk",
-    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
-  ],
-  "respawn": {
-    "x": 3,
-    "y": 10,
-    "dir": "right"
+ "_help": "Lehi's house and land, outside the city: the land of his inheritance (1 Nephi 2:4; 3:16, 22). In Chapter 1 it is the family's home: the door leads into Lehi's house and the road west leads to the Jerusalem street. After the family leaves, the road west leads outside the walls, and the brothers come back for the riches. The house, storehouse and fields are flavor.",
+ "name": "The land of our inheritance",
+ "music": "home",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kggggggggggggggggggggggggggggk",
+  "kggggggggggggggggggggggggggggk",
+  "kggyggyggyggggRRRRRRRRgggggggk",
+  "kgggggggggggggRRRRRRRRgggggggk",
+  "kgggyggyggygg=LLOLdLOLgggggggk",
+  "kgggggggggggg=gVgg=ggggggggggk",
+  "kggyggygggggg======ggggggggggk",
+  "kgggggggggggg=gggggggggggggggk",
+  "==============gggggggggggggggk",
+  "==============gggggggggggggggk",
+  "kgggggggggggg=gggggggggRRRRggk",
+  "kgggggVgggggg=gggggggggLLeLggk",
+  "kgfffffffffgg=ggggggggggVggggk",
+  "kgfffffffffgg=gggggg*ggggggggk",
+  "kgfffffffffgggggg*gggggggggygk",
+  "kgfffffffffgggggggggggggyggggk",
+  "kgfffffffffgggggggggggyggggggk",
+  "kggggggggggggggggggggggggggggk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 3,
+  "y": 10,
+  "dir": "right"
+ },
+ "onEnter": [
+  {
+   "if": "lamanBack",
+   "unless": "atInheritance",
+   "script": "inheritance_arrive"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 12,
+   "y": 8,
+   "dir": "right",
+   "unless": "gotRiches",
+   "talk": [
+    {
+     "script": "sam_inheritance"
+    }
+   ],
+   "if": "lamanBack"
   },
-  "onEnter": [
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 17,
+   "y": 8,
+   "dir": "down",
+   "unless": "gotRiches",
+   "talk": [
     {
-      "if": "lamanBack",
-      "unless": "atInheritance",
-      "script": "inheritance_arrive"
+     "script": "laman_inheritance"
     }
-  ],
-  "npcs": [
+   ],
+   "if": "lamanBack"
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 19,
+   "y": 8,
+   "dir": "down",
+   "unless": "gotRiches",
+   "talk": [
     {
-      "id": "sam",
-      "char": "sam",
-      "x": 12,
-      "y": 8,
-      "dir": "right",
-      "unless": "gotRiches",
-      "talk": [
-        {
-          "script": "sam_inheritance"
-        }
-      ],
-      "if": "lamanBack"
-    },
-    {
-      "id": "laman",
-      "char": "laman",
-      "x": 17,
-      "y": 8,
-      "dir": "down",
-      "unless": "gotRiches",
-      "talk": [
-        {
-          "script": "laman_inheritance"
-        }
-      ],
-      "if": "lamanBack"
-    },
-    {
-      "id": "lemuel",
-      "char": "lemuel",
-      "x": 19,
-      "y": 8,
-      "dir": "down",
-      "unless": "gotRiches",
-      "talk": [
-        {
-          "script": "lemuel_inheritance"
-        }
-      ],
-      "if": "lamanBack"
+     "script": "lemuel_inheritance"
     }
-  ],
-  "objects": [
-    {
-      "x": 15,
-      "y": 6,
-      "unless": "gotGold",
-      "script": "gather_gold",
-      "if": "lamanBack"
-    },
-    {
-      "x": 24,
-      "y": 13,
-      "unless": "gotSilver",
-      "script": "gather_silver",
-      "if": "lamanBack"
-    },
-    {
-      "x": 6,
-      "y": 12,
-      "unless": "gotPrecious",
-      "script": "gather_precious",
-      "if": "lamanBack"
-    },
-    {
-      "x": 18,
-      "y": 5,
-      "script": "inheritance_door",
-      "if": "leftCity"
-    },
-    {
-      "x": 25,
-      "y": 12,
-      "script": "inheritance_door",
-      "if": "leftCity"
-    },
-    {
-      "x": 15,
-      "y": 6,
-      "unless": "leftCity",
-      "script": "chest_gold"
-    },
-    {
-      "x": 24,
-      "y": 13,
-      "unless": "leftCity",
-      "script": "chest_gold"
-    },
-    {
-      "x": 6,
-      "y": 12,
-      "unless": "leftCity",
-      "script": "chest_gold"
-    }
-  ],
-  "changes": [
-    {
-      "if": "gotGold",
-      "x": 15,
-      "y": 6,
-      "ch": "g"
-    },
-    {
-      "if": "gotSilver",
-      "x": 24,
-      "y": 13,
-      "ch": "g"
-    },
-    {
-      "if": "gotPrecious",
-      "x": 6,
-      "y": 12,
-      "ch": "g"
-    }
-  ],
-  "exits": [
-    {
-      "x": 0,
-      "y": 9,
-      "to": "jerusalem_street",
-      "tx": 36,
-      "ty": 9,
-      "dir": "left",
-      "sfx": "none",
-      "unless": "leftCity"
-    },
-    {
-      "x": 0,
-      "y": 10,
-      "to": "jerusalem_street",
-      "tx": 36,
-      "ty": 10,
-      "dir": "left",
-      "sfx": "none",
-      "unless": "leftCity"
-    },
-    {
-      "x": 0,
-      "y": 9,
-      "to": "jerusalem_outside",
-      "tx": 29,
-      "ty": 9,
-      "dir": "left",
-      "sfx": "none",
-      "if": "leftCity"
-    },
-    {
-      "x": 0,
-      "y": 10,
-      "to": "jerusalem_outside",
-      "tx": 29,
-      "ty": 10,
-      "dir": "left",
-      "sfx": "none",
-      "if": "leftCity"
-    },
-    {
-      "x": 18,
-      "y": 5,
-      "to": "lehi_house",
-      "tx": 9,
-      "ty": 13,
-      "dir": "up",
-      "unless": "leftCity"
-    }
-  ]
+   ],
+   "if": "lamanBack"
+  }
+ ],
+ "objects": [
+  {
+   "x": 15,
+   "y": 6,
+   "unless": "gotGold",
+   "script": "gather_gold",
+   "if": "lamanBack"
+  },
+  {
+   "x": 24,
+   "y": 13,
+   "unless": "gotSilver",
+   "script": "gather_silver",
+   "if": "lamanBack"
+  },
+  {
+   "x": 6,
+   "y": 12,
+   "unless": "gotPrecious",
+   "script": "gather_precious",
+   "if": "lamanBack"
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "script": "inheritance_door",
+   "if": "leftCity"
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "script": "inheritance_door",
+   "if": "leftCity"
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "unless": "leftCity",
+   "script": "chest_gold"
+  },
+  {
+   "x": 24,
+   "y": 13,
+   "unless": "leftCity",
+   "script": "chest_gold"
+  },
+  {
+   "x": 6,
+   "y": 12,
+   "unless": "leftCity",
+   "script": "chest_gold"
+  }
+ ],
+ "changes": [
+  {
+   "if": "gotGold",
+   "x": 15,
+   "y": 6,
+   "ch": "g"
+  },
+  {
+   "if": "gotSilver",
+   "x": 24,
+   "y": 13,
+   "ch": "g"
+  },
+  {
+   "if": "gotPrecious",
+   "x": 6,
+   "y": 12,
+   "ch": "g"
+  }
+ ],
+ "exits": [
+  {
+   "x": 0,
+   "y": 9,
+   "to": "jerusalem_city",
+   "tx": 57,
+   "ty": 9,
+   "dir": "left",
+   "sfx": "none",
+   "unless": "leftCity"
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "to": "jerusalem_city",
+   "tx": 57,
+   "ty": 10,
+   "dir": "left",
+   "sfx": "none",
+   "unless": "leftCity"
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "to": "jerusalem_outside",
+   "tx": 29,
+   "ty": 9,
+   "dir": "left",
+   "sfx": "none",
+   "if": "leftCity"
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "to": "jerusalem_outside",
+   "tx": 29,
+   "ty": 10,
+   "dir": "left",
+   "sfx": "none",
+   "if": "leftCity"
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "to": "lehi_house",
+   "tx": 9,
+   "ty": 13,
+   "dir": "up",
+   "unless": "leftCity"
+  }
+ ]
 }

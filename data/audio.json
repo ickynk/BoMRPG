@@ -34,6 +34,7 @@
     "pillar":     { "file": "assets/audio/sfx/pillar",     "volume": 0.8, "use": "The pillar of fire" },
     "whisper":    { "file": "assets/audio/sfx/whisper",    "volume": 0.6, "use": "The darkness whispers a temptation" },
     "dart":       { "file": "assets/audio/sfx/dart",       "volume": 0.5, "use": "A fiery dart flies at Nephi" },
+    "impact":     { "file": "assets/audio/sfx/impact",     "volume": 0.8, "use": "The impact sound in the Laban cutscene (1 Nephi 4:18)" },
     "vision":     { "file": "assets/audio/sfx/vision",     "volume": 0.7, "use": "The heavens open in Lehi's vision" }
   }
 }

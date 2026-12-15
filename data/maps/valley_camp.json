@@ -1,57 +1,350 @@
 {
-  "_help": "The valley of Lemuel, by the river Laman (1 Nephi 2:6-10). The altar appears once Lehi builds it. The big rock in the northwest corner (x 3, y 2) is where Nephi prays (1 Nephi 2:16-19).",
-  "name": "The valley of Lemuel",
-  "music": "camp",
-  "rows": [
-    "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssksssssssssssssshsPggg~~~~~~",
-    "kssshssssssssssssssssggg~~~~~~",
-    "kssssssss12ssssssssssggg~~~~~~",
-    "kssssssss34ssssssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssksssssssssssssssssggg~~~~~~",
-    "ksssssssssssFsssssssPggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssssssPsssssssssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "ksssshssssssssssssssPggg~~~~~~",
-    "kssssssssssssskssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kssssssssssssssssssssggg~~~~~~",
-    "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~"
-  ],
-  "respawn": {"x": 11, "y": 9, "dir": "down"},
-  "changes": [
-    {"if": "altarBuilt", "x": 16, "y": 5, "ch": "A"}
-  ],
-  "onEnter": [
-    {"unless": "arrivedValley", "script": "arrive_valley"},
-    {"if": "arrivedValley", "unless": ["beat7Hint", "softenedHeart"], "script": "beat7_hint"}
-  ],
-  "npcs": [
-    {"id": "lehi", "char": "lehi", "x": 16, "y": 7, "dir": "up", "talk": [{"if": "lordSpoke", "unless": "goAndDo", "script": "lehi_charge"}, {"if": "goAndDo", "script": "lehi_after_charge"}, {"script": "lehi_camp"}]},
-    {"id": "sariah", "char": "sariah", "x": 11, "y": 7, "dir": "down", "talk": [{"script": "sariah_camp"}]},
-    {"id": "sam", "char": "sam", "x": 8, "y": 9, "dir": "right", "talk": [{"if": "softenedHeart", "unless": "toldSam", "script": "sam_believes"}, {"script": "sam_camp"}]},
-    {"id": "laman", "char": "laman", "x": 19, "y": 11, "dir": "left", "talk": [{"if": "toldSam", "unless": "brothersRefused", "script": "brothers_refuse"}, {"script": "laman_camp"}]},
-    {"id": "lemuel", "char": "lemuel", "x": 20, "y": 12, "dir": "left", "talk": [{"if": "toldSam", "unless": "brothersRefused", "script": "brothers_refuse"}, {"script": "lemuel_camp"}]}
-  ],
-  "objects": [
-    {"x": 3, "y": 2, "if": "arrivedValley", "script": "prayer_place"},
-    {"x": 10, "y": 5, "script": "rest_tent"},
-    {"x": 9, "y": 5, "script": "rest_tent"},
-    {"x": 12, "y": 8, "script": "campfire"},
-    {"x": 16, "y": 5, "if": "altarBuilt", "script": "altar_look"},
-    {"x": 24, "y": 6, "script": "river_look"},
-    {"x": 24, "y": 7, "script": "river_look"},
-    {"x": 24, "y": 8, "script": "river_look"},
-    {"x": 24, "y": 9, "script": "river_look"},
-    {"x": 24, "y": 10, "script": "river_look"},
-    {"x": 24, "y": 11, "script": "river_look"},
-    {"x": 24, "y": 12, "script": "river_look"}
-  ],
-  "exits": []
+ "_help": "The valley of Lemuel, by the river Laman (1 Nephi 2:6-10). The altar appears once Lehi builds it. The big rock in the northwest corner (x 3, y 2) is where Nephi prays (1 Nephi 2:16-19).",
+ "name": "The valley of Lemuel",
+ "music": "camp",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssksssssssssssssshsPggg~~~~~~",
+  "kssshssssssssssssssssggg~~~~~~",
+  "kssssssss12ssssssssssggg~~~~~~",
+  "kssssssss34ssssssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssksssssssssssssssssggg~~~~~~",
+  "ksssssssssssFsssssssPggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssssssPsssssssssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "ksssshssssssssssssssPggg~~~~~~",
+  "kssssssssssssskssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kssssssssssssssssssssggg~~~~~~",
+  "kkkkkkkkkkkkkkkkkkkkkkkk~~~~~~"
+ ],
+ "respawn": {
+  "x": 11,
+  "y": 9,
+  "dir": "down"
+ },
+ "changes": [
+  {
+   "if": "altarBuilt",
+   "x": 16,
+   "y": 5,
+   "ch": "A"
+  }
+ ],
+ "onEnter": [
+  {
+   "if": "bandsLoosed",
+   "unless": "ishmaelArrived",
+   "script": "ishmael_arrives"
+  },
+  {
+   "if": "gotPlates",
+   "unless": "chapterOneDone",
+   "script": "tent_return"
+  },
+  {
+   "unless": "arrivedValley",
+   "script": "arrive_valley"
+  },
+  {
+   "if": "arrivedValley",
+   "unless": [
+    "beat7Hint",
+    "softenedHeart"
+   ],
+   "script": "beat7_hint"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 16,
+   "y": 7,
+   "dir": "up",
+   "talk": [
+    {
+     "if": "chapterOneDone",
+     "unless": "ishmaelErrand",
+     "script": "lord_ishmael"
+    },
+    {
+     "if": "lordSpoke",
+     "unless": "goAndDo",
+     "script": "lehi_charge"
+    },
+    {
+     "if": "goAndDo",
+     "script": "lehi_after_charge"
+    },
+    {
+     "script": "lehi_camp"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 11,
+   "y": 7,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "sariah_camp"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 8,
+   "y": 9,
+   "dir": "right",
+   "talk": [
+    {
+     "if": "softenedHeart",
+     "unless": "toldSam",
+     "script": "sam_believes"
+    },
+    {
+     "script": "sam_camp"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 19,
+   "y": 11,
+   "dir": "left",
+   "talk": [
+    {
+     "if": "toldSam",
+     "unless": "brothersRefused",
+     "script": "brothers_refuse"
+    },
+    {
+     "script": "laman_camp"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 20,
+   "y": 12,
+   "dir": "left",
+   "talk": [
+    {
+     "if": "toldSam",
+     "unless": "brothersRefused",
+     "script": "brothers_refuse"
+    },
+    {
+     "script": "lemuel_camp"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 12,
+   "y": 13,
+   "dir": "up",
+   "if": "gotPlates",
+   "talk": [
+    {
+     "script": "zoram_camp"
+    }
+   ]
+  },
+  {
+   "id": "ishmael",
+   "char": "ishmael",
+   "x": 14,
+   "y": 9,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "ishmael_camp"
+    }
+   ]
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 14,
+   "y": 10,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "wife_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 7,
+   "y": 11,
+   "dir": "right",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "son2",
+   "char": "son2",
+   "x": 17,
+   "y": 12,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "son_camp"
+    }
+   ]
+  },
+  {
+   "id": "son1",
+   "char": "son1",
+   "x": 18,
+   "y": 13,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "son_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter1",
+   "char": "daughter1",
+   "x": 6,
+   "y": 13,
+   "dir": "right",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter2",
+   "char": "daughter2",
+   "x": 8,
+   "y": 14,
+   "dir": "up",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter4",
+   "char": "daughter4",
+   "x": 5,
+   "y": 10,
+   "dir": "right",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter5",
+   "char": "daughter5",
+   "x": 9,
+   "y": 15,
+   "dir": "up",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "x": 3,
+   "y": 2,
+   "if": "arrivedValley",
+   "script": "prayer_place"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "script": "rest_tent"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "script": "rest_tent"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "script": "campfire"
+  },
+  {
+   "x": 16,
+   "y": 5,
+   "if": "altarBuilt",
+   "script": "altar_look"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "script": "river_look"
+  },
+  {
+   "x": 24,
+   "y": 7,
+   "script": "river_look"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "script": "river_look"
+  },
+  {
+   "x": 24,
+   "y": 9,
+   "script": "river_look"
+  },
+  {
+   "x": 24,
+   "y": 10,
+   "script": "river_look"
+  },
+  {
+   "x": 24,
+   "y": 11,
+   "script": "river_look"
+  },
+  {
+   "x": 24,
+   "y": 12,
+   "script": "river_look"
+  }
+ ],
+ "exits": []
 }

@@ -1,0 +1,112 @@
+{
+ "_help": "The house of Ishmael in Jerusalem (1 Nephi 7:4-5). The layout is flavor.",
+ "name": "The house of Ishmael",
+ "music": "home",
+ "rows": [
+  "################",
+  "#WWSWWwWWWWwWSW#",
+  "#j............j#",
+  "#..rrrr........#",
+  "#..rTTr.....B..#",
+  "#..rrrr.....b..#",
+  "#..............#",
+  "#p...........Q.#",
+  "#######DD#######"
+ ],
+ "respawn": {
+  "x": 7,
+  "y": 7,
+  "dir": "up"
+ },
+ "onEnter": [
+  {
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "script": "ishmael_house"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "ishmael",
+   "char": "ishmael",
+   "x": 7,
+   "y": 3,
+   "dir": "down"
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 9,
+   "y": 3,
+   "dir": "down"
+  },
+  {
+   "id": "son1",
+   "char": "son1",
+   "x": 3,
+   "y": 6,
+   "dir": "right"
+  },
+  {
+   "id": "son2",
+   "char": "son2",
+   "x": 4,
+   "y": 6,
+   "dir": "right"
+  },
+  {
+   "id": "daughter1",
+   "char": "daughter1",
+   "x": 10,
+   "y": 5,
+   "dir": "left"
+  },
+  {
+   "id": "daughter2",
+   "char": "daughter2",
+   "x": 10,
+   "y": 6,
+   "dir": "left"
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 13,
+   "y": 3,
+   "dir": "left"
+  },
+  {
+   "id": "daughter4",
+   "char": "daughter4",
+   "x": 13,
+   "y": 6,
+   "dir": "left"
+  },
+  {
+   "id": "daughter5",
+   "char": "daughter5",
+   "x": 2,
+   "y": 3,
+   "dir": "right"
+  }
+ ],
+ "objects": [],
+ "exits": [
+  {
+   "x": 7,
+   "y": 8,
+   "to": "jerusalem_city",
+   "tx": 43,
+   "ty": 9,
+   "dir": "down"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "to": "jerusalem_city",
+   "tx": 43,
+   "ty": 9,
+   "dir": "down"
+  }
+ ]
+}

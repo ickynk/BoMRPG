@@ -1,176 +1,306 @@
 {
-  "_help": "Outside the walls of Jerusalem (1 Nephi 3:9-27). The gate leads into the city, the road east to the land of inheritance, and the cave in the south-west cliffs is the 'cavity of a rock' (1 Nephi 3:27).",
-  "name": "Outside the walls of Jerusalem",
-  "music": "wilderness",
-  "rows": [
-    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-    "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
-    "CCCCCCCCCCCCCCCGGCCCCCCCCCCCCCCC",
-    "kssssssssssssss==ssssssssssssssk",
-    "ksssshsssssssss==sssggsssssssksk",
-    "ksssssssggsssss==sssssgssshssssk",
-    "kssssssssgsssss==ssssssssssssssk",
-    "kssssssssssssss==ssssssksssssssk",
-    "kssssssssskssss==ssssssssssssssk",
-    "kssssshssssssss=================",
-    "kssssssssssssss=================",
-    "kssssssssssskss==ssssssssssssssk",
-    "kkkkkkkkkssssss==ssssssssssssssk",
-    "k^^c^^^^^ssssss==sssssssggsssssk",
-    "kssssssssssssss==sssssssssgssssk",
-    "kssssssssssssss==ssksssssssshssk",
-    "kssssssssssssss==ssssshssssssssk",
-    "ksssssssPsshsss==ssssssssssPsssk",
-    "kssssssssssssss==ssssssssssssssk",
-    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
-  ],
-  "respawn": {
-    "x": 15,
-    "y": 6,
-    "dir": "down"
+ "_help": "Outside the walls of Jerusalem (1 Nephi 3:9-27). The gate leads into the city, the road east to the land of inheritance, and the cave in the south-west cliffs is the 'cavity of a rock' (1 Nephi 3:27).",
+ "name": "Outside the walls of Jerusalem",
+ "music": "wilderness",
+ "rows": [
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+  "CCCCCCCCCCCCCCCGGCCCCCCCCCCCCCCC",
+  "kssssssssssssss==ssssssssssssssk",
+  "ksssshsssssssss==sssggsssssssksk",
+  "ksssssssggsssss==sssssgssshssssk",
+  "kssssssssgsssss==ssssssssssssssk",
+  "kssssssssssssss==ssssssksssssssk",
+  "kssssssssskssss==ssssssssssssssk",
+  "kssssshssssssss=================",
+  "kssssssssssssss=================",
+  "kssssssssssskss==ssssssssssssssk",
+  "kkkkkkkkkssssss==ssssssssssssssk",
+  "k^^c^^^^^ssssss==sssssssggsssssk",
+  "kssssssssssssss==sssssssssgssssk",
+  "kssssssssssssss==ssksssssssshssk",
+  "kssssssssssssss==ssssshssssssssk",
+  "ksssssssPsshsss==ssssssssssPsssk",
+  "kssssssssssssss==ssssssssssssssk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 15,
+  "y": 6,
+  "dir": "down"
+ },
+ "chase": [
+  {
+   "if": "fleeing",
+   "unless": "escaped",
+   "char": "servant",
+   "spawn": [
+    [
+     15,
+     3
+    ],
+    [
+     16,
+     3
+    ]
+   ],
+   "speed": 72,
+   "delay": 1400,
+   "battle": "servants"
   },
-  "chase": [
+  {
+   "if": "lamanFleeing",
+   "char": "servant",
+   "spawn": [
+    [
+     15,
+     3
+    ],
+    [
+     16,
+     3
+    ]
+   ],
+   "speed": 66,
+   "delay": 1400,
+   "battle": "laman_servants"
+  }
+ ],
+ "onEnter": [
+  {
+   "if": "metZoram",
+   "unless": "gotPlates",
+   "script": "zoram_oath"
+  },
+  {
+   "if": "angelCame",
+   "unless": [
+    "nightCity",
+    "gotPlates"
+   ],
+   "script": "night_falls"
+  },
+  {
+   "if": "returnedJerusalem",
+   "unless": "lotsCast",
+   "script": "lots_cast"
+  },
+  {
+   "if": "lamanFleeing",
+   "script": "laman_escapes"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 13,
+   "y": 7,
+   "dir": "right",
+   "if": "lotsCast",
+   "unless": "gotRiches",
+   "talk": [
     {
-      "if": "fleeing",
-      "unless": "escaped",
-      "char": "servant",
-      "spawn": [
-        [
-          15,
-          3
-        ],
-        [
-          16,
-          3
-        ]
-      ],
-      "speed": 72,
-      "delay": 1400,
-      "battle": "servants"
-    },
-    {
-      "if": "lamanFleeing",
-      "char": "servant",
-      "spawn": [
-        [
-          15,
-          3
-        ],
-        [
-          16,
-          3
-        ]
-      ],
-      "speed": 66,
-      "delay": 1400,
-      "battle": "laman_servants"
+     "script": "sam_outside"
     }
-  ],
-  "onEnter": [
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 18,
+   "y": 6,
+   "dir": "left",
+   "if": "lotsCast",
+   "unless": "gotRiches",
+   "talk": [
     {
-      "if": "returnedJerusalem",
-      "unless": "lotsCast",
-      "script": "lots_cast"
-    },
-    {
-      "if": "lamanFleeing",
-      "script": "laman_escapes"
+     "script": "laman_outside"
     }
-  ],
-  "npcs": [
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 18,
+   "y": 7,
+   "dir": "left",
+   "if": "lotsCast",
+   "unless": "gotRiches",
+   "talk": [
     {
-      "id": "sam",
-      "char": "sam",
-      "x": 13,
-      "y": 7,
-      "dir": "right",
-      "if": "lotsCast",
-      "unless": "gotRiches",
-      "talk": [
-        {
-          "script": "sam_outside"
-        }
-      ]
-    },
-    {
-      "id": "laman",
-      "char": "laman",
-      "x": 18,
-      "y": 6,
-      "dir": "left",
-      "if": "lotsCast",
-      "unless": "gotRiches",
-      "talk": [
-        {
-          "script": "laman_outside"
-        }
-      ]
-    },
-    {
-      "id": "lemuel",
-      "char": "lemuel",
-      "x": 18,
-      "y": 7,
-      "dir": "left",
-      "if": "lotsCast",
-      "unless": "gotRiches",
-      "talk": [
-        {
-          "script": "lemuel_outside"
-        }
-      ]
+     "script": "lemuel_outside"
     }
-  ],
-  "objects": [],
-  "exits": [
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 12,
+   "y": 4,
+   "dir": "right",
+   "if": "angelCame",
+   "unless": "gotPlates",
+   "talk": [
     {
-      "x": 15,
-      "y": 3,
-      "to": "jerusalem_city",
-      "tx": 29,
-      "ty": 39,
-      "dir": "up",
-      "unless": "fleeing"
-    },
-    {
-      "x": 16,
-      "y": 3,
-      "to": "jerusalem_city",
-      "tx": 30,
-      "ty": 39,
-      "dir": "up",
-      "unless": "fleeing"
-    },
-    {
-      "x": 31,
-      "y": 9,
-      "to": "inheritance",
-      "tx": 1,
-      "ty": 9,
-      "dir": "right",
-      "sfx": "none",
-      "if": "lamanBack",
-      "unless": "fleeing"
-    },
-    {
-      "x": 31,
-      "y": 10,
-      "to": "inheritance",
-      "tx": 1,
-      "ty": 10,
-      "dir": "right",
-      "sfx": "none",
-      "if": "lamanBack",
-      "unless": "fleeing"
-    },
-    {
-      "x": 3,
-      "y": 13,
-      "to": "cavity",
-      "tx": 9,
-      "ty": 8,
-      "dir": "up",
-      "sfx": "none"
+     "script": "sam_night"
     }
-  ]
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 19,
+   "y": 4,
+   "dir": "left",
+   "if": "angelCame",
+   "unless": "gotPlates",
+   "talk": [
+    {
+     "script": "laman_night"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 19,
+   "y": 5,
+   "dir": "left",
+   "if": "angelCame",
+   "unless": "gotPlates",
+   "talk": [
+    {
+     "script": "lemuel_night"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 13,
+   "y": 7,
+   "dir": "right",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "talk": [
+    {
+     "script": "sam_ishmael"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 18,
+   "y": 6,
+   "dir": "left",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "talk": [
+    {
+     "script": "laman_ishmael"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 18,
+   "y": 7,
+   "dir": "left",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "talk": [
+    {
+     "script": "lemuel_ishmael"
+    }
+   ]
+  }
+ ],
+ "objects": [],
+ "exits": [
+  {
+   "x": 15,
+   "y": 3,
+   "to": "jerusalem_city",
+   "tx": 29,
+   "ty": 39,
+   "dir": "up",
+   "unless": [
+    "fleeing",
+    "gotPlates"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "to": "jerusalem_city",
+   "tx": 30,
+   "ty": 39,
+   "dir": "up",
+   "unless": [
+    "fleeing",
+    "gotPlates"
+   ]
+  },
+  {
+   "x": 31,
+   "y": 9,
+   "to": "inheritance",
+   "tx": 1,
+   "ty": 9,
+   "dir": "right",
+   "sfx": "none",
+   "if": "lamanBack",
+   "unless": "fleeing"
+  },
+  {
+   "x": 31,
+   "y": 10,
+   "to": "inheritance",
+   "tx": 1,
+   "ty": 10,
+   "dir": "right",
+   "sfx": "none",
+   "if": "lamanBack",
+   "unless": "fleeing"
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "to": "cavity",
+   "tx": 9,
+   "ty": 8,
+   "dir": "up",
+   "sfx": "none"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "to": "jerusalem_city",
+   "tx": 29,
+   "ty": 39,
+   "dir": "up",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined"
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "to": "jerusalem_city",
+   "tx": 30,
+   "ty": 39,
+   "dir": "up",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined"
+  }
+ ],
+ "tints": [
+  {
+   "if": "angelCame",
+   "unless": "gotPlates",
+   "tint": "night"
+  }
+ ]
 }
