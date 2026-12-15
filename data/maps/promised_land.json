@@ -5,7 +5,7 @@
  "rows": [
   "~~~~~~~ss^^^^^^^^^^^Z^^^^^^^^^^^",
   "~~~~~~~ssgggggggggggggggggggggyy",
-  "~~~~~~~ssgggggggggggggggggggggyy",
+  "~~~~~~~ssgEgggggggggggggggggggyy",
   "~~~~~~~sssgggggggggggggggggggyyy",
   "~~~~~~~sssgggggggggggggggggggyyy",
   "~~~~~~~ssggggggggggggggggggggyyy",
@@ -295,6 +295,11 @@
    "dir": "down",
    "if": "pitchedTents",
    "talk": [
+    {
+     "if": "foundOre",
+     "unless": "platesCommanded",
+     "script": "plates_command"
+    },
     {
      "script": "lehi_land"
     }
@@ -733,6 +738,17 @@
    "x": 20,
    "y": 0,
    "script": "find_ore"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "script": "land_forge"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "if": "pitchedTents",
+   "script": "engrave"
   }
  ],
  "exits": []

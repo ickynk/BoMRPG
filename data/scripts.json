@@ -6789,26 +6789,46 @@
   ],
   "find_ore": [
     {
-      "if": "foundOre",
+      "if": "platesCommanded",
+      "unless": "gotPlateOre",
       "then": [
         {
-          "narrate": "Ore of gold, silver and copper."
+          "narrate": "Nephi breaks out good ore for the plates."
+        },
+        {
+          "sfx": "impact"
+        },
+        {
+          "flag": "gotPlateOre"
+        },
+        {
+          "objective": "Work the ore at the forge by the shore (northwest of the tents)."
         }
       ],
       "else": [
         {
-          "narrate": "And we did find all manner of ore, both of gold, and of silver, and of copper.",
-          "ref": "1 Nephi 18:25",
-          "pos": "bottom"
-        },
-        {
-          "sfx": "chest"
-        },
-        {
-          "flag": "foundOre"
-        },
-        {
-          "run": "land_check"
+          "if": "foundOre",
+          "then": [
+            {
+              "narrate": "Ore of gold, silver and copper."
+            }
+          ],
+          "else": [
+            {
+              "narrate": "And we did find all manner of ore, both of gold, and of silver, and of copper.",
+              "ref": "1 Nephi 18:25",
+              "pos": "bottom"
+            },
+            {
+              "sfx": "chest"
+            },
+            {
+              "flag": "foundOre"
+            },
+            {
+              "run": "land_check"
+            }
+          ]
         }
       ]
     }
@@ -6861,7 +6881,7 @@
       "heal": true
     },
     {
-      "objective": "You have reached the promised land. End of Chapter 4."
+      "objective": "You have reached the promised land. Talk to Lehi when you are ready."
     },
     {
       "save": true
@@ -6869,7 +6889,7 @@
     {
       "endSlice": true,
       "title": "End of Chapter 4",
-      "text": "The family crossed the great waters and came to the promised land, the end of 1 Nephi 18.\nThank you for playing!"
+      "text": "The family crossed the great waters and came to the promised land, the end of 1 Nephi 18.\nThank you for playing!\nChapter 5 begins: talk to Lehi."
     }
   ],
   "lehi_deck": [
@@ -6942,6 +6962,189 @@
     {
       "say": "laman",
       "text": "Well. We made it. I will give you that, little brother."
+    }
+  ],
+  "plates_command": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "The seasons have been good to us here. What is on your mind, my son?"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "The Lord has commanded me to make plates of ore, Father, to engrave upon them the record of our people.",
+      "ref": "See 1 Nephi 19:1"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "Then do it. Our children's children must know what the Lord has done for us."
+    },
+    {
+      "flag": "platesCommanded"
+    },
+    {
+      "objective": "Take ore from the shining rock in the hills to the north, then work it at the forge by the shore."
+    },
+    {
+      "save": true
+    }
+  ],
+  "land_forge": [
+    {
+      "if": "madePlates",
+      "then": [
+        {
+          "narrate": "The forge. The plates are made."
+        }
+      ],
+      "else": [
+        {
+          "if": "gotPlateOre",
+          "then": [
+            {
+              "sfx": "impact"
+            },
+            {
+              "wait": 250
+            },
+            {
+              "sfx": "impact"
+            },
+            {
+              "fade": "out",
+              "ms": 700
+            },
+            {
+              "wait": 300
+            },
+            {
+              "sfx": "impact"
+            },
+            {
+              "fade": "in",
+              "ms": 700
+            },
+            {
+              "narrate": "Nephi beats the ore into thin plates, smooth and bright, ready to engrave."
+            },
+            {
+              "flag": "madePlates"
+            },
+            {
+              "objective": "Engrave the record. Go to Nephi's tent (the left tent) and press Enter at its door."
+            },
+            {
+              "save": true
+            }
+          ],
+          "else": [
+            {
+              "if": "platesCommanded",
+              "then": [
+                {
+                  "narrate": "Nephi needs ore from the hills to the north."
+                }
+              ],
+              "else": [
+                {
+                  "narrate": "A forge Nephi built by the shore."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "engrave": [
+    {
+      "if": "engraved",
+      "then": [
+        {
+          "narrate": "Nephi's tent. The plates are wrapped and kept safe inside."
+        }
+      ],
+      "else": [
+        {
+          "if": "madePlates",
+          "then": [
+            {
+              "fade": "out",
+              "ms": 800
+            },
+            {
+              "tint": "night"
+            },
+            {
+              "narrate": "That night, by lamplight",
+              "pos": "center"
+            },
+            {
+              "narrate": "And it came to pass that the Lord commanded me, wherefore I did make plates of ore that I might engraven upon them the record of my people. And upon the plates which I made I did engraven the record of my father, and also our journeyings in the wilderness, and the prophecies of my father; and also many of mine own prophecies have I engraven upon them.",
+              "ref": "1 Nephi 19:1",
+              "pos": "center"
+            },
+            {
+              "narrate": "Nephi had already kept a record of his father and their journeys on other plates. On these plates the Lord commanded him to write the ministry and the prophecies, the more plain and precious parts, for the instruction of his people.",
+              "ref": "See 1 Nephi 19:2-5",
+              "pos": "center"
+            },
+            {
+              "narrate": "Nevertheless, I do not write anything upon plates save it be that I think it be sacred. And now, if I do err, even did they err of old; not that I would excuse myself because of other men, but because of the weakness which is in me, according to the flesh, I would excuse myself.",
+              "ref": "1 Nephi 19:6",
+              "pos": "center"
+            },
+            {
+              "fade": "in",
+              "ms": 800
+            },
+            {
+              "narrate": "And behold he cometh, according to the words of the angel, in six hundred years from the time my father left Jerusalem.",
+              "ref": "1 Nephi 19:8",
+              "pos": "bottom"
+            },
+            {
+              "narrate": "Nephi wrote that the God of Israel would come as a man, and that wicked men would scourge and crucify him, and he would suffer it because of his loving kindness, as the prophets Zenock, Neum and Zenos had written.",
+              "ref": "See 1 Nephi 19:9-10"
+            },
+            {
+              "narrate": "And I, Nephi, have written these things unto my people, that perhaps I might persuade them that they would remember the Lord their Redeemer.",
+              "ref": "1 Nephi 19:18",
+              "pos": "bottom"
+            },
+            {
+              "tint": "none"
+            },
+            {
+              "flag": "engraved"
+            },
+            {
+              "journal": "plates-of-ore"
+            },
+            {
+              "journal": "redeemer-written"
+            },
+            {
+              "objective": "The record is begun. Next: read the brass plates to your brothers (part 18)."
+            },
+            {
+              "save": true
+            },
+            {
+              "endSlice": true,
+              "title": "End of part 17",
+              "text": "Nephi made plates of ore and engraved the record of his people, that they might remember the Lord their Redeemer.\nThank you for playing!\nNext: read to your brothers."
+            }
+          ],
+          "else": [
+            {
+              "narrate": "Nephi's tent."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
