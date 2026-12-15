@@ -4256,41 +4256,73 @@
   ],
   "hunt": [
     {
-      "if": "huntedTwice",
+      "if": "part10Done",
+      "unless": "bowBroken",
       "then": [
         {
-          "narrate": "There is enough food for now."
+          "run": "broken_bow"
         }
       ],
       "else": [
         {
-          "narrate": "Nephi and his brothers take their bows and their arrows and go forth to slay food for their families.",
-          "ref": "See 1 Nephi 16:14"
-        },
-        {
-          "if": "huntedOnce",
+          "if": "bowBroken",
+          "unless": "mountainFood",
           "then": [
             {
-              "battle": "hunt_wolf",
-              "ifWon": [
+              "if": "askedLehi",
+              "then": [
                 {
-                  "flag": "huntedTwice"
-                },
+                  "narrate": "The ball points up into the mountain, not here."
+                }
+              ],
+              "else": [
                 {
-                  "run": "hunt_done"
+                  "run": "no_bow"
                 }
               ]
             }
           ],
           "else": [
             {
-              "battle": "hunt",
-              "ifWon": [
+              "if": "huntedTwice",
+              "then": [
                 {
-                  "flag": "huntedOnce"
+                  "narrate": "There is enough food for now."
+                }
+              ],
+              "else": [
+                {
+                  "narrate": "Nephi and his brothers take their bows and their arrows and go forth to slay food for their families.",
+                  "ref": "See 1 Nephi 16:14"
                 },
                 {
-                  "narrate": "They bring food back to the families at Shazer. One more hunt will be enough for the journey."
+                  "if": "huntedOnce",
+                  "then": [
+                    {
+                      "battle": "hunt_wolf",
+                      "ifWon": [
+                        {
+                          "flag": "huntedTwice"
+                        },
+                        {
+                          "run": "hunt_done"
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "battle": "hunt",
+                      "ifWon": [
+                        {
+                          "flag": "huntedOnce"
+                        },
+                        {
+                          "narrate": "They bring food back to the families at Shazer. One more hunt will be enough for the journey."
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -4327,7 +4359,7 @@
       "flag": "part10Done"
     },
     {
-      "objective": "Coming next: Nephi's bow breaks (1 Nephi 16:18)."
+      "objective": "Go hunting again at the east edge of camp."
     },
     {
       "save": true
@@ -4335,7 +4367,7 @@
     {
       "endSlice": true,
       "title": "End of part 10",
-      "text": "The family follows the Liahona to Shazer and hunts in the wilderness.\nThank you for playing!\nNext: the broken bow (1 Nephi 16:18-32)."
+      "text": "The family follows the Liahona to Shazer and hunts in the wilderness.\nThank you for playing!\nNext: go hunting again (1 Nephi 16:18)."
     }
   ],
   "lehi_shazer": [
@@ -4378,6 +4410,309 @@
     {
       "say": "ishmael",
       "text": "My old legs are tired, but the Lord leads us."
+    }
+  ],
+  "broken_bow": [
+    {
+      "narrate": "Nephi goes forth with his bow of fine steel to slay food for the families.",
+      "ref": "See 1 Nephi 16:18",
+      "pos": "bottom"
+    },
+    {
+      "sfx": "hit"
+    },
+    {
+      "effect": "shake",
+      "ms": 300
+    },
+    {
+      "narrate": "And it came to pass that as I, Nephi, went forth to slay food, behold, I did break my bow, which was made of fine steel; and after I did break my bow, behold, my brethren were angry with me because of the loss of my bow, for we did obtain no food.",
+      "ref": "1 Nephi 16:18",
+      "pos": "bottom"
+    },
+    {
+      "flag": "bowBroken"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Your fine steel bow, broken! And our bows have lost their springs. What will we eat now?",
+      "ref": "See 1 Nephi 16:18, 21"
+    },
+    {
+      "fade": "out",
+      "ms": 700
+    },
+    {
+      "place": "player",
+      "x": 15,
+      "y": 8,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 700
+    },
+    {
+      "narrate": "And it came to pass that we did return without food to our families, and being much fatigued, because of their journeying, they did suffer much for the want of food.",
+      "ref": "1 Nephi 16:19",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that Laman and Lemuel and the sons of Ishmael did begin to murmur exceedingly, because of their sufferings and afflictions in the wilderness; and also my father began to murmur against the Lord his God; yea, and they were all exceedingly sorrowful, even that they did murmur against the Lord.",
+      "ref": "1 Nephi 16:20",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Now it came to pass that I, Nephi, having been afflicted with my brethren because of the loss of my bow, and their bows having lost their springs, it began to be exceedingly difficult, yea, insomuch that we could obtain no food.",
+      "ref": "1 Nephi 16:21",
+      "pos": "bottom"
+    },
+    {
+      "calm": -45
+    },
+    {
+      "journal": "broken-bow"
+    },
+    {
+      "temptation": "murmur"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, did speak much unto my brethren, because they had hardened their hearts again, even unto complaining against the Lord their God.",
+      "ref": "1 Nephi 16:22",
+      "pos": "bottom"
+    },
+    {
+      "objective": "Make a new bow. Find wood for a bow (the palm in the south-west of camp) and a straight stick for an arrow (the palm in the south-east)."
+    },
+    {
+      "tip": "Without food, Laman and Lemuel murmur more and the Liahona grows faint."
+    },
+    {
+      "save": true
+    }
+  ],
+  "bow_wood": [
+    {
+      "if": "bowBroken",
+      "unless": "gotWood",
+      "then": [
+        {
+          "narrate": "Nephi cuts a good length of wood for a bow."
+        },
+        {
+          "sfx": "item"
+        },
+        {
+          "flag": "gotWood"
+        },
+        {
+          "run": "bow_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A palm tree."
+        }
+      ]
+    }
+  ],
+  "bow_stick": [
+    {
+      "if": "bowBroken",
+      "unless": "gotStick",
+      "then": [
+        {
+          "narrate": "Nephi finds a straight stick for an arrow."
+        },
+        {
+          "sfx": "item"
+        },
+        {
+          "flag": "gotStick"
+        },
+        {
+          "run": "bow_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A palm tree."
+        }
+      ]
+    }
+  ],
+  "bow_check": [
+    {
+      "if": [
+        "gotWood",
+        "gotStick"
+      ],
+      "then": [
+        {
+          "narrate": "And it came to pass that I, Nephi, did make out of wood a bow, and out of a straight stick, an arrow; wherefore, I did arm myself with a bow and an arrow, with a sling and with stones.",
+          "ref": "1 Nephi 16:23",
+          "pos": "bottom"
+        },
+        {
+          "flag": "madeBow"
+        },
+        {
+          "objective": "Ask your father, Lehi, where to go to obtain food."
+        },
+        {
+          "save": true
+        }
+      ]
+    }
+  ],
+  "whither": [
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Whither shall I go to obtain food?",
+      "ref": "1 Nephi 16:23"
+    },
+    {
+      "narrate": "And it came to pass that he did inquire of the Lord, for they had humbled themselves because of my words; for I did say many things unto them in the energy of my soul.",
+      "ref": "1 Nephi 16:24",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that the voice of the Lord came unto my father; and he was truly chastened because of his murmuring against the Lord, insomuch that he was brought down into the depths of sorrow.",
+      "ref": "1 Nephi 16:25",
+      "pos": "bottom"
+    },
+    {
+      "effect": "light",
+      "who": "lehi"
+    },
+    {
+      "say": "The voice of the Lord",
+      "face": "calm",
+      "text": "Look upon the ball, and behold the things which are written.",
+      "ref": "1 Nephi 16:26"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "narrate": "And it came to pass that when my father beheld the things which were written upon the ball, he did fear and tremble exceedingly, and also my brethren and the sons of Ishmael and our wives.",
+      "ref": "1 Nephi 16:27",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, beheld the pointers which were in the ball, that they did work according to the faith and diligence and heed which we did give unto them.",
+      "ref": "1 Nephi 16:28",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And there was also written upon them a new writing, which was plain to be read, which did give us understanding concerning the ways of the Lord; and it was written and changed from time to time, according to the faith and diligence which we gave unto it. And thus we see that by small means the Lord can bring about great things.",
+      "ref": "1 Nephi 16:29",
+      "pos": "bottom"
+    },
+    {
+      "calm": 100
+    },
+    {
+      "journal": "small-means"
+    },
+    {
+      "flag": "askedLehi"
+    },
+    {
+      "objective": "Follow the directions on the ball up into the top of the mountain, to find food."
+    },
+    {
+      "save": true
+    },
+    {
+      "fade": "out",
+      "ms": 700
+    },
+    {
+      "goto": "mountain",
+      "x": 15,
+      "y": 27,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 700
+    }
+  ],
+  "summit_hunt": [
+    {
+      "if": "mountainFood",
+      "then": [
+        {
+          "narrate": "The top of the mountain. The family is waiting below."
+        }
+      ],
+      "else": [
+        {
+          "narrate": "And it came to pass that I, Nephi, did go forth up into the top of the mountain, according to the directions which were given upon the ball.",
+          "ref": "1 Nephi 16:30",
+          "pos": "bottom"
+        },
+        {
+          "battle": "hunt3",
+          "ifWon": [
+            {
+              "narrate": "And it came to pass that I did slay wild beasts, insomuch that I did obtain food for our families.",
+              "ref": "1 Nephi 16:31",
+              "pos": "bottom"
+            },
+            {
+              "flag": "mountainFood"
+            },
+            {
+              "fade": "out",
+              "ms": 800
+            },
+            {
+              "goto": "shazer",
+              "x": 15,
+              "y": 9,
+              "dir": "up"
+            },
+            {
+              "fade": "in",
+              "ms": 800
+            },
+            {
+              "narrate": "And it came to pass that I did return to our tents, bearing the beasts which I had slain; and now when they beheld that I had obtained food, how great was their joy! And it came to pass that they did humble themselves before the Lord, and did give thanks unto him.",
+              "ref": "1 Nephi 16:32",
+              "pos": "bottom"
+            },
+            {
+              "journal": "food-obtained"
+            },
+            {
+              "heal": true
+            },
+            {
+              "calm": 30
+            },
+            {
+              "objective": "Coming next: Nahom, and the journey to Bountiful (1 Nephi 16:33-17:6)."
+            },
+            {
+              "save": true
+            },
+            {
+              "endSlice": true,
+              "title": "End of part 11",
+              "text": "By small means the Lord brought about great things.\nThank you for playing!\nNext: Nahom and Bountiful."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "no_bow": [
+    {
+      "narrate": "Without a bow, there is no way to hunt. Nephi must make a new one."
     }
   ]
 }

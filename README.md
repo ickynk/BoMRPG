@@ -105,6 +105,13 @@ Choose **Continue** on the title screen to pick up where you left off.
     the top-right corner points the way, and fades and wavers when Laman and Lemuel murmur
     (16:28). Rest at the spring to calm them. Camp at Shazer and hunt twice (16:13-17).
 
+**Part 11: The broken bow (1 Nephi 16:18-32)**
+28. Go hunting again at Shazer: Nephi's steel bow breaks (16:18). Everyone murmurs, even
+    Lehi (16:19-22), and Nephi faces a Temptation battle to murmur too. Find wood and a straight
+    stick (the palms at the bottom of camp) to make a bow and arrow (16:23), then ask Lehi
+    whither to go. The voice of the Lord and the writing on the ball (16:24-29). Follow the
+    Liahona up the mountain, hunt, and bring food home (16:30-32).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

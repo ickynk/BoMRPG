@@ -354,6 +354,88 @@
    },
    "victory": "The darkness flees. Nephi learned Strength of the Lord.",
    "learn": "learnedStrength"
+  },
+  "murmur": {
+   "title": "Temptation: the broken bow",
+   "intro": "The bow is broken and the families are hungry. Everyone murmurs, even Father. The darkness whispers to Nephi too.",
+   "note": "Symbolic. Satan is not named in 1 Nephi 16. The whispers echo the murmuring in 1 Nephi 16:18-22.",
+   "rounds": [
+    {
+     "whisper": "Your bow is broken. Your brothers' bows have lost their springs. You will all starve.",
+     "ref": "Echoes 1 Nephi 16:18-21",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "The Lord fed us all this way. He will not leave us now.",
+       "ref": "See 1 Nephi 16:11"
+      },
+      {
+       "kind": "truth",
+       "text": "A bow can be made again.",
+       "ref": "See 1 Nephi 16:23"
+      },
+      {
+       "kind": "doubt",
+       "text": "Maybe this time we really will perish."
+      }
+     ]
+    },
+    {
+     "whisper": "Even your father murmurs against the Lord. Why shouldn't you?",
+     "ref": "Echoes 1 Nephi 16:20",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "I will keep the commandments, whatever others do.",
+       "ref": "See 1 Nephi 3:7"
+      },
+      {
+       "kind": "truth",
+       "text": "Father is tired and hungry. He is still a prophet.",
+       "ref": "See 1 Nephi 16:19, 24"
+      },
+      {
+       "kind": "doubt",
+       "text": "If Father complains, it must be hopeless."
+      }
+     ]
+    },
+    {
+     "whisper": "Complain with them. It is easier than hunting with nothing.",
+     "ref": "Echoes 1 Nephi 16:22",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "Murmuring never brought us food. Faith and work will.",
+       "ref": "See 1 Nephi 16:23"
+      },
+      {
+       "kind": "truth",
+       "text": "My brothers need someone to keep trying.",
+       "ref": "See 1 Nephi 16:22"
+      },
+      {
+       "kind": "doubt",
+       "text": "Just this once, I will complain too."
+      }
+     ]
+    }
+   ],
+   "final": {
+    "whisper": "There is nothing you can do.",
+    "ref": "Echoes 1 Nephi 16:21",
+    "answer": {
+     "label": "Make a bow, ask Father",
+     "text": "I will make a bow out of wood, and ask my father whither I should go to obtain food.",
+     "ref": "See 1 Nephi 16:23"
+    },
+    "alone": {
+     "label": "Sit and wait",
+     "text": "Nephi sits with the others. Nothing changes, and the hunger grows. The darkness waits."
+    }
+   },
+   "victory": "The darkness flees. Nephi did not murmur.",
+   "learn": "resistedMurmur"
   }
  }
 }
