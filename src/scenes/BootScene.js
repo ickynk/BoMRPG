@@ -1,6 +1,8 @@
 // Loads every data file and image, builds walk animations, then opens the title screen.
 import { Audio } from '../systems/Audio.js';
 
+export const DATA_VERSION = '2026-12-15c';
+
 export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
 
 export class BootScene extends Phaser.Scene {
@@ -12,16 +14,19 @@ export class BootScene extends Phaser.Scene {
     this.add.rectangle(width / 2, height / 2, 404, 16).setStrokeStyle(2, 0x8a7440);
     this.load.on('progress', (p) => { bar.width = 400 * p; });
 
-    this.load.json('characters', 'data/characters.json');
-    this.load.json('tiles', 'data/tiles.json');
-    this.load.json('scripts', 'data/scripts.json');
-    this.load.json('journal', 'data/journal.json');
-    this.load.json('battle', 'data/battle.json');
-    this.load.json('audio', 'data/audio.json');
-    this.load.json('temptation', 'data/temptation.json');
-    for (const id of ['lehi_house', 'jerusalem_street', 'ishmael_house', 'hillside', 'wilderness', 'valley_camp',
+    // "?v=" makes browsers fetch fresh data after each update instead of an old cached copy.
+    // Change DATA_VERSION whenever data files change.
+    const v = (url) => url + '?v=' + DATA_VERSION;
+    this.load.json('characters', v('data/characters.json'));
+    this.load.json('tiles', v('data/tiles.json'));
+    this.load.json('scripts', v('data/scripts.json'));
+    this.load.json('journal', v('data/journal.json'));
+    this.load.json('battle', v('data/battle.json'));
+    this.load.json('audio', v('data/audio.json'));
+    this.load.json('temptation', v('data/temptation.json'));
+    for (const id of ['lehi_house', 'ishmael_house', 'hillside', 'wilderness', 'valley_camp',
       'jerusalem_outside', 'jerusalem_city', 'laban_house', 'inheritance', 'cavity']) {
-      this.load.json('map-' + id, `data/maps/${id}.json`);
+      this.load.json('map-' + id, v(`data/maps/${id}.json`));
     }
     this.load.image('tiles', 'assets/tiles/tileset.png');
     this.load.image('glow', 'assets/fx/glow.png');

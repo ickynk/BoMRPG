@@ -56,6 +56,9 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- map ----------
   loadMap(id, tx, ty, dir, opts = {}) {
+    // Retired maps: old saves made there land in the map that replaced it.
+    // The small Jerusalem street was replaced by the big city (enter by the east gate).
+    if (id === 'jerusalem_street') { id = 'jerusalem_city'; tx = 57; ty = 9; dir = 'left'; }
     const m = this.cache.json.get('map-' + id);
     if (!m) throw new Error('Unknown map: ' + id);
     this.mapId = id;

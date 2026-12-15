@@ -70,6 +70,11 @@
    "dir": "up",
    "talk": [
     {
+     "if": "ishmaelArrived",
+     "unless": "dreamDone",
+     "script": "lehi_dream"
+    },
+    {
      "if": "chapterOneDone",
      "unless": "ishmaelErrand",
      "script": "lord_ishmael"
@@ -283,6 +288,13 @@
   }
  ],
  "objects": [
+  {
+   "x": 3,
+   "y": 2,
+   "if": "dreamDone",
+   "unless": "nephiVision",
+   "script": "nephi_vision"
+  },
   {
    "x": 3,
    "y": 2,

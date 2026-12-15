@@ -86,6 +86,19 @@ Choose **Continue** on the title screen to pick up where you left off.
 24. Ishmael's wife, a daughter and a son plead; the brothers bow down. Choose to forgive (7:19-21).
     Back at the tent, the family gives thanks (7:22).
 
+**Part 8: Lehi's dream (1 Nephi 8 to 10)**
+25. Talk to Lehi at camp. His dream plays as a cutscene with the verses: the man in a white robe
+    (shown as light), the dark and dreary waste, the tree, the river, the rod of iron, the mist of
+    darkness, and the great and spacious building (8:2-35). Then Lehi exhorts Laman and Lemuel,
+    prophesies of the Messiah, and Nephi desires to see for himself (8:36-10:22).
+
+**Part 9: Nephi's vision (1 Nephi 11 to 15)**
+26. After the dream, go to the quiet place (the big rock, far northwest of camp). Nephi is
+    caught away to a high mountain. The Spirit, the angel, Mary and the child, the Lamb of God,
+    the dove and the twelve are shown only as light. Key verses are word for word; chapters 12-14
+    are summarized with references. Back at camp, Nephi teaches his brothers that the rod of iron
+    is the word of God (15:1-25).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 
