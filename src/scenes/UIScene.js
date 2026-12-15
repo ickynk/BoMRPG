@@ -76,6 +76,43 @@ export class UIScene extends Phaser.Scene {
     this.hint.setVisible(v);
   }
 
+  // ---------- the Liahona (1 Nephi 16:10, 28-29) ----------
+  // A brass ball in the top-right corner. Its spindle points the way, as clearly as the
+  // family's faith allows: when Laman and Lemuel murmur, it grows faint and wavers.
+  showLiahona(on) {
+    if (!on) { if (this.lia) { this.lia.c.destroy(); this.lia = null; } return; }
+    if (this.lia) return;
+    const x = this.W - 80, y = 90;
+    const c = this.add.container(x, y).setDepth(8);
+    const g = this.add.graphics();
+    g.fillStyle(0x3a2a10, 0.85).fillCircle(0, 0, 44);
+    g.fillStyle(0xc8a040, 1).fillCircle(0, 0, 38);
+    g.fillStyle(0xe8c870, 1).fillCircle(-10, -12, 10);
+    g.fillStyle(0x2a2418, 1).fillCircle(0, 0, 30);
+    g.lineStyle(2, 0x8a6a2a, 1).strokeCircle(0, 0, 30);
+    const spindle = this.add.graphics();
+    spindle.fillStyle(0xf8e8a0, 1).fillTriangle(0, -26, -5, 4, 5, 4);
+    spindle.fillStyle(0x8a6a2a, 1).fillTriangle(0, 18, -4, 4, 4, 4);
+    spindle.fillStyle(0xffffff, 1).fillCircle(0, 0, 3);
+    const label = this.add.text(0, 56, 'Liahona', { fontFamily: FONT, fontSize: '16px', color: '#f1dca0' }).setOrigin(0.5).setShadow(1, 1, '#000', 2);
+    c.add([g, spindle, label]);
+    this.lia = { c, spindle, angle: 0 };
+  }
+
+  // angle in radians (0 = right), clarity 0..1
+  updateLiahona(angle, clarity) {
+    const L = this.lia;
+    if (!L) return;
+    L.c.setVisible(!this.hudHidden);
+    let target = angle + Math.PI / 2; // spindle art points up
+    if (clarity < 0.45) target += Math.sin(this.time.now / 140) * (0.45 - clarity) * 6;
+    let d = target - L.angle;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    L.angle += d * 0.15;
+    L.spindle.setRotation(L.angle).setAlpha(0.15 + 0.85 * clarity);
+  }
+
   showMapName(name) {
     if (!name) return;
     if (this.mapName) this.mapName.destroy();

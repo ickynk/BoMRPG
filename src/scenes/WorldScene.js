@@ -127,6 +127,11 @@ export class WorldScene extends Phaser.Scene {
     if (this.ui && this.ui.setTint) this.ui.setTint(t ? t.tint : (m.tint || 'none'));
     this.setupChase();
     this.setupWatch();
+    // The Liahona: map "liahona": { to: [x, y], if/unless } shows the ball once the family has it.
+    const li = this.mapData.liahona;
+    this.liahona = li && State.has('haveLiahona') && State.check(li) ? li : null;
+    this.liaWalk = 0;
+    if (this.ui && this.ui.showLiahona) this.ui.showLiahona(!!this.liahona);
     // A script that runs when you arrive (only if its conditions match).
     // It waits until any script that is running now (like the door fade) has finished.
     const enter = (m.onEnter || []).find((e) => State.check(e));
@@ -250,6 +255,33 @@ export class WorldScene extends Phaser.Scene {
     const out = [];
     for (let c = b; c && !(c[0] === a[0] && c[1] === a[1]); c = prev.get(key(c[0], c[1]))) out.unshift(c);
     return out;
+  }
+
+  // The Liahona works "according to the faith and diligence and heed" given to it (1 Nephi 16:28).
+  // Clarity falls as Laman and Lemuel's Murmur rises. Long marches raise Murmur a little;
+  // Encourage, Be Faithful, winning battles and resting lower it.
+  updateLiahona(time, moving) {
+    const li = this.liahona;
+    if (!li || !this.ui || !this.ui.updateLiahona) return;
+    const p = this.player;
+    const ptx = Math.floor(p.x / TILE), pty = Math.floor((p.y - 6) / TILE);
+    if (!this.liaPathAt || time - this.liaPathAt > 500) {
+      this.liaPathAt = time;
+      const path = this.tilePath([ptx, pty], li.to);
+      const aim = path[Math.min(path.length - 1, 5)] || li.to;
+      this.liaAim = { x: aim[0] * TILE + TILE / 2, y: aim[1] * TILE + TILE / 2 };
+    }
+    if (moving) {
+      this.liaWalk += SPEED / 60;
+      if (this.liaWalk > (li.murmurEvery || 480)) {
+        this.liaWalk = 0;
+        for (const id of ['laman', 'lemuel']) State.murmur[id] = Math.min(100, (State.murmur[id] ?? 30) + 2);
+      }
+    }
+    const m = ((State.murmur.laman ?? 30) + (State.murmur.lemuel ?? 30)) / 2;
+    const clarity = Math.max(0.05, Math.min(1, 1 - (m - 25) / 50));
+    const a = Math.atan2(this.liaAim.y - (p.y - 6), this.liaAim.x - p.x);
+    this.ui.updateLiahona(a, clarity);
   }
 
   flushEnter() {
@@ -665,6 +697,9 @@ export class WorldScene extends Phaser.Scene {
         for (const s of o.then || []) await this.runStep(s);
         if (!o.again) break;
       }
+    } else if (c.calm !== undefined) {
+      // Lower (or raise) Laman and Lemuel's Murmur outside battle, e.g. resting at a spring.
+      for (const id of ['laman', 'lemuel']) State.murmur[id] = Math.max(0, Math.min(100, (State.murmur[id] ?? 30) - c.calm));
     } else if (c.refreshPlayer) {
       this.refreshPlayerChar();
     } else if (c.tint) {
@@ -846,6 +881,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.updateChase();
     this.updateWatch(time);
+    this.updateLiahona(time, vx || vy);
     if (s.confirm) { this.tryInteract(); return; }
     this.checkExits();
     this.checkEncounter(vx || vy);

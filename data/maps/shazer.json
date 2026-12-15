@@ -1,0 +1,166 @@
+{
+ "_help": "Shazer, the family's camp four days south-southeast of the valley of Lemuel (1 Nephi 16:13-17). Hunting grounds at the east edge.",
+ "name": "Shazer",
+ "music": "camp",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kssssssssssssssssssssssssggggk",
+  "ksssPsss12sssss12sssssssggggPk",
+  "kssssssss34sssss34ssssssggggsk",
+  "ksssssssssssssssssssssssggggsk",
+  "ksss12ssssssFssssss12sssggggsk",
+  "ksss34ssssssssssssss34ssggggsk",
+  "ksssssssssssssssssssssssgggggk",
+  "ksssssssssssssssssssssssggggsk",
+  "=========ssssssssssssssggggggg",
+  "=========ssssssssssssssggggggg",
+  "ksssssssssssssssssssssssggggsk",
+  "ksssPssssssssssssssssssssgggsk",
+  "kssssssssssssssssssssssPsgggsk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 12,
+  "y": 8,
+  "dir": "down"
+ },
+ "onEnter": [
+  {
+   "unless": "atShazer",
+   "script": "shazer_arrive"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 13,
+   "y": 6,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "lehi_shazer"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 11,
+   "y": 6,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "sariah_shazer"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 20,
+   "y": 8,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "sam_shazer"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 17,
+   "y": 11,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_shazer"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 18,
+   "y": 12,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "lemuel_shazer"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 7,
+   "y": 8,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "zoram_shazer"
+    }
+   ]
+  },
+  {
+   "id": "ishmael",
+   "char": "ishmael",
+   "x": 8,
+   "y": 4,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "ishmael_shazer"
+    }
+   ]
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 9,
+   "y": 4,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "wife_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 14,
+   "y": 4,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "x": 29,
+   "y": 9,
+   "script": "hunt"
+  },
+  {
+   "x": 29,
+   "y": 10,
+   "script": "hunt"
+  },
+  {
+   "x": 28,
+   "y": 9,
+   "script": "hunt"
+  },
+  {
+   "x": 28,
+   "y": 10,
+   "script": "hunt"
+  }
+ ],
+ "exits": []
+}

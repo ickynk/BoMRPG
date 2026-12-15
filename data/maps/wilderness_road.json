@@ -1,0 +1,84 @@
+{
+ "_help": "The wilderness road south-southeast from the valley of Lemuel toward Shazer (1 Nephi 16:11-13). Rock ridges make a winding way; the Liahona (map 'liahona') points along it. Animals and robbers are flavor.",
+ "name": "South-southeast through the wilderness",
+ "music": "wilderness",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kssssssssssssssssssssssssssssssssssssssk",
+  "kssssssssssssssssssssssssssssssssssssssk",
+  "kssshksssssssssssssssssssssssssshssssssk",
+  "kssssssssssssssssssssssshsssssssssssshsk",
+  "kssssssssssssssssssssPssssshsssssssskssk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkssssssssk",
+  "ksssssssssssssssssssksssssssssssshsssssk",
+  "kssshhsssssshssssssskssssssssssssssssssk",
+  "kssssssssssssssssssssssssssssssssssssssk",
+  "ksssPssssssssshssssskssshsssshssssssshsk",
+  "ksssssssssshsssssssskssssssssssssssssksk",
+  "kssssssskkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kssssssssssssssskssksssssssssksssssssssk",
+  "ksssssPssksssssskssssssssssssssshssshssk",
+  "ksssssssssUssssskssssssssssssssssssssssk",
+  "kssssssshsssssPskssssssssssssssssskssssk",
+  "ksssssssPssssssskssssssssssssssssssssssk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkssssssssk",
+  "ksssssshsssssssssssssssshssssssssssssPsk",
+  "kssssssssssssssssssssssPsssssssssssssssk",
+  "kssssssssssssssssssssssssssssssss======s",
+  "ksssssssssssssssssssssssssssssshs======s",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 2,
+  "y": 2,
+  "dir": "down"
+ },
+ "liahona": {
+  "to": [
+   38,
+   21
+  ],
+  "murmurEvery": 420
+ },
+ "encounters": {
+  "distance": [
+   800,
+   1400
+  ],
+  "groups": [
+   "jackals",
+   "wolves",
+   "robbers",
+   "hunt",
+   "wolfpack"
+  ]
+ },
+ "npcs": [],
+ "objects": [
+  {
+   "x": 10,
+   "y": 15,
+   "script": "road_spring"
+  }
+ ],
+ "exits": [
+  {
+   "x": 39,
+   "y": 21,
+   "to": "shazer",
+   "tx": 1,
+   "ty": 9,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 39,
+   "y": 22,
+   "to": "shazer",
+   "tx": 1,
+   "ty": 10,
+   "dir": "right",
+   "sfx": "none"
+  }
+ ]
+}

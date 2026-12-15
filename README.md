@@ -99,6 +99,12 @@ Choose **Continue** on the title screen to pick up where you left off.
     are summarized with references. Back at camp, Nephi teaches his brothers that the rod of iron
     is the word of God (15:1-25).
 
+**Part 10: The Liahona and Shazer (1 Nephi 16:1-17)**
+27. Talk to Lehi. The brothers call Nephi's words "hard things" (16:1-5); the sons marry (16:7);
+    the Liahona is found at the tent door (16:10). Follow it south-southeast: the brass ball in
+    the top-right corner points the way, and fades and wavers when Laman and Lemuel murmur
+    (16:28). Rest at the spring to calm them. Camp at Shazer and hunt twice (16:13-17).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 
