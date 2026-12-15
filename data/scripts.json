@@ -4929,7 +4929,7 @@
       "ref": "See 1 Nephi 17:5-6"
     },
     {
-      "objective": "You have reached Bountiful. The end of this part of the journey."
+      "objective": "You have reached Bountiful. Talk to Lehi when you are ready."
     },
     {
       "save": true
@@ -4937,7 +4937,7 @@
     {
       "endSlice": true,
       "title": "End of Chapter 3",
-      "text": "After eight years in the wilderness, the family pitched their tents by the sea Irreantum, in the land Bountiful.\nThank you for playing!"
+      "text": "After eight years in the wilderness, the family pitched their tents by the sea Irreantum, in the land Bountiful.\nThank you for playing!\nChapter 4 begins: talk to Lehi."
     }
   ],
   "daughter_nahom": [
@@ -5021,6 +5021,410 @@
     },
     {
       "run": "bountiful_arrive"
+    }
+  ],
+  "mount_call": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Many days we have rested here by the sea. The Lord has been good to us."
+    },
+    {
+      "fade": "out",
+      "ms": 800
+    },
+    {
+      "narrate": "And it came to pass that after I, Nephi, had been in the land of Bountiful for the space of many days, the voice of the Lord came unto me, saying: Arise, and get thee into the mountain.",
+      "ref": "1 Nephi 17:7",
+      "pos": "center"
+    },
+    {
+      "fade": "in",
+      "ms": 800
+    },
+    {
+      "flag": "mountCalled"
+    },
+    {
+      "objective": "Go up into the mountain. The path leads north from camp."
+    },
+    {
+      "save": true
+    }
+  ],
+  "lehi_mount": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Go, my son. Do what the Lord asks of you."
+    }
+  ],
+  "ship_command": [
+    {
+      "if": "shipCommanded",
+      "then": [
+        {
+          "narrate": "The place on the mount where Nephi cries unto the Lord."
+        }
+      ],
+      "else": [
+        {
+          "narrate": "And it came to pass that I arose and went up into the mountain, and cried unto the Lord.",
+          "ref": "1 Nephi 17:7",
+          "pos": "bottom"
+        },
+        {
+          "effect": "light",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "narrate": "And it came to pass that the Lord spake unto me, saying: Thou shalt construct a ship, after the manner which I shall show thee, that I may carry thy people across these waters.",
+          "ref": "1 Nephi 17:8",
+          "pos": "center"
+        },
+        {
+          "say": "nephi",
+          "face": "worried",
+          "text": "Lord, whither shall I go that I may find ore to molten, that I may make tools to construct the ship after the manner which thou hast shown unto me?",
+          "ref": "1 Nephi 17:9"
+        },
+        {
+          "narrate": "And it came to pass that the Lord told me whither I should go to find ore, that I might make tools.",
+          "ref": "1 Nephi 17:10",
+          "pos": "center"
+        },
+        {
+          "effect": "lightEnd"
+        },
+        {
+          "flag": "shipCommanded"
+        },
+        {
+          "journal": "build-a-ship"
+        },
+        {
+          "objective": "Find the ore the Lord showed you (east ledge of this mount). Then hunt for skins for a bellows (west path from camp) and take two stones (the rock by the shore)."
+        },
+        {
+          "save": true
+        }
+      ]
+    }
+  ],
+  "ore_vein": [
+    {
+      "if": "gotOre",
+      "then": [
+        {
+          "narrate": "Nephi has taken the ore he needs."
+        }
+      ],
+      "else": [
+        {
+          "if": "shipCommanded",
+          "then": [
+            {
+              "narrate": "Here is the place the Lord showed. Nephi breaks the ore out of the rock.",
+              "ref": "See 1 Nephi 17:10"
+            },
+            {
+              "sfx": "impact"
+            },
+            {
+              "flag": "gotOre"
+            },
+            {
+              "run": "ship_supplies"
+            }
+          ],
+          "else": [
+            {
+              "narrate": "A vein of shining rock."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hunt_skins": [
+    {
+      "if": "shipCommanded",
+      "unless": "gotSkins",
+      "then": [
+        {
+          "narrate": "Nephi goes up the path into the wilderness to hunt beasts for their skins."
+        },
+        {
+          "battle": "hunt",
+          "ifWon": [
+            {
+              "narrate": "He brings back the skins of the beasts, enough to make a bellows.",
+              "ref": "See 1 Nephi 17:11"
+            },
+            {
+              "sfx": "item"
+            },
+            {
+              "flag": "gotSkins"
+            },
+            {
+              "run": "ship_supplies"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "narrate": "The path leads back into the wilderness."
+        }
+      ]
+    }
+  ],
+  "stones": [
+    {
+      "if": "shipCommanded",
+      "unless": "gotStones",
+      "then": [
+        {
+          "narrate": "Nephi chooses two hard stones from beside the rock."
+        },
+        {
+          "sfx": "item"
+        },
+        {
+          "flag": "gotStones"
+        },
+        {
+          "run": "ship_supplies"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A big rock by the shore."
+        }
+      ]
+    }
+  ],
+  "ship_supplies": [
+    {
+      "if": [
+        "gotOre",
+        "gotSkins",
+        "gotStones"
+      ],
+      "then": [
+        {
+          "objective": "Take the ore, skins and stones to the forge place on the shore (east of the tents)."
+        }
+      ],
+      "else": [
+        {
+          "objective": "Still needed: ore (east ledge of the mount), skins (hunt on the west path), two stones (the rock by the shore). Then go to the forge place on the shore."
+        }
+      ]
+    }
+  ],
+  "forge": [
+    {
+      "if": "madeTools",
+      "then": [
+        {
+          "narrate": "The forge. Nephi's tools are made."
+        }
+      ],
+      "else": [
+        {
+          "if": [
+            "gotOre",
+            "gotSkins",
+            "gotStones"
+          ],
+          "then": [
+            {
+              "run": "forge_work"
+            }
+          ],
+          "else": [
+            {
+              "if": "shipCommanded",
+              "then": [
+                {
+                  "narrate": "Nephi needs ore, skins for a bellows, and two stones for fire."
+                }
+              ],
+              "else": [
+                {
+                  "narrate": "A good place for a fire, out of the wind."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "forge_work": [
+    {
+      "narrate": "And it came to pass that I, Nephi, did make a bellows wherewith to blow the fire, of the skins of beasts; and after I had made a bellows, that I might have wherewith to blow the fire, I did smite two stones together that I might make fire.",
+      "ref": "1 Nephi 17:11",
+      "pos": "bottom"
+    },
+    {
+      "sfx": "impact"
+    },
+    {
+      "wait": 300
+    },
+    {
+      "sfx": "impact"
+    },
+    {
+      "narrate": "For all the years in the wilderness, the Lord had not let them make much fire. He made their food sweet without cooking, and he was their light.",
+      "ref": "See 1 Nephi 17:12-14"
+    },
+    {
+      "narrate": "And I will also be your light in the wilderness; and I will prepare the way before you, if it so be that ye shall keep my commandments; wherefore, inasmuch as ye shall keep my commandments ye shall be led towards the promised land; and ye shall know that it is by me that ye are led.",
+      "ref": "1 Nephi 17:13",
+      "pos": "center"
+    },
+    {
+      "narrate": "Wherefore, I, Nephi, did strive to keep the commandments of the Lord, and I did exhort my brethren to faithfulness and diligence.",
+      "ref": "1 Nephi 17:15",
+      "pos": "bottom"
+    },
+    {
+      "sfx": "impact"
+    },
+    {
+      "narrate": "And it came to pass that I did make tools of the ore which I did molten out of the rock.",
+      "ref": "1 Nephi 17:16",
+      "pos": "bottom"
+    },
+    {
+      "flag": "madeTools"
+    },
+    {
+      "journal": "light-in-wilderness"
+    },
+    {
+      "run": "brothers_mock"
+    }
+  ],
+  "brothers_mock": [
+    {
+      "walk": "laman",
+      "path": [
+        [
+          18,
+          8
+        ],
+        [
+          22,
+          8
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          19,
+          9
+        ],
+        [
+          23,
+          9
+        ]
+      ]
+    },
+    {
+      "face": "laman",
+      "dir": "right"
+    },
+    {
+      "face": "lemuel",
+      "dir": "up"
+    },
+    {
+      "face": "player",
+      "dir": "left"
+    },
+    {
+      "say": "laman",
+      "face": "happy",
+      "text": "Our brother is a fool, for he thinketh that he can build a ship; yea, and he also thinketh that he can cross these great waters.",
+      "ref": "1 Nephi 17:17"
+    },
+    {
+      "narrate": "And thus my brethren did complain against me, and were desirous that they might not labor, for they did not believe that I could build a ship; neither would they believe that I was instructed of the Lord.",
+      "ref": "1 Nephi 17:18",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And now it came to pass that I, Nephi, was exceedingly sorrowful because of the hardness of their hearts; and now when they saw that I began to be sorrowful they were glad in their hearts, insomuch that they did rejoice over me, saying:",
+      "ref": "1 Nephi 17:19",
+      "pos": "bottom"
+    },
+    {
+      "say": "lemuel",
+      "face": "happy",
+      "text": "We knew that ye could not construct a ship, for we knew that ye were lacking in judgment; wherefore, thou canst not accomplish so great a work.",
+      "ref": "1 Nephi 17:19"
+    },
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "And thou art like unto our father, led away by the foolish imaginations of his heart; yea, he hath led us out of the land of Jerusalem, and we have wandered in the wilderness for these many years;",
+      "ref": "1 Nephi 17:20"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "and our women have toiled, being big with child; and they have borne children in the wilderness and suffered all things, save it were death; and it would have been better that they had died before they came out of Jerusalem than to have suffered these afflictions.",
+      "ref": "1 Nephi 17:20"
+    },
+    {
+      "say": "lemuel",
+      "face": "worried",
+      "text": "Behold, these many years we have suffered in the wilderness, which time we might have enjoyed our possessions and the land of our inheritance; yea, and we might have been happy.",
+      "ref": "1 Nephi 17:21"
+    },
+    {
+      "narrate": "They said the people of Jerusalem were righteous and kept the law of Moses, that Lehi had judged them wrongly, and that Nephi was just like him.",
+      "ref": "See 1 Nephi 17:22"
+    },
+    {
+      "narrate": "And after this manner of language did my brethren murmur and complain against us.",
+      "ref": "1 Nephi 17:22",
+      "pos": "bottom"
+    },
+    {
+      "calm": -40
+    },
+    {
+      "journal": "brother-is-a-fool"
+    },
+    {
+      "flag": "mocked"
+    },
+    {
+      "objective": "Your brothers will not help build the ship. Next: answer them (part 14)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 13",
+      "text": "Nephi made tools to build a ship, but his brothers mocked him and would not labor.\nThank you for playing!\nNext: answer your brothers."
+    }
+  ],
+  "laman_mock": [
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "A ship! Go on then, little brother. We will watch you fail."
     }
   ]
 }

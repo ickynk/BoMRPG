@@ -119,6 +119,13 @@ Choose **Continue** on the title screen to pick up where you left off.
     eight years in the wilderness pass (17:1-4) and the family reaches Bountiful by the sea
     Irreantum (17:5-6). End of Chapter 3.
 
+**Part 13: The command to build a ship (1 Nephi 17:7-22)**
+30. At Bountiful, talk to Lehi. The voice of the Lord calls Nephi up the mount (17:7): take the
+    path north from camp. Pray at the stones on top: the Lord commands Nephi to build a ship
+    (17:8-10). Get ore from the east ledge of the mount, skins from a hunt (west path from camp),
+    and two stones (the big rock by the shore). Work them at the forge on the shore: bellows,
+    fire and tools (17:11-16). Laman and Lemuel mock him: "Our brother is a fool" (17:17-22).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

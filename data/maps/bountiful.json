@@ -1,21 +1,21 @@
 {
- "_help": "Bountiful, by the sea Irreantum (1 Nephi 17:5-6): much fruit and wild honey. Olive (y) and palm (P) trees, tents by the shore.",
+ "_help": "Bountiful, by the sea Irreantum (1 Nephi 17:5-6): much fruit and wild honey. Olive (y) and palm (P) trees, tents by the shore. Chapter 4 (1 Nephi 17:7-22): the path north goes up the mount; forge (E) on the shore; stones by the shore; hunt for skins at the west edge.",
  "name": "Bountiful",
  "music": "camp",
  "rows": [
-  "gggggggggggggggggggggggggggs~~~~~~",
-  "gyggPgggyggggPgggyggggggggggs~~~~~",
-  "ggggggggggggggggggggggggggggs~~~~~",
-  "gggPgggyggg12gggyggg12gggggss~~~~~",
-  "ggggggggggg34ggggggg34gggggss~~~~~",
-  "gygggggggggggggggggggggggggss~~~~~",
-  "ggggggPggggggggFgggggggggggss~~~~~",
-  "gggggggggggggggggggggggggggss~~~~~",
+  "gggggggg=ggggggggggggggggggs~~~~~~",
+  "gyggPggg=ggggPgggyggggggggggs~~~~~",
+  "gggggggg=gggggggggggggggggggs~~~~~",
+  "gggPgggy=gg12gggyggg12gggggss~~~~~",
+  "gggggggg=gg34ggggggg34gggggss~~~~~",
+  "gygggggg=ggggggggggggggggggss~~~~~",
+  "ggggggPg=ggggggFggggggggEggss~~~~~",
+  "gggggggg=ggggggggggggggggggss~~~~~",
   "=========ggggggggggggggggggss~~~~~",
   "=========gggggggggggggggggsss~~~~~",
   "gggggggggggggggggggggggggggss~~~~~",
   "gyggggPggggyggggPgggggyggggss~~~~~",
-  "ggggggggggggggggggggggggggggs~~~~~",
+  "ggggggggggggggggggggggggggKgs~~~~~",
   "gggyggggggPggggggggyggggggggs~~~~~",
   "gggggggggggggggggggggggggggss~~~~~"
  ],
@@ -38,6 +38,16 @@
    "y": 6,
    "dir": "down",
    "talk": [
+    {
+     "if": "atBountiful",
+     "unless": "mountCalled",
+     "script": "mount_call"
+    },
+    {
+     "if": "mountCalled",
+     "unless": "madeTools",
+     "script": "lehi_mount"
+    },
     {
      "script": "lehi_bountiful"
     }
@@ -74,6 +84,10 @@
    "y": 11,
    "dir": "right",
    "talk": [
+    {
+     "if": "mocked",
+     "script": "laman_mock"
+    },
     {
      "script": "laman_bountiful"
     }
@@ -128,6 +142,38 @@
    ]
   }
  ],
- "objects": [],
- "exits": []
+ "objects": [
+  {
+   "x": 24,
+   "y": 6,
+   "script": "forge"
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "script": "stones"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "script": "hunt_skins"
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "script": "hunt_skins"
+  }
+ ],
+ "exits": [
+  {
+   "x": 8,
+   "y": 0,
+   "if": "mountCalled",
+   "to": "bountiful_mount",
+   "tx": 12,
+   "ty": 16,
+   "dir": "up",
+   "sfx": "none"
+  }
+ ]
 }

@@ -513,6 +513,30 @@ def stone_step(rng, blood=False):
     return im
 
 
+def ore_vein(rng):
+    im = cliff(rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(9):
+        x, y = rng.randint(3, 26), rng.randint(3, 21)
+        col = rng.choice([(214, 170, 60), (190, 110, 60), (230, 210, 120)])
+        d.polygon([(x, y), (x + 3, y + 1), (x + 2, y + 4), (x - 1, y + 3)], fill=col, outline=(90, 60, 30))
+    return im
+
+
+def forge(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    # a stone furnace with fire in its mouth, and a leather bellows beside it
+    d.rounded_rectangle([3, 6, 24, 29], radius=4, fill=(140, 132, 120), outline=OUT)
+    for (x, y) in ((6, 10), (14, 9), (8, 17), (17, 16)):
+        d.line([(x, y), (x + 5, y)], fill=(110, 104, 96))
+    d.ellipse([8, 18, 19, 28], fill=(40, 25, 20), outline=OUT)
+    d.polygon([(10, 27), (13, 19), (17, 27)], fill=(240, 140, 40))
+    d.polygon([(12, 27), (13, 22), (15, 27)], fill=(255, 220, 90))
+    d.polygon([(24, 22), (31, 18), (31, 29), (24, 26)], fill=(150, 100, 60), outline=OUT)
+    return im
+
+
 TILES = [
     # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
     ("void", void),                      # 0
@@ -570,6 +594,8 @@ TILES = [
     ("pillar", pillar),                  # 52
     ("step", stone_step),                # 53
     ("step_blood", lambda r: stone_step(r, True)),  # 54
+    ("ore_vein", ore_vein),              # 55
+    ("forge", forge),                    # 56
 ]
 
 
