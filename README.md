@@ -147,6 +147,16 @@ Choose **Continue** on the title screen to pick up where you left off.
     the seeds, find the beasts in the forest to the east and the ore in the hills to the north
     (18:23-25). End of Chapter 4.
 
+**Part 17: Plates of ore (1 Nephi 19:1-21)**
+34. Talk to Lehi. The Lord commands Nephi to make plates of ore (19:1). Take ore from the hills,
+    work it at the forge by the shore, then engrave the record by lamplight at the door of
+    Nephi's tent (the left tent) (19:1-18).
+
+**Part 18: Liken all scriptures unto us (1 Nephi 19:22-22:31)**
+35. Talk to Laman. Around the fire, choose words of Isaiah for Nephi to read from the brass
+    plates (19:22-21:26). Then the brothers ask what the words mean, and Nephi answers
+    (22:1-28). "Endure to the end" (22:29-31). The End of 1 Nephi.
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

@@ -7146,5 +7146,412 @@
         }
       ]
     }
+  ],
+  "read_plates": [
+    {
+      "fade": "out",
+      "ms": 700
+    },
+    {
+      "tint": "evening"
+    },
+    {
+      "place": "player",
+      "x": 15,
+      "y": 6,
+      "dir": "right"
+    },
+    {
+      "place": "laman",
+      "x": 17,
+      "y": 6,
+      "dir": "left"
+    },
+    {
+      "place": "lemuel",
+      "x": 17,
+      "y": 7,
+      "dir": "left"
+    },
+    {
+      "place": "sam",
+      "x": 14,
+      "y": 7,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 700
+    },
+    {
+      "narrate": "Now it came to pass that I, Nephi, did teach my brethren these things; and it came to pass that I did read many things to them, which were engraven upon the plates of brass, that they might know concerning the doings of the Lord in other lands, among people of old.",
+      "ref": "1 Nephi 19:22",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I did read many things unto them which were written in the books of Moses; but that I might more fully persuade them to believe in the Lord their Redeemer I did read unto them that which was written by the prophet Isaiah; for I did liken all scriptures unto us, that it might be for our profit and learning.",
+      "ref": "1 Nephi 19:23",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Hear ye the words of the prophet, ye who are a remnant of the house of Israel, a branch who have been broken off;",
+      "ref": "1 Nephi 19:24"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "hear ye the words of the prophet, which were written unto all the house of Israel, and liken them unto yourselves, that ye may have hope as well as your brethren from whom ye have been broken off; for after this manner has the prophet written.",
+      "ref": "1 Nephi 19:24"
+    },
+    {
+      "tip": "Choose words of Isaiah for Nephi to read from the brass plates. Choose the last line when he is done."
+    },
+    {
+      "choose": [
+        {
+          "label": "\"The furnace of affliction\"",
+          "again": true,
+          "then": [
+            {
+              "if": "readFurnace",
+              "then": [
+                {
+                  "narrate": "Nephi has already read this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "For, behold, I have refined thee, I have chosen thee in the furnace of affliction.",
+                  "ref": "1 Nephi 20:10"
+                },
+                {
+                  "flag": "readFurnace"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "\"Peace as a river\"",
+          "again": true,
+          "then": [
+            {
+              "if": "readRiver",
+              "then": [
+                {
+                  "narrate": "Nephi has already read this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "O that thou hadst hearkened to my commandments—then had thy peace been as a river, and thy righteousness as the waves of the sea.",
+                  "ref": "1 Nephi 20:18"
+                },
+                {
+                  "flag": "readRiver"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "\"A light to the Gentiles\"",
+          "again": true,
+          "then": [
+            {
+              "if": "readLight",
+              "then": [
+                {
+                  "narrate": "Nephi has already read this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "And he said: It is a light thing that thou shouldst be my servant to raise up the tribes of Jacob, and to restore the preserved of Israel. I will also give thee for a light to the Gentiles, that thou mayest be my salvation unto the ends of the earth.",
+                  "ref": "1 Nephi 21:6"
+                },
+                {
+                  "flag": "readLight"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "\"Sing, O heavens\"",
+          "again": true,
+          "then": [
+            {
+              "if": "readSing",
+              "then": [
+                {
+                  "narrate": "Nephi has already read this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Sing, O heavens; and be joyful, O earth; for the feet of those who are in the east shall be established; and break forth into singing, O mountains; for they shall be smitten no more; for the Lord hath comforted his people, and will have mercy upon his afflicted.",
+                  "ref": "1 Nephi 21:13"
+                },
+                {
+                  "flag": "readSing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "\"I will not forget thee\"",
+          "again": true,
+          "then": [
+            {
+              "if": "readForget",
+              "then": [
+                {
+                  "narrate": "Nephi has already read this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "For can a woman forget her sucking child, that she should not have compassion on the son of her womb? Yea, they may forget, yet will I not forget thee, O house of Israel.",
+                  "ref": "1 Nephi 21:15"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Behold, I have graven thee upon the palms of my hands; thy walls are continually before me.",
+                  "ref": "1 Nephi 21:16"
+                },
+                {
+                  "flag": "readForget"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Close the plates",
+          "then": []
+        }
+      ],
+      "prompt": "What will Nephi read to his brothers?"
+    },
+    {
+      "narrate": "Nephi read them much more of Isaiah's words, of the scattering of Israel and the Lord's promise to gather them again.",
+      "ref": "See 1 Nephi 20-21"
+    },
+    {
+      "journal": "liken-scriptures"
+    },
+    {
+      "journal": "isaiah-words"
+    },
+    {
+      "narrate": "And now it came to pass that after I, Nephi, had read these things which were engraven upon the plates of brass, my brethren came unto me and said unto me:",
+      "ref": "1 Nephi 22:1",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "What meaneth these things which ye have read? Behold, are they to be understood according to things which are spiritual, which shall come to pass according to the spirit and not the flesh?",
+      "ref": "1 Nephi 22:1"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Behold they were manifest unto the prophet by the voice of the Spirit; for by the Spirit are all things made known unto the prophets, which shall come upon the children of men according to the flesh.",
+      "ref": "1 Nephi 22:2"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Wherefore, the things of which I have read are things pertaining to things both temporal and spiritual; for it appears that the house of Israel, sooner or later, will be scattered upon all the face of the earth, and also among all nations.",
+      "ref": "1 Nephi 22:3"
+    },
+    {
+      "choose": [
+        {
+          "label": "Lemuel: \"What will become of our children?\"",
+          "again": true,
+          "then": [
+            {
+              "if": "askSeed",
+              "then": [
+                {
+                  "narrate": "Nephi has already answered this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "lemuel",
+                  "face": "worried",
+                  "text": "And our children? What will become of them?"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "And after our seed is scattered the Lord God will proceed to do a marvelous work among the Gentiles, which shall be of great worth unto our seed; wherefore, it is likened unto their being nourished by the Gentiles and being carried in their arms and upon their shoulders.",
+                  "ref": "1 Nephi 22:8"
+                },
+                {
+                  "flag": "askSeed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Sam: \"Will Israel be gathered again?\"",
+          "again": true,
+          "then": [
+            {
+              "if": "askGather",
+              "then": [
+                {
+                  "narrate": "Nephi has already answered this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "sam",
+                  "face": "calm",
+                  "text": "Will the Lord ever gather Israel again?"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Wherefore, the Lord God will proceed to make bare his arm in the eyes of all the nations, in bringing about his covenants and his gospel unto those who are of the house of Israel.",
+                  "ref": "1 Nephi 22:11"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Wherefore, he will bring them again out of captivity, and they shall be gathered together to the lands of their inheritance; and they shall be brought out of obscurity and out of darkness; and they shall know that the Lord is their Savior and their Redeemer, the Mighty One of Israel.",
+                  "ref": "1 Nephi 22:12"
+                },
+                {
+                  "flag": "askGather"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Laman: \"Will there ever be peace?\"",
+          "again": true,
+          "then": [
+            {
+              "if": "askPeace",
+              "then": [
+                {
+                  "narrate": "Nephi has already answered this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "laman",
+                  "face": "calm",
+                  "text": "Will there ever be an end to all this contention?"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "And because of the righteousness of his people, Satan has no power; wherefore, he cannot be loosed for the space of many years; for he hath no power over the hearts of the people, for they dwell in righteousness, and the Holy One of Israel reigneth.",
+                  "ref": "1 Nephi 22:26"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "But, behold, all nations, kindreds, tongues, and people shall dwell safely in the Holy One of Israel if it so be that they will repent.",
+                  "ref": "1 Nephi 22:28"
+                },
+                {
+                  "flag": "askPeace"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "\"And now I, Nephi, make an end\"",
+          "then": []
+        }
+      ],
+      "prompt": "What do Nephi's brothers ask?"
+    },
+    {
+      "narrate": "Nephi taught them much more: of a marvelous work among the Gentiles, of the Lord's covenants, and of the day the wicked shall be destroyed and the righteous preserved.",
+      "ref": "See 1 Nephi 22:4-28"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "And now I, Nephi, make an end; for I durst not speak further as yet concerning these things.",
+      "ref": "1 Nephi 22:29"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Wherefore, my brethren, I would that ye should consider that the things which have been written upon the plates of brass are true; and they testify that a man must be obedient to the commandments of God.",
+      "ref": "1 Nephi 22:30"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Wherefore, ye need not suppose that I and my father are the only ones that have testified, and also taught them. Wherefore, if ye shall be obedient to the commandments, and endure to the end, ye shall be saved at the last day. And thus it is. Amen.",
+      "ref": "1 Nephi 22:31"
+    },
+    {
+      "journal": "endure-to-the-end"
+    },
+    {
+      "flag": "readPlates"
+    },
+    {
+      "fade": "out",
+      "ms": 1200
+    },
+    {
+      "tint": "none"
+    },
+    {
+      "narrate": "Here ends the first book of Nephi.",
+      "pos": "center"
+    },
+    {
+      "fade": "in",
+      "ms": 1200
+    },
+    {
+      "objective": "You have finished 1 Nephi. Well done!"
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "The End of 1 Nephi",
+      "text": "From Jerusalem to the promised land, the Lord led Lehi's family by his word.\nIf ye shall be obedient to the commandments, and endure to the end, ye shall be saved at the last day. (1 Nephi 22:31)\nThank you for playing!"
+    }
+  ],
+  "laman_engraved": [
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "You have been writing again, Nephi. Well? Read to us, then."
+    }
   ]
 }

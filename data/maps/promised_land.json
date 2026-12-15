@@ -392,6 +392,11 @@
    "if": "pitchedTents",
    "talk": [
     {
+     "if": "engraved",
+     "unless": "readPlates",
+     "script": "read_plates"
+    },
+    {
      "script": "laman_land"
     }
    ]
@@ -404,6 +409,11 @@
    "dir": "left",
    "if": "pitchedTents",
    "talk": [
+    {
+     "if": "engraved",
+     "unless": "readPlates",
+     "script": "read_plates"
+    },
     {
      "script": "laman_land"
     }
