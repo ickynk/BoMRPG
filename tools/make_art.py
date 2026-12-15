@@ -537,6 +537,53 @@ def forge(rng):
     return im
 
 
+def deck(rng):
+    im = tile()
+    noise(im, (150, 108, 68), 6, rng)
+    d = ImageDraw.Draw(im)
+    for y in (7, 15, 23, 31):
+        d.line([(0, y), (31, y)], fill=(105, 72, 42))
+    for (x, y) in ((6, 3), (22, 11), (12, 19), (27, 27)):
+        d.point((x, y), fill=(80, 55, 30))
+    return im
+
+
+def rail(rng):
+    im = deck(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 10, 31, 21], fill=(110, 75, 42), outline=OUT)
+    d.line([(1, 12), (30, 12)], fill=(160, 118, 75))
+    return im
+
+
+def mast_base(rng):
+    im = deck(rng)
+    d = ImageDraw.Draw(im)
+    d.ellipse([8, 8, 24, 24], fill=(95, 64, 36), outline=OUT)
+    d.ellipse([12, 11, 18, 16], fill=(130, 92, 55))
+    for a, b in (((4, 4), (9, 9)), ((28, 4), (23, 9)), ((4, 28), (9, 23)), ((28, 28), (23, 23))):
+        d.line([a, b], fill=(70, 50, 30))
+    return im
+
+
+def open_sea(rng):
+    im = tile()
+    noise(im, (45, 90, 145), 6, rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(2):
+        x, y = rng.randint(0, 22), rng.randint(3, 27)
+        d.arc([x, y, x + 9, y + 5], 200, 340, fill=(140, 180, 215))
+    return im
+
+
+def reef(rng):
+    im = open_sea(rng)
+    d = ImageDraw.Draw(im)
+    d.polygon([(4, 26), (8, 12), (16, 7), (25, 11), (28, 26)], fill=(110, 105, 95), outline=OUT)
+    d.line([(3, 27), (29, 27)], fill=(220, 235, 245), width=2)
+    return im
+
+
 TILES = [
     # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
     ("void", void),                      # 0
@@ -596,6 +643,11 @@ TILES = [
     ("step_blood", lambda r: stone_step(r, True)),  # 54
     ("ore_vein", ore_vein),              # 55
     ("forge", forge),                    # 56
+    ("deck", deck),                      # 57
+    ("rail", rail),                      # 58
+    ("mast", mast_base),                 # 59
+    ("open_sea", open_sea),              # 60
+    ("reef", reef),                      # 61
 ]
 
 
@@ -714,9 +766,37 @@ def ship_image(stage):
     return im
 
 
+def small_ship_frame(direction, bob):
+    """One 32 x 48 frame of the ship seen from above, for sailing (1 Nephi 18:22)."""
+    im = Image.new("RGBA", (32, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y0 = 14 + bob
+    if direction in ("left", "right"):
+        hull = [(2, y0 + 16), (30, y0 + 16), (26, y0 + 28), (6, y0 + 28)]
+        if direction == "right":
+            hull[1] = (31, y0 + 13)
+        else:
+            hull[0] = (1, y0 + 13)
+        d.polygon(hull, fill=WOOD, outline=OUT)
+        d.line([(4, y0 + 20), (28, y0 + 20)], fill=WOOD_D)
+        d.rectangle([15, y0 - 8, 16, y0 + 16], fill=WOOD_D)
+        d.polygon([(9, y0 - 6), (23, y0 - 6), (24, y0 + 12), (8, y0 + 12)], fill=(236, 226, 196), outline=OUT)
+    else:
+        d.polygon([(16, y0 - 2), (25, y0 + 10), (24, y0 + 30), (8, y0 + 30), (7, y0 + 10)], fill=WOOD, outline=OUT)
+        d.line([(16, y0 + 2), (16, y0 + 28)], fill=WOOD_D)
+        d.rectangle([5, y0 + 12, 27, y0 + 15], fill=(236, 226, 196), outline=OUT)
+    d.arc([0, y0 + 26, 31, y0 + 34], 0, 180, fill=(220, 235, 245))
+    return im
+
+
 def make_ship():
-    for st in (1, 2, 3):
+    for st in (1, 2, 3, 4):
         ship_image(st).save(os.path.join(ROOT, f"assets/fx/ship{st}.png"))
+    sheet = Image.new("RGBA", (96, 192), (0, 0, 0, 0))
+    for row, direction in enumerate(("down", "left", "right", "up")):
+        for col, bob in enumerate((0, 1, 0)):
+            sheet.paste(small_ship_frame(direction, bob), (col * 32, row * 48))
+    sheet.save(os.path.join(ROOT, "assets/fx/ship_small_walk.png"))
 
 
 def make_fx():

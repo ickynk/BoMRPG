@@ -61,6 +61,8 @@ A script is a list of steps that run in order:
 | `{ "effect": "pillar", "x": 10, "y": 2 }` / `{ "effect": "pillarEnd" }` | Pillar of fire |
 | `{ "effect": "tremble", "who": "lehi", "ms": 1500 }` / `{ "effect": "shake" }` | Shakes a character / the screen |
 | `{ "effect": "shock", "who": ["laman", "lemuel"] }` | A flash of light and shaking on those people (1 Nephi 17:54) |
+| `{ "effect": "storm" }` / `{ "effect": "stormEnd" }` | Starts / stops the storm: rain, lightning, rolling camera, dark tint (1 Nephi 18:13) |
+| `{ "effect": "hop", "who": ["laman", "lemuel"], "ms": 2000 }` | Those people bob up and down (merry-making, 1 Nephi 18:9) |
 | `{ "vision": "start" }` ... `"end"` | Lehi's vision steps (see `src/scenes/VisionScene.js`) |
 | `{ "save": true }` | Saves the game |
 | `{ "if": "flagA", "unless": "flagB", "then": [...], "else": [...] }` | Does different steps depending on flags |
@@ -187,4 +189,9 @@ A map can show big pictures, like the ship on the Bountiful shore, while flags m
 - `x`, `y` is the top-left tile. `solid` is `[x, y, width, height]` in tiles that can't be walked through while it shows.
 - Entries with the same `slot` are checked top to bottom and only the first match shows, so put the latest stage first.
 - Decor updates right away when a script sets a flag.
+
+## Sailing and the compass
+- The flag `sailing` turns the player into the small ship (`ship_small` in data/characters.json). Use `{ "refreshPlayer": true }` after setting or clearing it.
+- The flag `compassStopped` makes the Liahona spin and fade (1 Nephi 18:12) until it is cleared.
+- Tiles `u` (open sea you can sail on) and `x` (reef rocks) are for sea maps; `|`, `!`, `+` are the ship deck, rail and mast.
 

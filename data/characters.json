@@ -28,5 +28,7 @@
   "jacob":      { "name": "Jacob", "walk": "assets/characters/townsfolk/jacob_walk.png" },
   "joseph":     { "name": "Joseph", "walk": "assets/characters/townsfolk/joseph_walk.png" },
   "child_boy":  { "name": "Nephi's son", "walk": "assets/characters/townsfolk/child_boy_walk.png" },
-  "child_girl": { "name": "Nephi's daughter", "walk": "assets/characters/townsfolk/child_girl_walk.png" }
+  "child_girl": { "name": "Nephi's daughter", "walk": "assets/characters/townsfolk/child_girl_walk.png" },
+  "nephi_wife": { "name": "Nephi's wife", "walk": "assets/characters/townsfolk/ishmael_daughter_walk.png" },
+  "ship_small": { "name": "The ship", "walk": "assets/fx/ship_small_walk.png" }
 }

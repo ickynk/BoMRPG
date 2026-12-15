@@ -139,6 +139,14 @@ Choose **Continue** on the title screen to pick up where you left off.
     finished (18:4). Then gather fruit, wild honey, meat and seeds, and talk to Lehi to go down
     into the ship with Jacob and Joseph (18:5-8).
 
+**Part 16: The storm and the promised land (1 Nephi 18:9-25)**
+33. On the ship, Laman, Lemuel and the others make merry with much rudeness. They bind Nephi,
+    the compass stops working, and a great storm drives them back four days (18:9-14). Face a
+    Temptation battle while bound. Nephi is loosed, prays, and there is a great calm (18:15-21).
+    Steer the ship by the Liahona across the great waters (18:22). In the promised land, plant
+    the seeds, find the beasts in the forest to the east and the ore in the hills to the north
+    (18:23-25). End of Chapter 4.
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

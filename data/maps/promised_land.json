@@ -1,0 +1,739 @@
+{
+ "_help": "The promised land (1 Nephi 18:23-25). Tents appear once pitched; the field (:) grows grain once planted; forest on the east, ore (Z) in the hills to the north.",
+ "name": "The promised land",
+ "music": "camp",
+ "rows": [
+  "~~~~~~~ss^^^^^^^^^^^Z^^^^^^^^^^^",
+  "~~~~~~~ssgggggggggggggggggggggyy",
+  "~~~~~~~ssgggggggggggggggggggggyy",
+  "~~~~~~~sssgggggggggggggggggggyyy",
+  "~~~~~~~sssgggggggggggggggggggyyy",
+  "~~~~~~~ssggggggggggggggggggggyyy",
+  "~~~~~~~ssggggggggggggggggggggyyy",
+  "~~~~~~~ssgggggggggggggggggggggyy",
+  "~~~~~~~sggggggggggggggggggggggyy",
+  "~~~~~~~ssgggg:::::::::gggggggyyy",
+  "~~~~~~~ssgggg:::::::::gggggggyyy",
+  "~~~~~~~ssgggg:::::::::ggggggggyy",
+  "~~~~~~~ssggggggggggggggggggggyyy",
+  "~~~~~~~sggggggggggggggggggggggyy",
+  "~~~~~~~ssgggggggggggggggggggggyy",
+  "~~~~~~~sssyyyyyyyyyyyyyyyyyyyyyy"
+ ],
+ "respawn": {
+  "x": 9,
+  "y": 8,
+  "dir": "right"
+ },
+ "changes": [
+  {
+   "if": "pitchedTents",
+   "x": 12,
+   "y": 4,
+   "ch": "1"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 13,
+   "y": 4,
+   "ch": "2"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 12,
+   "y": 5,
+   "ch": "3"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 13,
+   "y": 5,
+   "ch": "4"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 17,
+   "y": 4,
+   "ch": "1"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 18,
+   "y": 4,
+   "ch": "2"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 17,
+   "y": 5,
+   "ch": "3"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 18,
+   "y": 5,
+   "ch": "4"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 22,
+   "y": 4,
+   "ch": "1"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 23,
+   "y": 4,
+   "ch": "2"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 22,
+   "y": 5,
+   "ch": "3"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 23,
+   "y": 5,
+   "ch": "4"
+  },
+  {
+   "if": "pitchedTents",
+   "x": 15,
+   "y": 5,
+   "ch": "F"
+  },
+  {
+   "if": "planted",
+   "x": 13,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 14,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 15,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 16,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 17,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 18,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 19,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 20,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 21,
+   "y": 9,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 13,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 14,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 15,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 16,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 17,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 18,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 19,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 20,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 21,
+   "y": 10,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 13,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 14,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 15,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 16,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 17,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 18,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 19,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 20,
+   "y": 11,
+   "ch": "f"
+  },
+  {
+   "if": "planted",
+   "x": 21,
+   "y": 11,
+   "ch": "f"
+  }
+ ],
+ "decor": [
+  {
+   "img": "ship4",
+   "x": 0,
+   "y": 5,
+   "solid": [
+    0,
+    7,
+    6,
+    2
+   ]
+  }
+ ],
+ "onEnter": [
+  {
+   "unless": "landed",
+   "script": "landed"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 15,
+   "y": 7,
+   "dir": "down",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "lehi_land"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 14,
+   "y": 7,
+   "dir": "down",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "sariah_land"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 19,
+   "y": 7,
+   "dir": "down",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "sam_land"
+    }
+   ]
+  },
+  {
+   "id": "nephi_wife",
+   "char": "nephi_wife",
+   "x": 11,
+   "y": 6,
+   "dir": "right",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "wife_land"
+    }
+   ]
+  },
+  {
+   "id": "child_boy",
+   "char": "child_boy",
+   "x": 11,
+   "y": 7,
+   "dir": "right",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "child_deck"
+    }
+   ]
+  },
+  {
+   "id": "jacob",
+   "char": "jacob",
+   "x": 16,
+   "y": 8,
+   "dir": "down",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "jacob_land"
+    }
+   ]
+  },
+  {
+   "id": "joseph",
+   "char": "joseph",
+   "x": 17,
+   "y": 8,
+   "dir": "down",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "joseph_talk"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 24,
+   "y": 7,
+   "dir": "left",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "laman_land"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 25,
+   "y": 8,
+   "dir": "left",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "laman_land"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 20,
+   "y": 7,
+   "dir": "down",
+   "if": "pitchedTents",
+   "talk": [
+    {
+     "script": "zoram_bountiful"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "x": 13,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 14,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 15,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 16,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 17,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 18,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 19,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 20,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 21,
+   "y": 9,
+   "script": "plant"
+  },
+  {
+   "x": 13,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 17,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 18,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 19,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 20,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "script": "plant"
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 15,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 18,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 19,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 20,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 21,
+   "y": 11,
+   "script": "plant"
+  },
+  {
+   "x": 30,
+   "y": 1,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 1,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 2,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 3,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 3,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 3,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 4,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 4,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 4,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 5,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 5,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 5,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 6,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 6,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 6,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 7,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 8,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 9,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 9,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 9,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 10,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 10,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 10,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 11,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 11,
+   "script": "beasts"
+  },
+  {
+   "x": 29,
+   "y": 12,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 12,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 12,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 13,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 13,
+   "script": "beasts"
+  },
+  {
+   "x": 30,
+   "y": 14,
+   "script": "beasts"
+  },
+  {
+   "x": 31,
+   "y": 14,
+   "script": "beasts"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "script": "find_ore"
+  }
+ ],
+ "exits": []
+}

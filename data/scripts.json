@@ -6365,15 +6365,583 @@
       "ms": 800
     },
     {
-      "objective": "The family has put forth into the sea. Next: the voyage (part 16)."
+      "save": true
+    },
+    {
+      "run": "to_deck"
+    }
+  ],
+  "to_deck": [
+    {
+      "fade": "out",
+      "ms": 600
+    },
+    {
+      "goto": "ship_deck",
+      "x": 6,
+      "y": 5,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 600
+    }
+  ],
+  "voyage": [
+    {
+      "flag": "deckStart"
+    },
+    {
+      "narrate": "Many days later",
+      "pos": "center"
+    },
+    {
+      "narrate": "And after we had been driven forth before the wind for the space of many days, behold, my brethren and the sons of Ishmael and also their wives began to make themselves merry, insomuch that they began to dance, and to sing, and to speak with much rudeness, yea, even that they did forget by what power they had been brought thither; yea, they were lifted up unto exceeding rudeness.",
+      "ref": "1 Nephi 18:9",
+      "pos": "bottom"
+    },
+    {
+      "effect": "hop",
+      "who": [
+        "laman",
+        "lemuel",
+        "son1",
+        "son2",
+        "daughter1",
+        "daughter2"
+      ],
+      "ms": 2200
+    },
+    {
+      "narrate": "And I, Nephi, began to fear exceedingly lest the Lord should be angry with us, and smite us because of our iniquity, that we should be swallowed up in the depths of the sea; wherefore, I, Nephi, began to speak to them with much soberness; but behold they were angry with me, saying:",
+      "ref": "1 Nephi 18:10",
+      "pos": "bottom"
+    },
+    {
+      "walk": "player",
+      "path": [
+        [
+          6,
+          4
+        ],
+        [
+          12,
+          4
+        ]
+      ]
+    },
+    {
+      "face": "player",
+      "dir": "right"
+    },
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "We will not that our younger brother shall be a ruler over us.",
+      "ref": "1 Nephi 18:10"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          13,
+          4
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          12,
+          3
+        ]
+      ]
+    },
+    {
+      "narrate": "And it came to pass that Laman and Lemuel did take me and bind me with cords, and they did treat me with much harshness; nevertheless, the Lord did suffer it that he might show forth his power, unto the fulfilling of his word which he had spoken concerning the wicked.",
+      "ref": "1 Nephi 18:11",
+      "pos": "bottom"
+    },
+    {
+      "pose": "bound",
+      "who": "player"
+    },
+    {
+      "calm": -100
+    },
+    {
+      "narrate": "And it came to pass that after they had bound me insomuch that I could not move, the compass, which had been prepared of the Lord, did cease to work.",
+      "ref": "1 Nephi 18:12",
+      "pos": "bottom"
+    },
+    {
+      "flag": "compassStopped"
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          5
+        ]
+      ]
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          14,
+          4
+        ]
+      ]
+    },
+    {
+      "effect": "storm"
+    },
+    {
+      "narrate": "The first day",
+      "pos": "center"
+    },
+    {
+      "narrate": "Wherefore, they knew not whither they should steer the ship, insomuch that there arose a great storm, yea, a great and terrible tempest, and we were driven back upon the waters for the space of three days; and they began to be frightened exceedingly lest they should be drowned in the sea; nevertheless they did not loose me.",
+      "ref": "1 Nephi 18:13",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "The fourth day",
+      "pos": "center"
+    },
+    {
+      "narrate": "And on the fourth day, which we had been driven back, the tempest began to be exceedingly sore.",
+      "ref": "1 Nephi 18:14",
+      "pos": "bottom"
+    },
+    {
+      "temptation": "storm"
+    },
+    {
+      "narrate": "And it came to pass that we were about to be swallowed up in the depths of the sea. And after we had been driven back upon the waters for the space of four days, my brethren began to see that the judgments of God were upon them, and that they must perish save that they should repent of their iniquities;",
+      "ref": "1 Nephi 18:15",
+      "pos": "bottom"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          13,
+          4
+        ]
+      ]
+    },
+    {
+      "narrate": "wherefore, they came unto me, and loosed the bands which were upon my wrists, and behold they had swollen exceedingly; and also mine ankles were much swollen, and great was the soreness thereof.",
+      "ref": "1 Nephi 18:15",
+      "pos": "bottom"
+    },
+    {
+      "pose": "stand",
+      "who": "player"
+    },
+    {
+      "narrate": "Nevertheless, I did look unto my God, and I did praise him all the day long; and I did not murmur against the Lord because of mine afflictions.",
+      "ref": "1 Nephi 18:16",
+      "pos": "bottom"
+    },
+    {
+      "pose": "lying",
+      "who": "lehi"
+    },
+    {
+      "pose": "lying",
+      "who": "sariah"
+    },
+    {
+      "narrate": "Now my father, Lehi, had said many things unto them, and also unto the sons of Ishmael; but, behold, they did breathe out much threatenings against anyone that should speak for me; and my parents being stricken in years, and having suffered much grief because of their children, they were brought down, yea, even upon their sick-beds.",
+      "ref": "1 Nephi 18:17",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Because of their grief and much sorrow, and the iniquity of my brethren, they were brought near even to be carried out of this time to meet their God; yea, their grey hairs were about to be brought down to lie low in the dust; yea, even they were near to be cast with sorrow into a watery grave.",
+      "ref": "1 Nephi 18:18",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And Jacob and Joseph also, being young, having need of much nourishment, were grieved because of the afflictions of their mother; and also my wife with her tears and prayers, and also my children, did not soften the hearts of my brethren that they would loose me.",
+      "ref": "1 Nephi 18:19",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And there was nothing save it were the power of God, which threatened them with destruction, could soften their hearts; wherefore, when they saw that they were about to be swallowed up in the depths of the sea they repented of the thing which they had done, insomuch that they loosed me.",
+      "ref": "1 Nephi 18:20",
+      "pos": "bottom"
+    },
+    {
+      "journal": "tempest"
+    },
+    {
+      "narrate": "And it came to pass after they had loosed me, behold, I took the compass, and it did work whither I desired it.",
+      "ref": "1 Nephi 18:21",
+      "pos": "bottom"
+    },
+    {
+      "unflag": "compassStopped"
+    },
+    {
+      "calm": 100
+    },
+    {
+      "pose": "kneel",
+      "who": "player"
+    },
+    {
+      "narrate": "And it came to pass that I prayed unto the Lord; and after I had prayed the winds did cease, and the storm did cease, and there was a great calm.",
+      "ref": "1 Nephi 18:21",
+      "pos": "bottom"
+    },
+    {
+      "effect": "stormEnd"
+    },
+    {
+      "pose": "stand",
+      "who": "player"
+    },
+    {
+      "pose": "stand",
+      "who": "lehi"
+    },
+    {
+      "pose": "stand",
+      "who": "sariah"
+    },
+    {
+      "heal": true
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, did guide the ship, that we sailed again towards the promised land.",
+      "ref": "1 Nephi 18:22",
+      "pos": "bottom"
+    },
+    {
+      "journal": "great-calm"
+    },
+    {
+      "objective": "Guide the ship. Follow the Liahona east to the promised land."
+    },
+    {
+      "flag": "sailing"
+    },
+    {
+      "save": true
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "goto": "open_sea",
+      "x": 3,
+      "y": 12,
+      "dir": "right"
+    },
+    {
+      "refreshPlayer": true
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "tip": "Steer the ship with the arrow keys. Follow the Liahona to the promised land."
+    }
+  ],
+  "landed": [
+    {
+      "flag": "landed"
+    },
+    {
+      "unflag": "sailing"
+    },
+    {
+      "refreshPlayer": true
+    },
+    {
+      "narrate": "And it came to pass that after we had sailed for the space of many days we did arrive at the promised land; and we went forth upon the land, and did pitch our tents; and we did call it the promised land.",
+      "ref": "1 Nephi 18:23",
+      "pos": "bottom"
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "flag": "pitchedTents"
+    },
+    {
+      "goto": "promised_land",
+      "x": 9,
+      "y": 8,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "The Lord has brought us out of the land of Jerusalem, and has given us a land of promise.",
+      "ref": "See 1 Nephi 17:13-14"
+    },
+    {
+      "journal": "promised-land"
+    },
+    {
+      "objective": "Plant the seeds from Jerusalem in the good ground south of the tents."
+    },
+    {
+      "save": true
+    }
+  ],
+  "plant": [
+    {
+      "if": "planted",
+      "then": [
+        {
+          "narrate": "The grain grows tall and thick."
+        }
+      ],
+      "else": [
+        {
+          "narrate": "And it came to pass that we did begin to till the earth, and we began to plant seeds; yea, we did put all our seeds into the earth, which we had brought from the land of Jerusalem.",
+          "ref": "1 Nephi 18:24",
+          "pos": "bottom"
+        },
+        {
+          "fade": "out",
+          "ms": 900
+        },
+        {
+          "narrate": "The seasons turn",
+          "pos": "center"
+        },
+        {
+          "flag": "planted"
+        },
+        {
+          "goto": "promised_land",
+          "x": 17,
+          "y": 12,
+          "dir": "up"
+        },
+        {
+          "fade": "in",
+          "ms": 900
+        },
+        {
+          "narrate": "And it came to pass that they did grow exceedingly; wherefore, we were blessed in abundance.",
+          "ref": "1 Nephi 18:24",
+          "pos": "bottom"
+        },
+        {
+          "objective": "Explore the land: the forest to the east, and the hills to the north."
+        },
+        {
+          "run": "land_check"
+        }
+      ]
+    }
+  ],
+  "beasts": [
+    {
+      "if": "sawBeasts",
+      "then": [
+        {
+          "narrate": "The forest is full of life."
+        }
+      ],
+      "else": [
+        {
+          "narrate": "And it came to pass that we did find upon the land of promise, as we journeyed in the wilderness, that there were beasts in the forests of every kind, both the cow and the ox, and the ass and the horse, and the goat and the wild goat, and all manner of wild animals, which were for the use of men.",
+          "ref": "1 Nephi 18:25",
+          "pos": "bottom"
+        },
+        {
+          "flag": "sawBeasts"
+        },
+        {
+          "run": "land_check"
+        }
+      ]
+    }
+  ],
+  "find_ore": [
+    {
+      "if": "foundOre",
+      "then": [
+        {
+          "narrate": "Ore of gold, silver and copper."
+        }
+      ],
+      "else": [
+        {
+          "narrate": "And we did find all manner of ore, both of gold, and of silver, and of copper.",
+          "ref": "1 Nephi 18:25",
+          "pos": "bottom"
+        },
+        {
+          "sfx": "chest"
+        },
+        {
+          "flag": "foundOre"
+        },
+        {
+          "run": "land_check"
+        }
+      ]
+    }
+  ],
+  "land_check": [
+    {
+      "if": [
+        "planted",
+        "sawBeasts",
+        "foundOre"
+      ],
+      "then": [
+        {
+          "run": "chapter4_end"
+        }
+      ],
+      "else": [
+        {
+          "if": "planted",
+          "then": [
+            {
+              "objective": "Explore the land: the forest to the east, and the hills to the north."
+            }
+          ],
+          "else": [
+            {
+              "objective": "Plant the seeds in the good ground south of the tents, and explore the land."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "chapter4_end": [
+    {
+      "journal": "blessed-land"
+    },
+    {
+      "say": "sariah",
+      "face": "happy",
+      "text": "Seeds from Jerusalem, growing in a new land. The Lord has kept every promise."
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "Now we know that it is by the Lord that we were led.",
+      "ref": "See 1 Nephi 17:13"
+    },
+    {
+      "heal": true
+    },
+    {
+      "objective": "You have reached the promised land. End of Chapter 4."
     },
     {
       "save": true
     },
     {
       "endSlice": true,
-      "title": "End of part 15",
-      "text": "Nephi built the ship after the manner the Lord showed him, and the family put forth into the sea.\nThank you for playing!\nNext: the voyage."
+      "title": "End of Chapter 4",
+      "text": "The family crossed the great waters and came to the promised land, the end of 1 Nephi 18.\nThank you for playing!"
+    }
+  ],
+  "lehi_deck": [
+    {
+      "say": "lehi",
+      "text": "The Lord has carried us across these waters, as he promised."
+    }
+  ],
+  "sariah_deck": [
+    {
+      "say": "sariah",
+      "text": "Hold on to something, Jacob! The sea is rough today."
+    }
+  ],
+  "wife_deck": [
+    {
+      "say": "nephi_wife",
+      "text": "I will pray for you, my husband, whatever comes."
+    }
+  ],
+  "child_deck": [
+    {
+      "say": "child_boy",
+      "text": "Is the promised land far away, Father?"
+    }
+  ],
+  "sam_deck": [
+    {
+      "say": "sam",
+      "text": "I don't like how loud they are getting over there, Nephi."
+    }
+  ],
+  "laman_deck": [
+    {
+      "say": "laman",
+      "text": "Leave us be. We are making merry."
+    }
+  ],
+  "lehi_land": [
+    {
+      "say": "lehi",
+      "text": "A land of promise, choice above all other lands. Let us give thanks."
+    }
+  ],
+  "sariah_land": [
+    {
+      "say": "sariah",
+      "text": "My grey hairs did not go down into the sea after all. The Lord is good."
+    }
+  ],
+  "sam_land": [
+    {
+      "say": "sam",
+      "text": "Look at all this land, Nephi! Room for everyone."
+    }
+  ],
+  "wife_land": [
+    {
+      "say": "nephi_wife",
+      "text": "The children are already running everywhere. They love it here."
+    }
+  ],
+  "jacob_land": [
+    {
+      "say": "jacob",
+      "text": "I saw a horse! A real horse!"
+    }
+  ],
+  "laman_land": [
+    {
+      "say": "laman",
+      "text": "Well. We made it. I will give you that, little brother."
     }
   ]
 }

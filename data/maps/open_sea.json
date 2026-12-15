@@ -1,0 +1,245 @@
+{
+ "_help": "The great waters. Nephi guides the ship by the compass to the promised land (1 Nephi 18:21-23). 'u' is sea you can sail on; 'x' is reef rocks.",
+ "name": "The great waters",
+ "music": "wilderness",
+ "rows": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxsPgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuxuuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuusPgg",
+  "xuuuuuuuuuuuuuuuuuuuuxuuuuuuuuuuuuuuxxuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuxuuuuxuuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuxuuuuuuuuuuuuuuuuuuuuuuuuuuxuuxxxuuuuuuusPgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuxuuuuuuuussgg",
+  "xuuuuuuuuuuuxuuuuuxuuxxuuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuxxuuuuuuuuuuuuuuuuuuuuuuuuuuuusPgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuxuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuxuuuuuxuuuuuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuxuuuuuuuuuuusPgg",
+  "xuuuuuuuuuuuuuuuuuxuuuuuuuuuuuuuuuuuuuuuxuuuuussgg",
+  "xuuuuuuuuuuuuuuuuxuxxuuuuuuxuuuxuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuusPgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuxuuuuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuxuuuuuxxuuuuuuuuuuuuuuuuuuxuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuxuuuuuxuuuuuuuxuxuuusPgg",
+  "xuuuuuuuuuuuuuuuuuuuuuxuuxuxuuuuuuuuuuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuxuuuuuuuuussgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuusPgg",
+  "xuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuussgg",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxssgg"
+ ],
+ "respawn": {
+  "x": 3,
+  "y": 12,
+  "dir": "right"
+ },
+ "liahona": {
+  "to": [
+   45,
+   12
+  ],
+  "murmurEvery": 100000
+ },
+ "npcs": [],
+ "objects": [],
+ "exits": [
+  {
+   "x": 45,
+   "y": 1,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 2,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 3,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 4,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 5,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 6,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 7,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 8,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 9,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 10,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 11,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 12,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 13,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 14,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 15,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 16,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 17,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 18,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 19,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 20,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 21,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  },
+  {
+   "x": 45,
+   "y": 22,
+   "to": "promised_land",
+   "tx": 9,
+   "ty": 8,
+   "dir": "right",
+   "sfx": "none"
+  }
+ ]
+}

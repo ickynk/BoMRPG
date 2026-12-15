@@ -1,0 +1,220 @@
+{
+ "_help": "The deck of the ship on the great waters (1 Nephi 18:8-22).",
+ "name": "On the ship",
+ "music": "wilderness",
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~!!!!!!!!!!!!!!!!~~~",
+  "~~!||||||||||||||||!~~",
+  "~!||X|||||||||||X|||!~",
+  "~!||||||||||||||||||!~",
+  "~!||||||||+|||||||||!~",
+  "~!||||||||||||||||||!~",
+  "~!||X|||||||||||||X|!~",
+  "~~!||||||||||||||||!~~",
+  "~~~!!!!!!!!!!!!!!!!~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "respawn": {
+  "x": 6,
+  "y": 5,
+  "dir": "right"
+ },
+ "liahona": {
+  "to": [
+   19,
+   5
+  ],
+  "murmurEvery": 100000
+ },
+ "onEnter": [
+  {
+   "unless": "deckStart",
+   "script": "voyage"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 3,
+   "y": 4,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "lehi_deck"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 3,
+   "y": 5,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "sariah_deck"
+    }
+   ]
+  },
+  {
+   "id": "jacob",
+   "char": "jacob",
+   "x": 4,
+   "y": 6,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "jacob_talk"
+    }
+   ]
+  },
+  {
+   "id": "joseph",
+   "char": "joseph",
+   "x": 5,
+   "y": 6,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "joseph_talk"
+    }
+   ]
+  },
+  {
+   "id": "nephi_wife",
+   "char": "nephi_wife",
+   "x": 7,
+   "y": 7,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "wife_deck"
+    }
+   ]
+  },
+  {
+   "id": "child_boy",
+   "char": "child_boy",
+   "x": 8,
+   "y": 7,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "child_deck"
+    }
+   ]
+  },
+  {
+   "id": "child_girl",
+   "char": "child_girl",
+   "x": 6,
+   "y": 7,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "child_deck"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 7,
+   "y": 3,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "sam_deck"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 8,
+   "y": 3,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "zoram_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 14,
+   "y": 4,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_deck"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 15,
+   "y": 5,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_deck"
+    }
+   ]
+  },
+  {
+   "id": "son1",
+   "char": "son1",
+   "x": 16,
+   "y": 4,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_deck"
+    }
+   ]
+  },
+  {
+   "id": "son2",
+   "char": "son2",
+   "x": 14,
+   "y": 6,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_deck"
+    }
+   ]
+  },
+  {
+   "id": "daughter1",
+   "char": "daughter1",
+   "x": 16,
+   "y": 6,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_deck"
+    }
+   ]
+  },
+  {
+   "id": "daughter2",
+   "char": "daughter2",
+   "x": 17,
+   "y": 5,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "laman_deck"
+    }
+   ]
+  }
+ ],
+ "objects": [],
+ "exits": []
+}

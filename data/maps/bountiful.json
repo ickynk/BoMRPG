@@ -26,6 +26,11 @@
  },
  "onEnter": [
   {
+   "if": "boarded",
+   "unless": "deckStart",
+   "script": "to_deck"
+  },
+  {
    "unless": "atBountiful",
    "script": "eight_years_check"
   }
