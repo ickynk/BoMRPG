@@ -354,6 +354,169 @@
    },
    "victory": "The darkness flees. Nephi learned Strength of the Lord.",
    "learn": "learnedStrength"
+  },
+  "murmur": {
+   "title": "Temptation: the broken bow",
+   "intro": "The bow is broken and the families are hungry. Everyone murmurs, even Father. The darkness whispers to Nephi too.",
+   "note": "Symbolic. Satan is not named in 1 Nephi 16. The whispers echo the murmuring in 1 Nephi 16:18-22.",
+   "rounds": [
+    {
+     "whisper": "Your bow is broken. Your brothers' bows have lost their springs. You will all starve.",
+     "ref": "Echoes 1 Nephi 16:18-21",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "The Lord fed us all this way. He will not leave us now.",
+       "ref": "See 1 Nephi 16:11"
+      },
+      {
+       "kind": "truth",
+       "text": "A bow can be made again.",
+       "ref": "See 1 Nephi 16:23"
+      },
+      {
+       "kind": "doubt",
+       "text": "Maybe this time we really will perish."
+      }
+     ]
+    },
+    {
+     "whisper": "Even your father murmurs against the Lord. Why shouldn't you?",
+     "ref": "Echoes 1 Nephi 16:20",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "I will keep the commandments, whatever others do.",
+       "ref": "See 1 Nephi 3:7"
+      },
+      {
+       "kind": "truth",
+       "text": "Father is tired and hungry. He is still a prophet.",
+       "ref": "See 1 Nephi 16:19, 24"
+      },
+      {
+       "kind": "doubt",
+       "text": "If Father complains, it must be hopeless."
+      }
+     ]
+    },
+    {
+     "whisper": "Complain with them. It is easier than hunting with nothing.",
+     "ref": "Echoes 1 Nephi 16:22",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "Murmuring never brought us food. Faith and work will.",
+       "ref": "See 1 Nephi 16:23"
+      },
+      {
+       "kind": "truth",
+       "text": "My brothers need someone to keep trying.",
+       "ref": "See 1 Nephi 16:22"
+      },
+      {
+       "kind": "doubt",
+       "text": "Just this once, I will complain too."
+      }
+     ]
+    }
+   ],
+   "final": {
+    "whisper": "There is nothing you can do.",
+    "ref": "Echoes 1 Nephi 16:21",
+    "answer": {
+     "label": "Make a bow, ask Father",
+     "text": "I will make a bow out of wood, and ask my father whither I should go to obtain food.",
+     "ref": "See 1 Nephi 16:23"
+    },
+    "alone": {
+     "label": "Sit and wait",
+     "text": "Nephi sits with the others. Nothing changes, and the hunger grows. The darkness waits."
+    }
+   },
+   "victory": "The darkness flees. Nephi did not murmur.",
+   "learn": "resistedMurmur"
+  },
+  "storm": {
+   "title": "Temptation: bound in the storm",
+   "intro": "Bound so that he cannot move, with the storm roaring around the ship, Nephi hears the darkness whisper.",
+   "note": "Symbolic. Satan is not named in 1 Nephi 18. The whispers echo the afflictions in 1 Nephi 18:11-19.",
+   "rounds": [
+    {
+     "whisper": "Your wrists and ankles swell. Is this how the Lord repays you for building his ship?",
+     "ref": "Echoes 1 Nephi 18:11, 15",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "The Lord suffers it, that he might show forth his power.",
+       "ref": "See 1 Nephi 18:11"
+      },
+      {
+       "kind": "truth",
+       "text": "My brothers will see that the judgments of God are upon them.",
+       "ref": "See 1 Nephi 18:15"
+      },
+      {
+       "kind": "doubt",
+       "text": "The Lord has forgotten me."
+      }
+     ]
+    },
+    {
+     "whisper": "The compass has stopped. No one knows whither to steer. You will all be swallowed up in the sea.",
+     "ref": "Echoes 1 Nephi 18:12-13",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "The compass works according to faith and diligence. It will work again.",
+       "ref": "See 1 Nephi 16:28"
+      },
+      {
+       "kind": "truth",
+       "text": "The Lord led us through the wilderness for eight years.",
+       "ref": "See 1 Nephi 17:4"
+      },
+      {
+       "kind": "doubt",
+       "text": "We are lost."
+      }
+     ]
+    },
+    {
+     "whisper": "Your father and mother lie near death. Your wife weeps. And still they will not loose you.",
+     "ref": "Echoes 1 Nephi 18:17-19",
+     "answers": [
+      {
+       "kind": "strong",
+       "text": "The power of God can soften their hearts.",
+       "ref": "See 1 Nephi 18:20"
+      },
+      {
+       "kind": "truth",
+       "text": "My wife and children pray for me.",
+       "ref": "See 1 Nephi 18:19"
+      },
+      {
+       "kind": "doubt",
+       "text": "It is hopeless."
+      }
+     ]
+    }
+   ],
+   "final": {
+    "whisper": "Curse your afflictions. Murmur, as they do.",
+    "ref": "Echoes 1 Nephi 18:16",
+    "answer": {
+     "label": "Praise the Lord",
+     "text": "Nevertheless, I did look unto my God, and I did praise him all the day long; and I did not murmur against the Lord because of mine afflictions.",
+     "ref": "1 Nephi 18:16"
+    },
+    "alone": {
+     "label": "Strain at the cords",
+     "text": "Nephi pulls at the cords with all his might, but they hold fast. The storm roars on."
+    }
+   },
+   "victory": "The darkness flees. Nephi did not murmur against the Lord."
   }
  }
 }

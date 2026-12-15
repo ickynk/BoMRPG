@@ -1,7 +1,7 @@
 // Loads every data file and image, builds walk animations, then opens the title screen.
 import { Audio } from '../systems/Audio.js';
 
-export const DATA_VERSION = '2026-12-15d';
+export const DATA_VERSION = '2026-12-15n';
 
 export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
 
@@ -24,13 +24,15 @@ export class BootScene extends Phaser.Scene {
     this.load.json('battle', v('data/battle.json'));
     this.load.json('audio', v('data/audio.json'));
     this.load.json('temptation', v('data/temptation.json'));
-    for (const id of ['lehi_house', 'ishmael_house', 'wilderness_road', 'shazer', 'hillside', 'wilderness', 'valley_camp',
+    this.load.json('checkpoints', v('data/checkpoints.json'));
+    for (const id of ['lehi_house', 'ishmael_house', 'wilderness_road', 'shazer', 'mountain', 'nahom', 'east_road', 'bountiful', 'bountiful_mount', 'ship_deck', 'open_sea', 'promised_land', 'hillside', 'wilderness', 'valley_camp',
       'jerusalem_outside', 'jerusalem_city', 'laban_house', 'inheritance', 'cavity']) {
       this.load.json('map-' + id, v(`data/maps/${id}.json`));
     }
     this.load.image('tiles', 'assets/tiles/tileset.png');
     this.load.image('glow', 'assets/fx/glow.png');
     this.load.image('book', 'assets/fx/book.png');
+    for (const n of [1, 2, 3, 4]) this.load.image('ship' + n, `assets/fx/ship${n}.png`);
     this.load.image('tempter', 'assets/enemies/tempter.png');
 
     // Once the character list arrives, queue each character's images.

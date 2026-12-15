@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <title>The Record of Nephi: Chapter 1</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #07080f; overflow: hidden; }
+    html, body { margin: 0; height: 100%; background: #07080f; overflow: hidden; overscroll-behavior: none; }
     #game { width: 100%; height: 100%; }
     canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
     #nojs { color: #ddd; font-family: Georgia, serif; padding: 2em; }
@@ -15,6 +18,6 @@
   <div id="game"></div>
   <noscript><p id="nojs">This game needs JavaScript turned on.</p></noscript>
   <script src="lib/phaser.min.js"></script>
-  <script type="module" src="src/main.js?v=2026-12-15d"></script>
+  <script type="module" src="src/main.js?v=2026-12-15n"></script>
 </body>
 </html>

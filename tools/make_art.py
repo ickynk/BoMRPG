@@ -513,6 +513,77 @@ def stone_step(rng, blood=False):
     return im
 
 
+def ore_vein(rng):
+    im = cliff(rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(9):
+        x, y = rng.randint(3, 26), rng.randint(3, 21)
+        col = rng.choice([(214, 170, 60), (190, 110, 60), (230, 210, 120)])
+        d.polygon([(x, y), (x + 3, y + 1), (x + 2, y + 4), (x - 1, y + 3)], fill=col, outline=(90, 60, 30))
+    return im
+
+
+def forge(rng):
+    im = sand(rng)
+    d = ImageDraw.Draw(im)
+    # a stone furnace with fire in its mouth, and a leather bellows beside it
+    d.rounded_rectangle([3, 6, 24, 29], radius=4, fill=(140, 132, 120), outline=OUT)
+    for (x, y) in ((6, 10), (14, 9), (8, 17), (17, 16)):
+        d.line([(x, y), (x + 5, y)], fill=(110, 104, 96))
+    d.ellipse([8, 18, 19, 28], fill=(40, 25, 20), outline=OUT)
+    d.polygon([(10, 27), (13, 19), (17, 27)], fill=(240, 140, 40))
+    d.polygon([(12, 27), (13, 22), (15, 27)], fill=(255, 220, 90))
+    d.polygon([(24, 22), (31, 18), (31, 29), (24, 26)], fill=(150, 100, 60), outline=OUT)
+    return im
+
+
+def deck(rng):
+    im = tile()
+    noise(im, (150, 108, 68), 6, rng)
+    d = ImageDraw.Draw(im)
+    for y in (7, 15, 23, 31):
+        d.line([(0, y), (31, y)], fill=(105, 72, 42))
+    for (x, y) in ((6, 3), (22, 11), (12, 19), (27, 27)):
+        d.point((x, y), fill=(80, 55, 30))
+    return im
+
+
+def rail(rng):
+    im = deck(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 10, 31, 21], fill=(110, 75, 42), outline=OUT)
+    d.line([(1, 12), (30, 12)], fill=(160, 118, 75))
+    return im
+
+
+def mast_base(rng):
+    im = deck(rng)
+    d = ImageDraw.Draw(im)
+    d.ellipse([8, 8, 24, 24], fill=(95, 64, 36), outline=OUT)
+    d.ellipse([12, 11, 18, 16], fill=(130, 92, 55))
+    for a, b in (((4, 4), (9, 9)), ((28, 4), (23, 9)), ((4, 28), (9, 23)), ((28, 28), (23, 23))):
+        d.line([a, b], fill=(70, 50, 30))
+    return im
+
+
+def open_sea(rng):
+    im = tile()
+    noise(im, (45, 90, 145), 6, rng)
+    d = ImageDraw.Draw(im)
+    for _ in range(2):
+        x, y = rng.randint(0, 22), rng.randint(3, 27)
+        d.arc([x, y, x + 9, y + 5], 200, 340, fill=(140, 180, 215))
+    return im
+
+
+def reef(rng):
+    im = open_sea(rng)
+    d = ImageDraw.Draw(im)
+    d.polygon([(4, 26), (8, 12), (16, 7), (25, 11), (28, 26)], fill=(110, 105, 95), outline=OUT)
+    d.line([(3, 27), (29, 27)], fill=(220, 235, 245), width=2)
+    return im
+
+
 TILES = [
     # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
     ("void", void),                      # 0
@@ -570,6 +641,13 @@ TILES = [
     ("pillar", pillar),                  # 52
     ("step", stone_step),                # 53
     ("step_blood", lambda r: stone_step(r, True)),  # 54
+    ("ore_vein", ore_vein),              # 55
+    ("forge", forge),                    # 56
+    ("deck", deck),                      # 57
+    ("rail", rail),                      # 58
+    ("mast", mast_base),                 # 59
+    ("open_sea", open_sea),              # 60
+    ("reef", reef),                      # 61
 ]
 
 
@@ -624,6 +702,101 @@ def make_townsfolk():
                 if (r, g, b) in remap and a == 255:
                     px[x, y] = remap[(r, g, b)] + (255,)
         im.save(os.path.join(out_dir, f"{name}_walk.png"))
+
+
+# ---------- children: Nephi's walk template shrunk and recolored ----------
+CHILDREN = {
+    "jacob": {ROBE: (170, 130, 80), BELT: (230, 220, 200)},
+    "joseph": {ROBE: (110, 140, 90), BELT: (220, 200, 150)},
+    "child_boy": {ROBE: (90, 120, 150), BELT: (210, 190, 140)},
+    "child_girl": {ROBE: (190, 120, 120), BELT: (240, 230, 210), SKIN: (200, 155, 115)},
+}
+
+
+def make_children():
+    src = Image.open(os.path.join(ROOT, "assets/characters/nephi/nephi_walk.png")).convert("RGBA")
+    out_dir = os.path.join(ROOT, "assets/characters/townsfolk")
+    for name, remap in CHILDREN.items():
+        im = src.copy()
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = px[x, y]
+                if (r, g, b) in remap and a == 255:
+                    px[x, y] = remap[(r, g, b)] + (255,)
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        for fy in range(4):
+            for fx in range(3):
+                fr = im.crop((fx * 32, fy * 48, fx * 32 + 32, fy * 48 + 48)).resize((22, 33), Image.NEAREST)
+                out.paste(fr, (fx * 32 + 5, fy * 48 + 15), fr)
+        out.save(os.path.join(out_dir, f"{name}_walk.png"))
+
+
+# ---------- the ship Nephi builds (1 Nephi 18:1-4), drawn in 3 stages, 192 x 128 ----------
+WOOD, WOOD_D, WOOD_L = (130, 90, 55), (90, 60, 35), (170, 125, 80)
+
+
+def ship_image(stage):
+    im = Image.new("RGBA", (192, 128), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if stage < 4:
+        for x in (30, 70, 110, 150):  # wooden stocks on the sand
+            d.rectangle([x, 112, x + 14, 124], fill=(120, 100, 80), outline=OUT)
+    if stage == 1 or stage == 2:
+        d.rectangle([14, 100, 180, 111], fill=WOOD, outline=OUT)            # keel
+        d.polygon([(172, 100), (184, 58), (190, 60), (181, 104)], fill=WOOD, outline=OUT)  # stem
+        d.polygon([(14, 100), (6, 66), (12, 64), (22, 100)], fill=WOOD, outline=OUT)      # sternpost
+    if stage == 2:
+        for i, x in enumerate(range(30, 172, 16)):
+            h = 34 - abs(i - 4) * 3
+            d.line([(x, 100), (x - 4, 100 - h // 2), (x - 2, 100 - h)], fill=WOOD_D, width=4)
+            d.line([(x, 100), (x - 4, 100 - h // 2), (x - 2, 100 - h)], fill=WOOD_L, width=2)
+        d.line([(24, 70), (176, 70)], fill=WOOD_D, width=3)
+    if stage >= 3:
+        hull = [(4, 62), (188, 54), (178, 92), (160, 110), (30, 110), (12, 94)]
+        d.polygon(hull, fill=WOOD, outline=OUT)
+        for y in (70, 80, 90, 100):
+            d.line([(10, y), (182, y - 6 + (y - 70) // 6)], fill=WOOD_D)
+        d.line([(4, 62), (188, 54)], fill=WOOD_L, width=3)
+        d.rectangle([94, 2, 99, 62], fill=WOOD_D, outline=OUT)             # mast
+        d.polygon([(70, 10), (124, 10), (128, 52), (66, 52)], fill=(236, 226, 196), outline=OUT)  # sail
+        d.line([(97, 10), (97, 52)], fill=(200, 190, 160))
+        d.line([(97, 2), (8, 60)], fill=(80, 60, 40))
+        d.line([(97, 2), (186, 54)], fill=(80, 60, 40))
+    return im
+
+
+def small_ship_frame(direction, bob):
+    """One 32 x 48 frame of the ship seen from above, for sailing (1 Nephi 18:22)."""
+    im = Image.new("RGBA", (32, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y0 = 14 + bob
+    if direction in ("left", "right"):
+        hull = [(2, y0 + 16), (30, y0 + 16), (26, y0 + 28), (6, y0 + 28)]
+        if direction == "right":
+            hull[1] = (31, y0 + 13)
+        else:
+            hull[0] = (1, y0 + 13)
+        d.polygon(hull, fill=WOOD, outline=OUT)
+        d.line([(4, y0 + 20), (28, y0 + 20)], fill=WOOD_D)
+        d.rectangle([15, y0 - 8, 16, y0 + 16], fill=WOOD_D)
+        d.polygon([(9, y0 - 6), (23, y0 - 6), (24, y0 + 12), (8, y0 + 12)], fill=(236, 226, 196), outline=OUT)
+    else:
+        d.polygon([(16, y0 - 2), (25, y0 + 10), (24, y0 + 30), (8, y0 + 30), (7, y0 + 10)], fill=WOOD, outline=OUT)
+        d.line([(16, y0 + 2), (16, y0 + 28)], fill=WOOD_D)
+        d.rectangle([5, y0 + 12, 27, y0 + 15], fill=(236, 226, 196), outline=OUT)
+    d.arc([0, y0 + 26, 31, y0 + 34], 0, 180, fill=(220, 235, 245))
+    return im
+
+
+def make_ship():
+    for st in (1, 2, 3, 4):
+        ship_image(st).save(os.path.join(ROOT, f"assets/fx/ship{st}.png"))
+    sheet = Image.new("RGBA", (96, 192), (0, 0, 0, 0))
+    for row, direction in enumerate(("down", "left", "right", "up")):
+        for col, bob in enumerate((0, 1, 0)):
+            sheet.paste(small_ship_frame(direction, bob), (col * 32, row * 48))
+    sheet.save(os.path.join(ROOT, "assets/fx/ship_small_walk.png"))
 
 
 def make_fx():
@@ -758,6 +931,8 @@ def make_tempter():
 if __name__ == "__main__":
     make_tileset()
     make_townsfolk()
+    make_children()
+    make_ship()
     make_fx()
     make_enemies()
     make_tempter()

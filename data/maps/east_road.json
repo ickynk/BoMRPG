@@ -1,0 +1,59 @@
+{
+ "_help": "The long way nearly eastward from Nahom (1 Nephi 17:1-4). The Liahona points to the east edge.",
+ "name": "Nearly eastward",
+ "music": "wilderness",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "ksssssssssksssssssssssssskhssssssssssssskshssk",
+  "ksssssssssssssssshssssssskshhskssssssssskssssk",
+  "ksssssssshsssshsssssshsshkshsssssssssksskssssk",
+  "kssssssssssssssssssssssssksssssssssssssskssssk",
+  "kssshhksskssssssskssshsshksssssssksssssskssssk",
+  "kssssssshkssssssskshsssssksshskshkssssshkssssk",
+  "kssshsssskssshhskkssssshkkssssssskssssssksssss",
+  "kssssssssksssssssksskssssksssssssksssssskssssk",
+  "kssssssssksssssssksssskhsksssssssksssssskssssk",
+  "kssssskhsksshssssksskssssssssssssksssssssssssk",
+  "kssssshssksssssssksssssssssssshssksksssssssssk",
+  "ksssssssskshssssskksssssssssssshsksssssssssshk",
+  "kssssssshkshhssssksssssssssssssssksshssssssssk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 2,
+  "y": 7,
+  "dir": "right"
+ },
+ "liahona": {
+  "to": [
+   45,
+   7
+  ],
+  "murmurEvery": 500
+ },
+ "encounters": {
+  "distance": [
+   900,
+   1500
+  ],
+  "groups": [
+   "hunt",
+   "wolves",
+   "robbers",
+   "hunt_wolf"
+  ]
+ },
+ "npcs": [],
+ "objects": [],
+ "exits": [
+  {
+   "x": 45,
+   "y": 7,
+   "to": "bountiful",
+   "tx": 6,
+   "ty": 9,
+   "dir": "right",
+   "sfx": "none"
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 // Keyboard + gamepad input. Call update() once per frame, then read the results.
 // Keyboard: arrows/WASD move, Enter/Space/Z confirm, Esc/X/Backspace cancel, J journal.
 // Gamepad (Xbox layout): stick/d-pad move, A confirm, B cancel, Y journal, Start menu.
+import { Touch } from './Touch.js';
+
 export class Controls {
   constructor(scene) {
     this.scene = scene;
@@ -12,6 +14,7 @@ export class Controls {
       esc: K.ESC, x: K.X, back: K.BACKSPACE, j: K.J,
     }, true);
     this.prevPad = {};
+    this.touchSeen = { ...Touch.seq };
     this.state = {};
     // Remember every key press (even very quick taps) until the next update().
     this.presses = new Set();
@@ -42,20 +45,27 @@ export class Controls {
     const kd = {};
     for (const name of Object.keys(k)) kd[name] = this.presses.has(k[name].keyCode);
     this.presses.clear();
+    // On-screen touch buttons (src/systems/Touch.js).
+    const th = Touch.held;
+    const tp = {};
+    for (const n of ['up', 'down', 'left', 'right', 'confirm', 'cancel', 'menu', 'journal']) {
+      tp[n] = (Touch.seq[n] || 0) !== (this.touchSeen[n] || 0);
+      this.touchSeen[n] = Touch.seq[n] || 0;
+    }
 
     this.state = {
-      left: k.left.isDown || k.a.isDown || padNow.left,
-      right: k.right.isDown || k.d.isDown || padNow.right,
-      up: k.up.isDown || k.w.isDown || padNow.up,
-      down: k.down.isDown || k.s.isDown || padNow.down,
-      confirm: kd.enter || kd.space || kd.z || padJust('a'),
-      cancel: kd.esc || kd.x || kd.back || padJust('b'),
-      menu: kd.esc || padJust('start'),
-      journal: kd.j || padJust('y'),
-      upPressed: kd.up || kd.w || padJust('up'),
-      downPressed: kd.down || kd.s || padJust('down'),
-      leftPressed: kd.left || kd.a || padJust('left'),
-      rightPressed: kd.right || kd.d || padJust('right'),
+      left: k.left.isDown || k.a.isDown || padNow.left || !!th.left,
+      right: k.right.isDown || k.d.isDown || padNow.right || !!th.right,
+      up: k.up.isDown || k.w.isDown || padNow.up || !!th.up,
+      down: k.down.isDown || k.s.isDown || padNow.down || !!th.down,
+      confirm: kd.enter || kd.space || kd.z || padJust('a') || tp.confirm,
+      cancel: kd.esc || kd.x || kd.back || padJust('b') || tp.cancel || tp.menu,
+      menu: kd.esc || padJust('start') || tp.menu,
+      journal: kd.j || padJust('y') || tp.journal,
+      upPressed: kd.up || kd.w || padJust('up') || tp.up,
+      downPressed: kd.down || kd.s || padJust('down') || tp.down,
+      leftPressed: kd.left || kd.a || padJust('left') || tp.left,
+      rightPressed: kd.right || kd.d || padJust('right') || tp.right,
     };
     this.prevPad = padNow;
     return this.state;

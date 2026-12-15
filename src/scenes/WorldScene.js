@@ -67,8 +67,11 @@ export class WorldScene extends Phaser.Scene {
     // Clear the old map.
     this.mapObjects.forEach((o) => o.destroy());
     this.mapObjects = [];
+    (this.decorImgs || []).forEach((o) => o.destroy());
+    this.decorImgs = [];
     for (const [key, a] of Object.entries(this.actors)) if (key !== 'player') a.destroy();
     this.actors = { player: this.player };
+    this.stopStorm();
     this.stopEffects();
     this.clearChase();
     this.clearWatch();
@@ -97,6 +100,8 @@ export class WorldScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, w * TILE, h * TILE);
     this.cameras.main.setBounds(0, 0, w * TILE, h * TILE);
     this.mapObjects.push(this.physics.add.collider(this.player, layer));
+    this.decorBlocked = null;
+    this.setupDecor();
 
     // Characters on this map.
     for (const n of m.npcs || []) {
@@ -142,7 +147,7 @@ export class WorldScene extends Phaser.Scene {
   // Who you control: Nephi, Laman during his turn at Laban's house (1 Nephi 3:11-14),
   // or Nephi wearing Laban's garments (1 Nephi 4:19).
   refreshPlayerChar() {
-    const as = State.has('playingLaman') ? 'laman' : State.has('disguised') ? 'nephi_laban' : 'nephi';
+    const as = State.has('sailing') ? 'ship_small' : State.has('playingLaman') ? 'laman' : State.has('disguised') ? 'nephi_laban' : 'nephi';
     const p = this.player;
     if (p.charId !== as) { p.charId = as; p.setTexture('walk-' + as, DIRS.indexOf(p.dir || 'down') * 3 + 1); }
   }
@@ -279,8 +284,10 @@ export class WorldScene extends Phaser.Scene {
       }
     }
     const m = ((State.murmur.laman ?? 30) + (State.murmur.lemuel ?? 30)) / 2;
-    const clarity = Math.max(0.05, Math.min(1, 1 - (m - 25) / 50));
-    const a = Math.atan2(this.liaAim.y - (p.y - 6), this.liaAim.x - p.x);
+    let clarity = Math.max(0.05, Math.min(1, 1 - (m - 25) / 50));
+    let a = Math.atan2(this.liaAim.y - (p.y - 6), this.liaAim.x - p.x);
+    // 1 Nephi 18:12: while Nephi is bound, the compass ceases to work.
+    if (State.has('compassStopped')) { clarity = 0.05; a = time / 900; }
     this.ui.updateLiahona(a, clarity);
   }
 
@@ -630,8 +637,10 @@ export class WorldScene extends Phaser.Scene {
       await ui.showNarration({ text: c.narrate, ref: c.ref, pos: c.pos });
     } else if (c.flag) {
       State.set(c.flag);
+      this.setupDecor();
     } else if (c.unflag) {
       State.set(c.unflag, false);
+      this.setupDecor();
     } else if (c.journal) {
       if (State.addJournal(c.journal)) ui.journalAdded(c.journal);
     } else if (c.objective !== undefined) {
@@ -728,6 +737,73 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // ---------- visual effects ----------
+  // Map "decor": big pictures drawn over the tiles while their flags match, e.g. the ship
+  // on the shore at each stage of building. { img, x, y, if/unless, solid: [x, y, w, h] }
+  // The first matching entry for each "slot" wins (entries without a slot each count alone).
+  setupDecor() {
+    if (!this.layer || !this.mapData) return;
+    (this.decorImgs || []).forEach((o) => o.destroy());
+    this.decorImgs = [];
+    const blocked = new Set();
+    const used = new Set();
+    for (const d of this.mapData.decor || []) {
+      if (d.slot && used.has(d.slot)) continue;
+      if (!State.check(d)) continue;
+      if (d.slot) used.add(d.slot);
+      const img = this.add.image(d.x * TILE, d.y * TILE, d.img).setOrigin(0, 0);
+      img.setDepth(d.y * TILE + img.height - 8);
+      this.decorImgs.push(img);
+      if (d.solid) {
+        const [sx, sy, sw, sh] = d.solid;
+        for (let y = sy; y < sy + sh; y++) for (let x = sx; x < sx + sw; x++) blocked.add(x + ',' + y);
+      }
+    }
+    // Tiles under decor become solid; tiles no longer covered go back to their legend setting.
+    const prev = this.decorBlocked || new Set();
+    for (const k of new Set([...prev, ...blocked])) {
+      const [x, y] = k.split(',').map(Number);
+      const t = this.layer.getTileAt(x, y);
+      if (!t) continue;
+      const ch = this.rows[y][x];
+      const solid = blocked.has(k) || !!(this.legend[ch] && this.legend[ch].solid);
+      t.setCollision(solid, solid, solid, solid, false);
+    }
+    this.decorBlocked = blocked;
+    this.layer.calculateFacesWithin(0, 0, this.rows[0].length, this.rows.length);
+  }
+
+  // A great and terrible tempest (1 Nephi 18:13-14): rain, lightning flashes and a rolling sea.
+  startStorm() {
+    this.stopStorm();
+    const rain = this.add.particles(0, 0, 'glow', {
+      x: { min: -300, max: 1600 }, y: -40, lifespan: 1000,
+      speedY: { min: 700, max: 900 }, speedX: { min: -220, max: -160 },
+      scaleX: 0.04, scaleY: 0.6, alpha: { start: 0.55, end: 0.2 }, tint: 0xb8d0ff,
+      frequency: 6, quantity: 3,
+    }).setScrollFactor(0).setDepth(6000);
+    const cam = this.cameras.main;
+    const flash = () => {
+      cam.flash(180, 230, 235, 255);
+      cam.shake(500, 0.006);
+      Audio.sfx('impact');
+      this.storm.timer = this.time.delayedCall(2200 + Math.random() * 2800, flash);
+    };
+    this.storm = { rain, timer: null };
+    this.storm.roll = this.tweens.add({ targets: cam, rotation: 0.02, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    this.ui && this.ui.setTint && this.ui.setTint('storm');
+    flash();
+  }
+
+  stopStorm() {
+    if (!this.storm) return;
+    this.storm.rain.destroy();
+    if (this.storm.timer) this.storm.timer.remove();
+    if (this.storm.roll) this.storm.roll.stop();
+    this.cameras.main.setRotation(0);
+    this.storm = null;
+    this.ui && this.ui.setTint && this.ui.setTint('none');
+  }
+
   async effect(c) {
     if (c.effect === 'pillar') {
       const x = c.x * TILE + TILE / 2, y = c.y * TILE + TILE / 2;
@@ -779,6 +855,29 @@ export class WorldScene extends Phaser.Scene {
       await this.labanDeath(c);
     } else if (c.effect === 'shake') {
       this.cameras.main.shake(c.ms || 400, 0.004);
+    } else if (c.effect === 'storm') {
+      this.startStorm();
+    } else if (c.effect === 'stormEnd') {
+      this.stopStorm();
+    } else if (c.effect === 'hop') {
+      // Merry-making: people bob up and down. { effect: "hop", who: [ids], ms }
+      const as = (c.who || []).map((id) => this.actors[id]).filter(Boolean);
+      const n = Math.max(1, Math.floor((c.ms || 1600) / 360));
+      await Promise.all(as.map((a, i) => new Promise((r) => {
+        const y0 = a.y;
+        this.tweens.add({ targets: a, y: y0 - 6, duration: 180, yoyo: true, repeat: n - 1, delay: i * 60, onComplete: () => { a.y = y0; r(); } });
+      })));
+    } else if (c.effect === 'shock') {
+      // 1 Nephi 17:54: the Lord shakes the brothers. A flash of light and shaking, no harm shown.
+      // { effect: "shock", who: ["laman", "lemuel"] }
+      this.cameras.main.flash(500, 255, 248, 225);
+      this.cameras.main.shake(1100, 0.008);
+      Audio.sfx('pillar');
+      const glows = (c.who || []).map((id) => this.actors[id]).filter(Boolean).map((a) =>
+        this.add.image(a.x, a.y - 20, 'glow').setScale(1.1).setTint(0xfff6d8).setAlpha(0.9)
+          .setBlendMode(Phaser.BlendModes.ADD).setDepth(5000));
+      this.tweens.add({ targets: glows, alpha: 0, duration: 1400, onComplete: () => glows.forEach((g) => g.destroy()) });
+      await Promise.all((c.who || []).map((id) => this.effect({ effect: 'tremble', who: id, ms: 1200 })));
     }
   }
 

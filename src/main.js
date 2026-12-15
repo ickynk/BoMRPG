@@ -8,6 +8,8 @@ import { BattleScene } from './scenes/BattleScene.js';
 import { TemptationScene } from './scenes/TemptationScene.js';
 import { State } from './systems/State.js';
 import { Audio } from './systems/Audio.js';
+import { DevMenu } from './systems/DevMenu.js';
+import { Touch } from './systems/Touch.js';
 
 const config = {
   type: Phaser.AUTO,
@@ -25,4 +27,6 @@ const config = {
 };
 
 window.game = new Phaser.Game(config);
-window.BoM = { State, Audio }; // handy for testing in the browser console
+window.BoM = { State, Audio, DevMenu }; // handy for testing in the browser console
+DevMenu.install(window.game); // F2 opens the developer menu
+Touch.install(window.game, () => DevMenu.toggle()); // on-screen buttons on phones and tablets

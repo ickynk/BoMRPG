@@ -1,0 +1,190 @@
+{
+ "_help": "Nahom, where Ishmael was buried (1 Nephi 16:33-39). The cairn of stones (A) marks his grave.",
+ "name": "Nahom",
+ "music": "camp",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kssssssssssssssssssssssssssssk",
+  "kss12sssssssshsssss12ssssssskk",
+  "kss34ssssssssssssss34ssskksskk",
+  "kssssssssssssssssssssssskksssk",
+  "ksssssssssAssssssssssssssssskk",
+  "kssssssssssssssssssssssssssssk",
+  "ksssssss12sssFssss12sssssssssk",
+  "ksssssss34sssssssss34ssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "ksshssssssssssssssssssssskkskk",
+  "kssssssssssssssssssssssssssssk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 14,
+  "y": 10,
+  "dir": "up"
+ },
+ "onEnter": [
+  {
+   "unless": "atNahom",
+   "script": "nahom_arrive"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 12,
+   "y": 9,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "lehi_nahom"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 11,
+   "y": 9,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "sariah_shazer"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 16,
+   "y": 10,
+   "dir": "left",
+   "talk": [
+    {
+     "script": "sam_nahom"
+    }
+   ]
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 10,
+   "y": 6,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "daughter_nahom"
+    }
+   ]
+  },
+  {
+   "id": "daughter1",
+   "char": "daughter1",
+   "x": 9,
+   "y": 6,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "daughter_nahom"
+    }
+   ]
+  },
+  {
+   "id": "daughter2",
+   "char": "daughter2",
+   "x": 11,
+   "y": 6,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "daughter_nahom"
+    }
+   ]
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 9,
+   "y": 5,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "daughter_nahom"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 6,
+   "y": 10,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "zoram_shazer"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 24,
+   "y": 6,
+   "dir": "down",
+   "unless": "plotEnded",
+   "talk": [
+    {
+     "script": "the_plot"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 25,
+   "y": 6,
+   "dir": "left",
+   "unless": "plotEnded",
+   "talk": [
+    {
+     "script": "the_plot"
+    }
+   ]
+  },
+  {
+   "id": "son1",
+   "char": "son1",
+   "x": 23,
+   "y": 7,
+   "dir": "right",
+   "unless": "plotEnded",
+   "talk": [
+    {
+     "script": "the_plot"
+    }
+   ]
+  },
+  {
+   "id": "son2",
+   "char": "son2",
+   "x": 26,
+   "y": 7,
+   "dir": "left",
+   "unless": "plotEnded",
+   "talk": [
+    {
+     "script": "the_plot"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "x": 10,
+   "y": 5,
+   "script": "ishmael_grave"
+  }
+ ],
+ "exits": []
+}

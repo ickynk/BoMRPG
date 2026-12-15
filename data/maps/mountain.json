@@ -1,0 +1,68 @@
+{
+ "_help": "The mountain near the camp, where Nephi follows the directions on the ball to find food (1 Nephi 16:30-31).",
+ "name": "The top of the mountain",
+ "music": "wilderness",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kggggggggggggggggggghggggggggk",
+  "kggggggggggggggggggggggggggggk",
+  "kggggggggggggggggggggggggggggk",
+  "kggggggggggggggggggggggggkgggk",
+  "kkkkggggkkkkkkkkkkkkkkkkkkkkkk",
+  "kggggggkgggggggggggggggggggggk",
+  "kggggggggggggggggggggggggggggk",
+  "kgggghghgggggggggkgggggggggggk",
+  "kkkkkkkkkkkkkkkkkksssskkkkkkkk",
+  "ksssssssssssssssshsssssssssssk",
+  "ksssssssshhssssssssssssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "kssssssssssssssssssskssksssssk",
+  "kkkkkkkksssskkkkkkkkkkkkkkkkkk",
+  "kssskssssssssssssssssssssksssk",
+  "kskssssssssssssssssssssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "kssssssssssssshssssssssssssssk",
+  "kkkkkkkkkkkkkkkkkkkkkkssssskkk",
+  "ksssssssssssssssssssshsssssssk",
+  "kssssssssssssssksssshssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "kkksssskkkkkkkkkkkkkkkkkkkkkkk",
+  "ksssssssssshsshssssssssssssssk",
+  "kssssssssssssssssshssssssssssk",
+  "kssssssssssssssssssssssssssssk",
+  "khsskssssssssssksssssssssssssk",
+  "kkkkkkkkkkkkkkkskkkkkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 15,
+  "y": 27,
+  "dir": "up"
+ },
+ "liahona": {
+  "to": [
+   15,
+   2
+  ],
+  "murmurEvery": 100000
+ },
+ "npcs": [],
+ "objects": [
+  {
+   "x": 15,
+   "y": 1,
+   "script": "summit_hunt"
+  }
+ ],
+ "exits": [
+  {
+   "x": 15,
+   "y": 29,
+   "to": "shazer",
+   "tx": 15,
+   "ty": 12,
+   "dir": "down",
+   "sfx": "none"
+  }
+ ]
+}

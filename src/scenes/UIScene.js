@@ -64,7 +64,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   setTint(kind) {
-    const tints = { none: [0x000000, 0], night: [0x0a1040, 0.55], evening: [0x402010, 0.25] };
+    const tints = { none: [0x000000, 0], night: [0x0a1040, 0.55], evening: [0x402010, 0.25], storm: [0x0a1428, 0.5] };
     const [color, alpha] = tints[kind] || tints.none;
     this.tintRect.setFillStyle(color, alpha);
   }

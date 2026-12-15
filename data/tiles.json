@@ -56,6 +56,13 @@
     "m": {"tile": 51, "solid": false, "name": "marble floor"},
     "I": {"tile": 52, "solid": true, "name": "marble pillar"},
     "_": {"tile": 53, "solid": false, "name": "stone step"},
-    "%": {"tile": 54, "solid": false, "name": "stone step with blood (after 1 Nephi 4:18)"}
+    "%": {"tile": 54, "solid": false, "name": "stone step with blood (after 1 Nephi 4:18)"},
+    "Z": {"tile": 55, "solid": true, "name": "rock with a vein of ore"},
+    "E": {"tile": 56, "solid": true, "name": "forge with bellows"},
+    "|": {"tile": 57, "solid": false, "name": "ship deck"},
+    "!": {"tile": 58, "solid": true, "name": "ship rail"},
+    "+": {"tile": 59, "solid": true, "name": "foot of the mast"},
+    "u": {"tile": 60, "solid": false, "name": "open sea you can sail on"},
+    "x": {"tile": 61, "solid": true, "name": "reef rocks in the sea"}
   }
 }

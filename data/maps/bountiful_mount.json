@@ -1,0 +1,54 @@
+{
+ "_help": "The mount above Bountiful, where the Lord commands Nephi to build a ship and shows him ore (1 Nephi 17:7-10). Altar (A) at the top; ore vein (Z) on the east ledge.",
+ "name": "The mount near Bountiful",
+ "music": "wilderness",
+ "rows": [
+  "kkkkkkkkkkkkkkkkkkkkkkkk",
+  "kggggggggggAgggggggggggk",
+  "kggggggggggggggggggggggk",
+  "kgggghgggggggggggghggggk",
+  "kkkkkkkkgggkkkkkkkkkkkkk",
+  "ksssssssssssssssssskZssk",
+  "ksshsssssssssssssssssssk",
+  "kssssssssssssssskssssssk",
+  "kssssskkkkkkkkkkkkkssssk",
+  "ksssssssssssssssssssshsk",
+  "kshssssssssssssssssssssk",
+  "kssssssssssksssssssssssk",
+  "kkkkkkkkkssskkkkkkkkkkkk",
+  "kssssssssssssssssssssssk",
+  "ksssshsssssssssshssssssk",
+  "kssssssssssssssssssssssk",
+  "kssssssssssssssssssssssk",
+  "kkkkkkkkkkkk=kkkkkkkkkkk"
+ ],
+ "respawn": {
+  "x": 12,
+  "y": 16,
+  "dir": "up"
+ },
+ "npcs": [],
+ "objects": [
+  {
+   "x": 11,
+   "y": 1,
+   "script": "ship_command"
+  },
+  {
+   "x": 20,
+   "y": 5,
+   "script": "ore_vein"
+  }
+ ],
+ "exits": [
+  {
+   "x": 12,
+   "y": 17,
+   "to": "bountiful",
+   "tx": 8,
+   "ty": 1,
+   "dir": "down",
+   "sfx": "none"
+  }
+ ]
+}

@@ -39,6 +39,16 @@
    "dir": "down",
    "talk": [
     {
+     "if": "mountainFood",
+     "unless": "atNahom",
+     "script": "to_nahom"
+    },
+    {
+     "if": "madeBow",
+     "unless": "askedLehi",
+     "script": "whither"
+    },
+    {
      "script": "lehi_shazer"
     }
    ]
@@ -160,7 +170,24 @@
    "x": 28,
    "y": 10,
    "script": "hunt"
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "script": "bow_wood"
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "script": "bow_stick"
   }
  ],
- "exits": []
+ "exits": [],
+ "tints": [
+  {
+   "if": "bowBroken",
+   "unless": "mountainFood",
+   "tint": "evening"
+  }
+ ]
 }

@@ -105,8 +105,81 @@ Choose **Continue** on the title screen to pick up where you left off.
     the top-right corner points the way, and fades and wavers when Laman and Lemuel murmur
     (16:28). Rest at the spring to calm them. Camp at Shazer and hunt twice (16:13-17).
 
+**Part 11: The broken bow (1 Nephi 16:18-32)**
+28. Go hunting again at Shazer: Nephi's steel bow breaks (16:18). Everyone murmurs, even
+    Lehi (16:19-22), and Nephi faces a Temptation battle to murmur too. Find wood and a straight
+    stick (the palms at the bottom of camp) to make a bow and arrow (16:23), then ask Lehi
+    whither to go. The voice of the Lord and the writing on the ball (16:24-29). Follow the
+    Liahona up the mountain, hunt, and bring food home (16:30-32).
+
+**Part 12: Nahom and Bountiful (1 Nephi 16:33-17:6)**
+29. Talk to Lehi at Shazer to journey on. At Nahom, Ishmael dies and is buried (16:34-35).
+    His daughters mourn, and Laman and Lemuel plot by the east rocks: talk to them (16:36-38).
+    The voice of the Lord chastens them (16:39). Follow the Liahona east along the road, then
+    eight years in the wilderness pass (17:1-4) and the family reaches Bountiful by the sea
+    Irreantum (17:5-6). End of Chapter 3.
+
+**Part 13: The command to build a ship (1 Nephi 17:7-22)**
+30. At Bountiful, talk to Lehi. The voice of the Lord calls Nephi up the mount (17:7): take the
+    path north from camp. Pray at the stones on top: the Lord commands Nephi to build a ship
+    (17:8-10). Get ore from the east ledge of the mount, skins from a hunt (west path from camp),
+    and two stones (the big rock by the shore). Work them at the forge on the shore: bellows,
+    fire and tools (17:11-16). Laman and Lemuel mock him: "Our brother is a fool" (17:17-22).
+
+**Part 14: "Touch me not" (1 Nephi 17:23-55)**
+31. Talk to Laman. Choose what Nephi reminds his brothers of: the Red Sea, manna, water from the
+    rock, the serpents, the still small voice (17:23-47). They grow angry and try to throw him
+    into the sea: hold on in an endure battle, then "touch me not" (17:48-52). Many days later
+    the Lord shakes them, and Nephi tells them to worship the Lord (17:53-55).
+
+**Part 15: Building the ship (1 Nephi 18:1-8)**
+32. Build the ship in 3 stages on the sand at the bottom right of camp. Cut timber from the
+    olive trees on the west side of camp, pray on the mount when Nephi needs to know how to
+    work the timbers (18:1-3), and work at the ship site. The ship grows each stage until it is
+    finished (18:4). Then gather fruit, wild honey, meat and seeds, and talk to Lehi to go down
+    into the ship with Jacob and Joseph (18:5-8).
+
+**Part 16: The storm and the promised land (1 Nephi 18:9-25)**
+33. On the ship, Laman, Lemuel and the others make merry with much rudeness. They bind Nephi,
+    the compass stops working, and a great storm drives them back four days (18:9-14). Face a
+    Temptation battle while bound. Nephi is loosed, prays, and there is a great calm (18:15-21).
+    Steer the ship by the Liahona across the great waters (18:22). In the promised land, plant
+    the seeds, find the beasts in the forest to the east and the ore in the hills to the north
+    (18:23-25). End of Chapter 4.
+
+**Part 17: Plates of ore (1 Nephi 19:1-21)**
+34. Talk to Lehi. The Lord commands Nephi to make plates of ore (19:1). Take ore from the hills,
+    work it at the forge by the shore, then engrave the record by lamplight at the door of
+    Nephi's tent (the left tent) (19:1-18).
+
+**Part 18: Liken all scriptures unto us (1 Nephi 19:22-22:31)**
+35. Talk to Laman. Around the fire, choose words of Isaiah for Nephi to read from the brass
+    plates (19:22-21:26). Then the brothers ask what the words mean, and Nephi answers
+    (22:1-28). "Endure to the end" (22:29-31). The End of 1 Nephi.
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
+
+## Playing on a phone or tablet
+Open the game's web address in the phone's browser. On touch screens, buttons appear on screen:
+- **D-pad** (bottom left) to walk and move through menus.
+- **A** to talk, read on and choose. **B** to go back.
+- **Book** opens the Scripture journal. **Menu** opens the menu.
+- **Hold Menu for 1.5 seconds** to open the dev menu.
+It works sideways (landscape, best) or upright (portrait: the game sits at the top and the buttons
+underneath). Tip: use "Add to Home Screen" in the browser's share menu to open it full screen.
+Add `?touch=1` to the address to force the buttons on (for example on a touch laptop), or `?touch=0` to hide them.
+
+## Dev menu (for testing)
+Press **F2** (or the **`** key, top left of the keyboard) at any time to open or close it.
+- **Stats:** change each person's level, Health and Faith, add bonus Strength, Spirit, Speed or
+  max Health/Faith, set Laman and Lemuel's Murmur, change item counts, heal everyone, jump to
+  level 20, or unlock every journal entry. Press **Apply** to save your changes.
+- **Teleport:** pick any map and (optionally) an x, y tile, then press **Teleport**.
+- **Chapters:** start at the beginning of any part. This replaces your save. The list lives in
+  `data/checkpoints.json`; copy an entry to add your own.
+- **Flags:** see every story flag that is set, and set or clear one by name.
+The game is paused while the menu is open.
 
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or

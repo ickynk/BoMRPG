@@ -1,0 +1,393 @@
+{
+ "_help": "Bountiful, by the sea Irreantum (1 Nephi 17:5-6): much fruit and wild honey. Olive (y) and palm (P) trees, tents by the shore. Chapter 4 (1 Nephi 17:7-22): the path north goes up the mount; forge (E) on the shore; stones by the shore; hunt for skins at the west edge. Part 15 (18:1-8): ship site on the sand at the bottom right (decor ship1-3 by flag), timber from olive trees, provisions.",
+ "name": "Bountiful",
+ "music": "camp",
+ "rows": [
+  "gggggggg=ggggggggggggggggggs~~~~~~",
+  "gyggPggg=ggggPgggyggggggggggs~~~~~",
+  "gggggggg=gggggggggggggggggggs~~~~~",
+  "gggPgggy=gg12gggyggg12gggggss~~~~~",
+  "gggggggg=gg34ggggggg34gggggss~~~~~",
+  "gygggggg=ggggggggggggggggggss~~~~~",
+  "ggggggPg=ggggggFggggggggEggss~~~~~",
+  "gggggggg=ggggggggggggggggggss~~~~~",
+  "=========ggggggggggggggggggss~~~~~",
+  "=========gggggggggggggggggsss~~~~~",
+  "ggggggggggggggggggggggsssssss~~~~~",
+  "gyggggPggggyggggPgggggsssssss~~~~~",
+  "ggggggggggggggggggggggsssssss~~~~~",
+  "gggyggggggPgggggKggyggsssssss~~~~~",
+  "ggggggggggggggggggggggsssssss~~~~~"
+ ],
+ "respawn": {
+  "x": 14,
+  "y": 9,
+  "dir": "right"
+ },
+ "onEnter": [
+  {
+   "if": "boarded",
+   "unless": "deckStart",
+   "script": "to_deck"
+  },
+  {
+   "unless": "atBountiful",
+   "script": "eight_years_check"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 14,
+   "y": 6,
+   "dir": "down",
+   "talk": [
+    {
+     "if": "atBountiful",
+     "unless": "mountCalled",
+     "script": "mount_call"
+    },
+    {
+     "if": "mountCalled",
+     "unless": "madeTools",
+     "script": "lehi_mount"
+    },
+    {
+     "if": [
+      "shipStage3",
+      "gotFruit",
+      "gotHoney",
+      "gotMeat",
+      "gotSeeds"
+     ],
+     "unless": "boarded",
+     "script": "board_ship"
+    },
+    {
+     "if": "shipStage3",
+     "unless": "boarded",
+     "script": "lehi_provisions"
+    },
+    {
+     "if": "shocked",
+     "script": "lehi_building"
+    },
+    {
+     "script": "lehi_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "talk": [
+    {
+     "if": "shipStage3",
+     "unless": "gotSeeds",
+     "script": "seeds"
+    },
+    {
+     "script": "sariah_shazer"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 20,
+   "y": 7,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "sam_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 18,
+   "y": 11,
+   "dir": "right",
+   "talk": [
+    {
+     "if": "shocked",
+     "script": "laman_shocked"
+    },
+    {
+     "if": "mocked",
+     "script": "answer_brothers"
+    },
+    {
+     "script": "laman_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 19,
+   "y": 12,
+   "dir": "up",
+   "talk": [
+    {
+     "if": "shocked",
+     "script": "laman_shocked"
+    },
+    {
+     "if": "mocked",
+     "script": "answer_brothers"
+    },
+    {
+     "script": "lemuel_shazer"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 9,
+   "y": 11,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "zoram_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 22,
+   "y": 5,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "wife_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 21,
+   "y": 6,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "jacob",
+   "char": "jacob",
+   "x": 11,
+   "y": 7,
+   "dir": "down",
+   "if": "mountCalled",
+   "talk": [
+    {
+     "script": "jacob_talk"
+    }
+   ]
+  },
+  {
+   "id": "joseph",
+   "char": "joseph",
+   "x": 13,
+   "y": 8,
+   "dir": "left",
+   "if": "mountCalled",
+   "talk": [
+    {
+     "script": "joseph_talk"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "x": 24,
+   "y": 6,
+   "script": "forge"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "script": "hunt_skins"
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "script": "hunt_skins"
+  },
+  {
+   "x": 16,
+   "y": 13,
+   "script": "stones"
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 24,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 24,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 25,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 26,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "script": "timber"
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "script": "timber"
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "script": "timber"
+  },
+  {
+   "x": 19,
+   "y": 13,
+   "script": "timber"
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "script": "fruit"
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "script": "fruit"
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "script": "fruit"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "script": "honey"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "script": "honey"
+  }
+ ],
+ "exits": [
+  {
+   "x": 8,
+   "y": 0,
+   "if": "mountCalled",
+   "to": "bountiful_mount",
+   "tx": 12,
+   "ty": 16,
+   "dir": "up",
+   "sfx": "none"
+  }
+ ],
+ "decor": [
+  {
+   "slot": "ship",
+   "img": "ship3",
+   "x": 22,
+   "y": 10,
+   "if": "shipStage3",
+   "solid": [
+    22,
+    12,
+    6,
+    2
+   ]
+  },
+  {
+   "slot": "ship",
+   "img": "ship2",
+   "x": 22,
+   "y": 10,
+   "if": "shipStage2",
+   "solid": [
+    22,
+    12,
+    6,
+    2
+   ]
+  },
+  {
+   "slot": "ship",
+   "img": "ship1",
+   "x": 22,
+   "y": 10,
+   "if": "shipStage1",
+   "solid": [
+    22,
+    12,
+    6,
+    2
+   ]
+  }
+ ]
+}
