@@ -5426,5 +5426,425 @@
       "face": "calm",
       "text": "A ship! Go on then, little brother. We will watch you fail."
     }
+  ],
+  "answer_brothers": [
+    {
+      "fade": "out",
+      "ms": 400
+    },
+    {
+      "place": "player",
+      "x": 21,
+      "y": 9,
+      "dir": "left"
+    },
+    {
+      "place": "laman",
+      "x": 19,
+      "y": 9,
+      "dir": "right"
+    },
+    {
+      "place": "lemuel",
+      "x": 19,
+      "y": 10,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 400
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, spake unto them, saying:",
+      "ref": "1 Nephi 17:23",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Do ye believe that our fathers, who were the children of Israel, would have been led away out of the hands of the Egyptians if they had not hearkened unto the words of the Lord?",
+      "ref": "1 Nephi 17:23"
+    },
+    {
+      "tip": "Choose what Nephi reminds his brothers of. When he has said all he wants to, choose the last line."
+    },
+    {
+      "choose": [
+        {
+          "label": "The Red Sea",
+          "again": true,
+          "then": [
+            {
+              "if": "rmSea",
+              "then": [
+                {
+                  "narrate": "Nephi has already reminded them of this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Now ye know that Moses was commanded of the Lord to do that great work; and ye know that by his word the waters of the Red Sea were divided hither and thither, and they passed through on dry ground.",
+                  "ref": "1 Nephi 17:26"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "But ye know that the Egyptians were drowned in the Red Sea, who were the armies of Pharaoh.",
+                  "ref": "1 Nephi 17:27"
+                },
+                {
+                  "calm": 5
+                },
+                {
+                  "flag": "rmSea"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Manna in the wilderness",
+          "again": true,
+          "then": [
+            {
+              "if": "rmManna",
+              "then": [
+                {
+                  "narrate": "Nephi has already reminded them of this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "And ye also know that they were fed with manna in the wilderness.",
+                  "ref": "1 Nephi 17:28"
+                },
+                {
+                  "calm": 5
+                },
+                {
+                  "flag": "rmManna"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Water from the rock",
+          "again": true,
+          "then": [
+            {
+              "if": "rmRock",
+              "then": [
+                {
+                  "narrate": "Nephi has already reminded them of this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Yea, and ye also know that Moses, by his word according to the power of God which was in him, smote the rock, and there came forth water, that the children of Israel might quench their thirst.",
+                  "ref": "1 Nephi 17:29"
+                },
+                {
+                  "calm": 5
+                },
+                {
+                  "flag": "rmRock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "The fiery flying serpents",
+          "again": true,
+          "then": [
+            {
+              "if": "rmSerpents",
+              "then": [
+                {
+                  "narrate": "Nephi has already reminded them of this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "He sent fiery flying serpents among them; and after they were bitten he prepared a way that they might be healed; and the labor which they had to perform was to look; and because of the simpleness of the way, or the easiness of it, there were many who perished.",
+                  "ref": "1 Nephi 17:41"
+                },
+                {
+                  "calm": 5
+                },
+                {
+                  "flag": "rmSerpents"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "The still small voice",
+          "again": true,
+          "then": [
+            {
+              "if": "rmVoice",
+              "then": [
+                {
+                  "narrate": "Nephi has already reminded them of this."
+                }
+              ],
+              "else": [
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "Ye are swift to do iniquity but slow to remember the Lord your God. Ye have seen an angel, and he spake unto you; yea, ye have heard his voice from time to time;",
+                  "ref": "1 Nephi 17:45"
+                },
+                {
+                  "say": "nephi",
+                  "face": "calm",
+                  "text": "and he hath spoken unto you in a still small voice, but ye were past feeling, that ye could not feel his words; wherefore, he has spoken unto you like unto the voice of thunder, which did cause the earth to shake as if it were to divide asunder.",
+                  "ref": "1 Nephi 17:45"
+                },
+                {
+                  "calm": 5
+                },
+                {
+                  "flag": "rmVoice"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "\"Why is it, that ye can be so hard in your hearts?\"",
+          "then": [
+            {
+              "say": "nephi",
+              "face": "worried",
+              "text": "O, then, why is it, that ye can be so hard in your hearts?",
+              "ref": "1 Nephi 17:46"
+            },
+            {
+              "say": "nephi",
+              "face": "worried",
+              "text": "Behold, my soul is rent with anguish because of you, and my heart is pained; I fear lest ye shall be cast off forever. Behold, I am full of the Spirit of God, insomuch that my frame has no strength.",
+              "ref": "1 Nephi 17:47"
+            }
+          ]
+        }
+      ],
+      "prompt": "What will Nephi remind his brothers of?"
+    },
+    {
+      "narrate": "Nephi spoke much more: how the Lord led Israel by his word, gave them the promised land, and loves those who will have him to be their God.",
+      "ref": "See 1 Nephi 17:30-44"
+    },
+    {
+      "narrate": "And now it came to pass that when I had spoken these words they were angry with me, and were desirous to throw me into the depths of the sea;",
+      "ref": "1 Nephi 17:48",
+      "pos": "bottom"
+    },
+    {
+      "calm": -35
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          20,
+          9
+        ]
+      ]
+    },
+    {
+      "battle": "brothers_sea"
+    },
+    {
+      "pose": "stand",
+      "who": "laman"
+    },
+    {
+      "narrate": "and as they came forth to lay their hands upon me I spake unto them, saying:",
+      "ref": "1 Nephi 17:48",
+      "pos": "bottom"
+    },
+    {
+      "effect": "light"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "In the name of the Almighty God, I command you that ye touch me not, for I am filled with the power of God, even unto the consuming of my flesh;",
+      "ref": "1 Nephi 17:48"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "and whoso shall lay his hands upon me shall wither even as a dried reed; and he shall be as naught before the power of God, for God shall smite him.",
+      "ref": "1 Nephi 17:48"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "face": "laman",
+      "dir": "right"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, said unto them that they should murmur no more against their father; neither should they withhold their labor from me, for God had commanded me that I should build a ship.",
+      "ref": "1 Nephi 17:49",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "If God had commanded me to do all things I could do them. If he should command me that I should say unto this water, be thou earth, it should be earth; and if I should say it, it would be done.",
+      "ref": "1 Nephi 17:50"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "And now, if the Lord has such great power, and has wrought so many miracles among the children of men, how is it that he cannot instruct me, that I should build a ship?",
+      "ref": "1 Nephi 17:51"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, said many things unto my brethren, insomuch that they were confounded and could not contend against me; neither durst they lay their hands upon me nor touch me with their fingers, even for the space of many days. Now they durst not do this lest they should wither before me, so powerful was the Spirit of God; and thus it had wrought upon them.",
+      "ref": "1 Nephi 17:52",
+      "pos": "bottom"
+    },
+    {
+      "journal": "nephi-answers"
+    },
+    {
+      "journal": "touch-me-not"
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "narrate": "Many days later",
+      "pos": "center"
+    },
+    {
+      "narrate": "And it came to pass that the Lord said unto me: Stretch forth thine hand again unto thy brethren, and they shall not wither before thee, but I will shock them, saith the Lord, and this will I do, that they may know that I am the Lord their God.",
+      "ref": "1 Nephi 17:53",
+      "pos": "center"
+    },
+    {
+      "place": "laman",
+      "x": 19,
+      "y": 9,
+      "dir": "right"
+    },
+    {
+      "place": "lemuel",
+      "x": 19,
+      "y": 10,
+      "dir": "right"
+    },
+    {
+      "place": "player",
+      "x": 21,
+      "y": 9,
+      "dir": "left"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "narrate": "And it came to pass that I stretched forth my hand unto my brethren,",
+      "ref": "1 Nephi 17:54",
+      "pos": "bottom"
+    },
+    {
+      "effect": "shock",
+      "who": [
+        "laman",
+        "lemuel"
+      ]
+    },
+    {
+      "narrate": "and they did not wither before me; but the Lord did shake them, even according to the word which he had spoken.",
+      "ref": "1 Nephi 17:54",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "We know of a surety that the Lord is with thee, for we know that it is the power of the Lord that has shaken us.",
+      "ref": "1 Nephi 17:55"
+    },
+    {
+      "pose": "kneel",
+      "who": "laman"
+    },
+    {
+      "pose": "kneel",
+      "who": "lemuel"
+    },
+    {
+      "narrate": "And they fell down before me, and were about to worship me, but I would not suffer them, saying:",
+      "ref": "1 Nephi 17:55",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "I am thy brother, yea, even thy younger brother; wherefore, worship the Lord thy God, and honor thy father and thy mother, that thy days may be long in the land which the Lord thy God shall give thee.",
+      "ref": "1 Nephi 17:55"
+    },
+    {
+      "pose": "stand",
+      "who": "laman"
+    },
+    {
+      "pose": "stand",
+      "who": "lemuel"
+    },
+    {
+      "calm": 100
+    },
+    {
+      "flag": "shocked"
+    },
+    {
+      "journal": "lord-shocks"
+    },
+    {
+      "objective": "Your brothers will labor with you now. Next: build the ship (part 15)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 14",
+      "text": "The Lord shook Laman and Lemuel, that they might know he is the Lord their God.\nThank you for playing!\nNext: build the ship."
+    }
+  ],
+  "laman_shocked": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "The Lord is with you, Nephi. We felt it. We will work."
+    }
   ]
 }

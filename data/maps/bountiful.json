@@ -85,8 +85,12 @@
    "dir": "right",
    "talk": [
     {
+     "if": "shocked",
+     "script": "laman_shocked"
+    },
+    {
      "if": "mocked",
-     "script": "laman_mock"
+     "script": "answer_brothers"
     },
     {
      "script": "laman_bountiful"
@@ -100,6 +104,14 @@
    "y": 12,
    "dir": "up",
    "talk": [
+    {
+     "if": "shocked",
+     "script": "laman_shocked"
+    },
+    {
+     "if": "mocked",
+     "script": "answer_brothers"
+    },
     {
      "script": "lemuel_shazer"
     }

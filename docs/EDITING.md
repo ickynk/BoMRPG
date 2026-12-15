@@ -60,6 +60,7 @@ A script is a list of steps that run in order:
 | `{ "pose": "lying", "who": "lehi", "x": 11, "y": 2 }` | `stand`, `kneel`, or `lying` (on a bed) |
 | `{ "effect": "pillar", "x": 10, "y": 2 }` / `{ "effect": "pillarEnd" }` | Pillar of fire |
 | `{ "effect": "tremble", "who": "lehi", "ms": 1500 }` / `{ "effect": "shake" }` | Shakes a character / the screen |
+| `{ "effect": "shock", "who": ["laman", "lemuel"] }` | A flash of light and shaking on those people (1 Nephi 17:54) |
 | `{ "vision": "start" }` ... `"end"` | Lehi's vision steps (see `src/scenes/VisionScene.js`) |
 | `{ "save": true }` | Saves the game |
 | `{ "if": "flagA", "unless": "flagB", "then": [...], "else": [...] }` | Does different steps depending on flags |

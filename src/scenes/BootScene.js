@@ -1,7 +1,7 @@
 // Loads every data file and image, builds walk animations, then opens the title screen.
 import { Audio } from '../systems/Audio.js';
 
-export const DATA_VERSION = '2026-12-15g';
+export const DATA_VERSION = '2026-12-15h';
 
 export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
 

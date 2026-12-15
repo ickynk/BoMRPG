@@ -126,6 +126,12 @@ Choose **Continue** on the title screen to pick up where you left off.
     and two stones (the big rock by the shore). Work them at the forge on the shore: bellows,
     fire and tools (17:11-16). Laman and Lemuel mock him: "Our brother is a fool" (17:17-22).
 
+**Part 14: "Touch me not" (1 Nephi 17:23-55)**
+31. Talk to Laman. Choose what Nephi reminds his brothers of: the Red Sea, manna, water from the
+    rock, the serpents, the still small voice (17:23-47). They grow angry and try to throw him
+    into the sea: hold on in an endure battle, then "touch me not" (17:48-52). Many days later
+    the Lord shakes them, and Nephi tells them to worship the Lord (17:53-55).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

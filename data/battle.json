@@ -51,7 +51,8 @@
     "servants3": ["servant", "servant", "servant"],
     "laban_flee": ["laban_foe"],
     "laman_servants": ["servant", "servant"],
-    "brothers_rod": ["laman_foe", "lemuel_foe"]
+    "brothers_rod": ["laman_foe", "lemuel_foe"],
+    "brothers_sea": ["laman_foe", "lemuel_foe"]
   },
   "murmur": {
     "_help": "Laman and Lemuel's Murmur meter (0-100). Above refuseAbove they may refuse to act. Played seriously, with lines based on 1 Nephi 2:11-13.",
@@ -68,6 +69,19 @@
     }
   },
   "endure": {
+    "brothers_sea": {
+      "party": ["nephi"],
+      "skills": { "nephi": ["shield", "plead", "pray"] },
+      "turns": 5,
+      "telegraph": 0.3,
+      "bigPower": 1.8,
+      "angerPerTurn": 0.06,
+      "maxAnger": 1.6,
+      "intro": "Laman and Lemuel lay hold of Nephi to throw him into the sea!",
+      "tip": "Nephi will not strike his brothers. Defend, Shield and Pray to hold on.",
+      "noAttack": "Nephi will not strike his brothers.",
+      "done": "Nephi holds on.\nThen the power of God fills him..."
+    },
     "laman_servants": {
       "party": ["laman"],
       "skills": { "laman": ["dodge"] },

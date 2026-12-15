@@ -779,6 +779,17 @@ export class WorldScene extends Phaser.Scene {
       await this.labanDeath(c);
     } else if (c.effect === 'shake') {
       this.cameras.main.shake(c.ms || 400, 0.004);
+    } else if (c.effect === 'shock') {
+      // 1 Nephi 17:54: the Lord shakes the brothers. A flash of light and shaking, no harm shown.
+      // { effect: "shock", who: ["laman", "lemuel"] }
+      this.cameras.main.flash(500, 255, 248, 225);
+      this.cameras.main.shake(1100, 0.008);
+      Audio.sfx('pillar');
+      const glows = (c.who || []).map((id) => this.actors[id]).filter(Boolean).map((a) =>
+        this.add.image(a.x, a.y - 20, 'glow').setScale(1.1).setTint(0xfff6d8).setAlpha(0.9)
+          .setBlendMode(Phaser.BlendModes.ADD).setDepth(5000));
+      this.tweens.add({ targets: glows, alpha: 0, duration: 1400, onComplete: () => glows.forEach((g) => g.destroy()) });
+      await Promise.all((c.who || []).map((id) => this.effect({ effect: 'tremble', who: id, ms: 1200 })));
     }
   }
 
