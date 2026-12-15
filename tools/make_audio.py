@@ -117,6 +117,7 @@ SFX = {
     "pillar":     lambda: mix(2.5, [(0, tone(0, 2.4, "noise", 0.6, 1.2, 0.12)), (0, tone(98, 2.4, "sine", 0.6, 1.2, 0.35)), (0.2, tone(147, 2.2, "sine", 0.6, 1.2, 0.25))]),
     "whisper":    lambda: mix(1.2, [(0, tone(0, 1.1, "noise", 0.3, 0.7, 0.18)), (0, sweep(140, 90, 1.1, 0.25))]),
     "dart":       lambda: mix(0.35, [(0, sweep(1400, 500, 0.3, 0.2, "square")), (0, tone(0, 0.3, "noise", 0.01, 0.25, 0.12))]),
+    "impact":     lambda: mix(0.9, [(0, tone(0, 0.25, "noise", 0.002, 0.2, 0.45)), (0, sweep(110, 40, 0.8, 0.6))]),
     "vision":     lambda: mix(3.0, [(i * 0.25, tone(f, 2.5, "sine", 0.5, 1.5, 0.15)) for i, f in enumerate([523, 659, 784, 1047, 1319])]),
 }
 

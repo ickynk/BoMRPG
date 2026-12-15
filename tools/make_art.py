@@ -501,6 +501,18 @@ def pillar(rng):
     return im
 
 
+def stone_step(rng, blood=False):
+    im = cobble(rng)
+    d = ImageDraw.Draw(im)
+    d.rectangle([2, 6, 29, 25], fill=(172, 164, 150), outline=OUT)
+    d.line([(3, 7), (28, 7)], fill=(205, 198, 186))
+    d.line([(3, 24), (28, 24)], fill=(130, 124, 114))
+    if blood:
+        d.polygon([(14, 7), (18, 7), (19, 16), (17, 25), (15, 31), (13, 25), (13, 15)], fill=(110, 12, 14))
+        d.line([(15, 8), (15, 22)], fill=(150, 25, 25))
+    return im
+
+
 TILES = [
     # index: (name, drawer)  -- keep this order; data/tiles.json uses these numbers
     ("void", void),                      # 0
@@ -556,6 +568,8 @@ TILES = [
     ("field", field),                    # 50
     ("marble", marble),                  # 51
     ("pillar", pillar),                  # 52
+    ("step", stone_step),                # 53
+    ("step_blood", lambda r: stone_step(r, True)),  # 54
 ]
 
 
@@ -589,6 +603,7 @@ TOWNSFOLK = {
     "elder": {ROBE: (230, 224, 208), HAIR: (216, 216, 216), BELT: (140, 106, 70)},
     "guard": {ROBE: (90, 90, 100), HAIR: (30, 25, 25), BELT: (150, 60, 50)},
     "servant": {ROBE: (120, 40, 40), HAIR: (30, 25, 25), BELT: (60, 50, 45)},
+    "nephi_laban": {ROBE: (100, 45, 120), BELT: (210, 180, 70)},
 }
 
 

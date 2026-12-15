@@ -157,7 +157,7 @@
     {
       "say": "sariah",
       "face": "calm",
-      "text": "Let him rest, Nephi. Take the water jar to the well in the street, and bring us water."
+      "text": "Let him rest, Nephi. Take the water jar to the well in the town square, and bring us water."
     },
     {
       "flag": "errand"
@@ -166,7 +166,7 @@
       "flag": "introDone"
     },
     {
-      "objective": "Bring water from the well in the city street. (Leave the house by the door at the bottom, then follow the road west.)"
+      "objective": "Bring water from the well in the town square of Jerusalem. (Leave the house by the door at the bottom, follow the road west through the city's east gate, then head to the middle of the city.)"
     },
     {
       "tip": "Arrow keys or WASD to walk. Enter or Space to talk. J opens the Scripture journal. Esc opens the menu."
@@ -358,7 +358,7 @@
           "flag": "gotWater"
         },
         {
-          "objective": "Bring the water home to your mother (east along the road, out of the city)."
+          "objective": "Bring the water home to your mother (out the east gate and along the road)."
         },
         {
           "save": true
@@ -537,7 +537,7 @@
       "flag": "visionDone"
     },
     {
-      "objective": "Your father has gone out into the street to speak to the people."
+      "objective": "Your father has gone into the city to speak to the people. Find him in the town square."
     },
     {
       "save": true
@@ -1887,15 +1887,10 @@
       "tip": "Nephi learned Be Faithful. In battle it raises the whole family's Spirit and calms Laman and Lemuel."
     },
     {
-      "objective": "Coming next: by night, Nephi goes into the city alone, led by the Spirit (1 Nephi 4:5-6)."
+      "objective": "Lead your brothers out of the cave, up to the walls of Jerusalem."
     },
     {
       "save": true
-    },
-    {
-      "endSlice": true,
-      "title": "End of part 5",
-      "text": "Thank you for playing!\nNext time: Nephi creeps into Jerusalem by night, led by the Spirit (1 Nephi 4:5-6)."
     }
   ],
   "laman_after_angel": [
@@ -2118,6 +2113,701 @@
   "well_city": [
     {
       "narrate": "The town square's well. The water is cool and clear."
+    }
+  ],
+  "night_falls": [
+    {
+      "narrate": "And it was by night; and I caused that they should hide themselves without the walls. And after they had hid themselves, I, Nephi, crept into the city and went forth towards the house of Laban.",
+      "ref": "1 Nephi 4:5",
+      "pos": "bottom"
+    },
+    {
+      "flag": "nightCity"
+    },
+    {
+      "journal": "by-night"
+    },
+    {
+      "objective": "Creep into the city by night. Go towards the house of Laban, in the north-west of the city."
+    },
+    {
+      "save": true
+    }
+  ],
+  "sam_night": [
+    {
+      "say": "sam",
+      "face": "worried",
+      "text": "We will wait here, hidden by the wall. Go with the Lord, Nephi."
+    }
+  ],
+  "laman_night": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Alone, at night, into Laban's city? Go then. We will not follow."
+    }
+  ],
+  "lemuel_night": [
+    {
+      "say": "lemuel",
+      "face": "worried",
+      "text": "If the servants find you, do not lead them back here."
+    }
+  ],
+  "led_by_spirit": [
+    {
+      "narrate": "And I was led by the Spirit, not knowing beforehand the things which I should do.",
+      "ref": "1 Nephi 4:6",
+      "pos": "bottom"
+    },
+    {
+      "flag": "ledBySpirit"
+    },
+    {
+      "tip": "A soft light shows the way. Watchmen walk the streets with lanterns: stay out of the lantern light. Wait for a watchman to turn, then go."
+    }
+  ],
+  "watch_seen": [
+    {
+      "sfx": "encounter"
+    },
+    {
+      "say": "Watchman",
+      "text": "Who goes there? Show yourself!"
+    },
+    {
+      "narrate": "Nephi slips back into the shadows by the gate before the watchman can see who he is."
+    },
+    {
+      "fade": "out",
+      "ms": 400
+    },
+    {
+      "place": "player",
+      "x": 29,
+      "y": 39,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 400
+    }
+  ],
+  "laban_drunk": [
+    {
+      "narrate": "Nevertheless I went forth, and as I came near unto the house of Laban I beheld a man, and he had fallen to the earth before me, for he was drunken with wine.",
+      "ref": "1 Nephi 4:7",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And when I came to him I found that it was Laban.",
+      "ref": "1 Nephi 4:8",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I beheld his sword, and I drew it forth from the sheath thereof; and the hilt thereof was of pure gold, and the workmanship thereof was exceedingly fine, and I saw that the blade thereof was of the most precious steel.",
+      "ref": "1 Nephi 4:9",
+      "pos": "bottom"
+    },
+    {
+      "sfx": "dart"
+    },
+    {
+      "narrate": "And it came to pass that I was constrained by the Spirit that I should kill Laban; but I said in my heart: Never at any time have I shed the blood of man. And I shrunk and would that I might not slay him.",
+      "ref": "1 Nephi 4:10",
+      "pos": "bottom"
+    },
+    {
+      "say": "The Spirit",
+      "text": "Behold the Lord hath delivered him into thy hands.",
+      "ref": "1 Nephi 4:11"
+    },
+    {
+      "narrate": "Yea, and I also knew that he had sought to take away mine own life; yea, and he would not hearken unto the commandments of the Lord; and he also had taken away our property.",
+      "ref": "1 Nephi 4:11",
+      "pos": "bottom"
+    },
+    {
+      "say": "The Spirit",
+      "text": "Slay him, for the Lord hath delivered him into thy hands;",
+      "ref": "1 Nephi 4:12"
+    },
+    {
+      "say": "The Spirit",
+      "text": "Behold the Lord slayeth the wicked to bring forth his righteous purposes. It is better that one man should perish than that a nation should dwindle and perish in unbelief.",
+      "ref": "1 Nephi 4:13"
+    },
+    {
+      "narrate": "And now, when I, Nephi, had heard these words, I remembered the words of the Lord which he spake unto me in the wilderness, saying that: Inasmuch as thy seed shall keep my commandments, they shall prosper in the land of promise.",
+      "ref": "1 Nephi 4:14",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Yea, and I also thought that they could not keep the commandments of the Lord according to the law of Moses, save they should have the law.",
+      "ref": "1 Nephi 4:15",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I also knew that the law was engraven upon the plates of brass.",
+      "ref": "1 Nephi 4:16",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And again, I knew that the Lord had delivered Laban into my hands for this cause—that I might obtain the records according to his commandments.",
+      "ref": "1 Nephi 4:17",
+      "pos": "bottom"
+    },
+    {
+      "place": "player",
+      "x": 16,
+      "y": 9,
+      "dir": "left"
+    },
+    {
+      "effect": "labanDeath",
+      "who": "laban",
+      "step": [
+        14,
+        10
+      ],
+      "bloodTile": "%"
+    },
+    {
+      "narrate": "Therefore I did obey the voice of the Spirit.",
+      "ref": "1 Nephi 4:18 (the full verse is in the journal)",
+      "pos": "bottom"
+    },
+    {
+      "flag": "labanDead"
+    },
+    {
+      "journal": "led-by-the-spirit"
+    },
+    {
+      "narrate": "Nephi put on Laban's garments, every whit, and girded on his armor. (See 1 Nephi 4:19)",
+      "pos": "bottom"
+    },
+    {
+      "flag": "disguised"
+    },
+    {
+      "refreshPlayer": true
+    },
+    {
+      "objective": "Wearing Laban's garments, go to the house of Laban and its treasury."
+    },
+    {
+      "tip": "Now that you wear Laban's garments, the watchmen will take you for Laban."
+    },
+    {
+      "save": true
+    }
+  ],
+  "zoram_meets": [
+    {
+      "walk": "player",
+      "path": [
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "narrate": "And after I had done this, I went forth unto the treasury of Laban. And as I went forth towards the treasury of Laban, behold, I saw the servant of Laban who had the keys of the treasury. And I commanded him in the voice of Laban, that he should go with me into the treasury.",
+      "ref": "1 Nephi 4:20",
+      "pos": "bottom"
+    },
+    {
+      "walk": "zoram",
+      "path": [
+        [
+          11,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ]
+      ]
+    },
+    {
+      "face": "player",
+      "dir": "up"
+    },
+    {
+      "narrate": "And he supposed me to be his master, Laban, for he beheld the garments and also the sword girded about my loins.",
+      "ref": "1 Nephi 4:21",
+      "pos": "bottom"
+    },
+    {
+      "say": "zoram",
+      "face": "calm",
+      "text": "My lord, you are out late among the elders of the Jews. Shall I open the treasury?"
+    },
+    {
+      "narrate": "And he spake unto me concerning the elders of the Jews, he knowing that his master, Laban, had been out by night among them.",
+      "ref": "1 Nephi 4:22",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I spake unto him as if it had been Laban.",
+      "ref": "1 Nephi 4:23",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I also spake unto him that I should carry the engravings, which were upon the plates of brass, to my elder brethren, who were without the walls.",
+      "ref": "1 Nephi 4:24",
+      "pos": "bottom"
+    },
+    {
+      "sfx": "chest"
+    },
+    {
+      "narrate": "Nephi takes the plates of brass from the treasury of Laban."
+    },
+    {
+      "narrate": "And I also bade him that he should follow me.",
+      "ref": "1 Nephi 4:25",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And he, supposing that I spake of the brethren of the church, and that I was truly that Laban whom I had slain, wherefore he did follow me.",
+      "ref": "1 Nephi 4:26",
+      "pos": "bottom"
+    },
+    {
+      "flag": "metZoram"
+    },
+    {
+      "journal": "zoram"
+    },
+    {
+      "narrate": "And he spake unto me many times concerning the elders of the Jews, as I went forth unto my brethren, who were without the walls.",
+      "ref": "1 Nephi 4:27",
+      "pos": "bottom"
+    },
+    {
+      "fade": "out",
+      "ms": 600
+    },
+    {
+      "goto": "jerusalem_outside",
+      "x": 15,
+      "y": 5,
+      "dir": "down"
+    },
+    {
+      "fade": "in",
+      "ms": 600
+    }
+  ],
+  "zoram_oath": [
+    {
+      "show": "zoram",
+      "char": "zoram",
+      "x": 16,
+      "y": 4,
+      "dir": "down"
+    },
+    {
+      "face": "laman",
+      "dir": "up"
+    },
+    {
+      "face": "lemuel",
+      "dir": "up"
+    },
+    {
+      "face": "sam",
+      "dir": "up"
+    },
+    {
+      "effect": "tremble",
+      "who": "laman",
+      "ms": 600
+    },
+    {
+      "narrate": "And it came to pass that when Laman saw me he was exceedingly frightened, and also Lemuel and Sam. And they fled from before my presence; for they supposed it was Laban, and that he had slain me and had sought to take away their lives also.",
+      "ref": "1 Nephi 4:28",
+      "pos": "bottom"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          19,
+          8
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          26,
+          9
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          20,
+          5
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          24,
+          10
+        ]
+      ]
+    },
+    {
+      "walk": "sam",
+      "path": [
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          11
+        ]
+      ]
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "Laman! Lemuel! Sam! It is I, Nephi!"
+    },
+    {
+      "narrate": "And it came to pass that I called after them, and they did hear me; wherefore they did cease to flee from my presence.",
+      "ref": "1 Nephi 4:29",
+      "pos": "bottom"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          22,
+          9
+        ],
+        [
+          19,
+          7
+        ],
+        [
+          18,
+          6
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          20,
+          8
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    },
+    {
+      "walk": "sam",
+      "path": [
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          6
+        ]
+      ]
+    },
+    {
+      "narrate": "And it came to pass that when the servant of Laban beheld my brethren he began to tremble, and was about to flee from before me and return to the city of Jerusalem.",
+      "ref": "1 Nephi 4:30",
+      "pos": "bottom"
+    },
+    {
+      "effect": "tremble",
+      "who": "zoram",
+      "ms": 900
+    },
+    {
+      "walk": "zoram",
+      "path": [
+        [
+          16,
+          3
+        ]
+      ]
+    },
+    {
+      "narrate": "And now I, Nephi, being a man large in stature, and also having received much strength of the Lord, therefore I did seize upon the servant of Laban, and held him, that he should not flee.",
+      "ref": "1 Nephi 4:31",
+      "pos": "bottom"
+    },
+    {
+      "walk": "player",
+      "path": [
+        [
+          15,
+          4
+        ]
+      ]
+    },
+    {
+      "face": "player",
+      "dir": "right"
+    },
+    {
+      "place": "zoram",
+      "x": 16,
+      "y": 4,
+      "dir": "left"
+    },
+    {
+      "narrate": "And it came to pass that I spake with him, that if he would hearken unto my words, as the Lord liveth, and as I live, even so that if he would hearken unto our words, we would spare his life.",
+      "ref": "1 Nephi 4:32",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I spake unto him, even with an oath, that he need not fear; that he should be a free man like unto us if he would go down in the wilderness with us.",
+      "ref": "1 Nephi 4:33",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Surely the Lord hath commanded us to do this thing; and shall we not be diligent in keeping the commandments of the Lord? Therefore, if thou wilt go down into the wilderness to my father thou shalt have place with us.",
+      "ref": "1 Nephi 4:34"
+    },
+    {
+      "narrate": "And it came to pass that Zoram did take courage at the words which I spake. Now Zoram was the name of the servant; and he promised that he would go down into the wilderness unto our father. Yea, and he also made an oath unto us that he would tarry with us from that time forth.",
+      "ref": "1 Nephi 4:35",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Now we were desirous that he should tarry with us for this cause, that the Jews might not know concerning our flight into the wilderness, lest they should pursue us and destroy us.",
+      "ref": "1 Nephi 4:36",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that when Zoram had made an oath unto us, our fears did cease concerning him.",
+      "ref": "1 Nephi 4:37",
+      "pos": "bottom"
+    },
+    {
+      "journal": "zorams-oath"
+    },
+    {
+      "narrate": "And it came to pass that we took the plates of brass and the servant of Laban, and departed into the wilderness, and journeyed unto the tent of our father.",
+      "ref": "1 Nephi 4:38",
+      "pos": "bottom"
+    },
+    {
+      "flag": "gotPlates"
+    },
+    {
+      "unflag": "disguised"
+    },
+    {
+      "unflag": "nightCity"
+    },
+    {
+      "refreshPlayer": true
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "goto": "valley_camp",
+      "x": 11,
+      "y": 12,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    }
+  ],
+  "tent_return": [
+    {
+      "show": "zoram",
+      "char": "zoram",
+      "x": 12,
+      "y": 13,
+      "dir": "up"
+    },
+    {
+      "narrate": "And it came to pass that after we had come down into the wilderness unto our father, behold, he was filled with joy, and also my mother, Sariah, was exceedingly glad, for she truly had mourned because of us.",
+      "ref": "1 Nephi 5:1",
+      "pos": "bottom"
+    },
+    {
+      "walk": "sariah",
+      "path": [
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ]
+      ]
+    },
+    {
+      "say": "sariah",
+      "face": "happy",
+      "text": "My sons! My sons are alive!"
+    },
+    {
+      "narrate": "For she had supposed that we had perished in the wilderness; and she also had complained against my father, telling him that he was a visionary man; saying: Behold thou hast led us forth from the land of our inheritance, and my sons are no more, and we perish in the wilderness.",
+      "ref": "1 Nephi 5:2",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And after this manner of language had my mother complained against my father.",
+      "ref": "1 Nephi 5:3",
+      "pos": "bottom"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "I know that I am a visionary man; for if I had not seen the things of God in a vision I should not have known the goodness of God, but had tarried at Jerusalem, and had perished with my brethren.",
+      "ref": "1 Nephi 5:4"
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "But behold, I have obtained a land of promise, in the which things I do rejoice; yea, and I know that the Lord will deliver my sons out of the hands of Laban, and bring them down again unto us in the wilderness.",
+      "ref": "1 Nephi 5:5"
+    },
+    {
+      "narrate": "And after this manner of language did my father, Lehi, comfort my mother, Sariah, concerning us, while we journeyed in the wilderness up to the land of Jerusalem, to obtain the record of the Jews.",
+      "ref": "1 Nephi 5:6",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And when we had returned to the tent of my father, behold their joy was full, and my mother was comforted.",
+      "ref": "1 Nephi 5:7",
+      "pos": "bottom"
+    },
+    {
+      "say": "sariah",
+      "face": "happy",
+      "text": "Now I know of a surety that the Lord hath commanded my husband to flee into the wilderness; yea, and I also know of a surety that the Lord hath protected my sons, and delivered them out of the hands of Laban, and given them power whereby they could accomplish the thing which the Lord hath commanded them.",
+      "ref": "1 Nephi 5:8"
+    },
+    {
+      "journal": "sariah-comforted"
+    },
+    {
+      "narrate": "And it came to pass that they did rejoice exceedingly, and did offer sacrifice and burnt offerings unto the Lord; and they gave thanks unto the God of Israel.",
+      "ref": "1 Nephi 5:9",
+      "pos": "bottom"
+    },
+    {
+      "effect": "light",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "narrate": "And after they had given thanks unto the God of Israel, my father, Lehi, took the records which were engraven upon the plates of brass, and he did search them from the beginning.",
+      "ref": "1 Nephi 5:10",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Lehi found in the plates the five books of Moses, a record of the Jews down to King Zedekiah, the words of the holy prophets and of Jeremiah, and a genealogy of his fathers. Lehi was a descendant of Joseph, who was sold into Egypt; and Laban also was a descendant of Joseph. (See 1 Nephi 5:11-16)",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And now when my father saw all these things, he was filled with the Spirit, and began to prophesy concerning his seed—",
+      "ref": "1 Nephi 5:17",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "That these plates of brass should go forth unto all nations, kindreds, tongues, and people who were of his seed.",
+      "ref": "1 Nephi 5:18",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Wherefore, he said that these plates of brass should never perish; neither should they be dimmed any more by time. And he prophesied many things concerning his seed.",
+      "ref": "1 Nephi 5:19",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that thus far I and my father had kept the commandments wherewith the Lord had commanded us.",
+      "ref": "1 Nephi 5:20",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And we had obtained the records which the Lord had commanded us, and searched them and found that they were desirable; yea, even of great worth unto us, insomuch that we could preserve the commandments of the Lord unto our children.",
+      "ref": "1 Nephi 5:21",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Wherefore, it was wisdom in the Lord that we should carry them with us, as we journeyed in the wilderness towards the land of promise.",
+      "ref": "1 Nephi 5:22",
+      "pos": "bottom"
+    },
+    {
+      "journal": "plates-searched"
+    },
+    {
+      "flag": "chapterOneDone"
+    },
+    {
+      "heal": true
+    },
+    {
+      "objective": "Chapter 1 is complete. Coming next: the brothers go back to Jerusalem for Ishmael's family (1 Nephi 7)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of Chapter 1",
+      "text": "Nephi and his brothers brought the plates of brass to their father.\nThank you for playing!\nNext: the journey continues toward the land of promise."
+    }
+  ],
+  "zoram_camp": [
+    {
+      "say": "zoram",
+      "face": "calm",
+      "text": "I made an oath, and I will keep it. I am a free man now, with a place among you."
+    }
+  ],
+  "laban_step": [
+    {
+      "narrate": "The stone step near the house of Laban."
     }
   ]
 }

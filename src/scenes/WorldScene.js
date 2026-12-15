@@ -68,6 +68,7 @@ export class WorldScene extends Phaser.Scene {
     this.actors = { player: this.player };
     this.stopEffects();
     this.clearChase();
+    this.clearWatch();
 
     // Tiles that change once a flag is set (for example the altar after it is built).
     const rows = m.rows.map((r) => r);
@@ -103,8 +104,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     // Who you control: Nephi, or Laman during his turn at Laban's house (1 Nephi 3:11-14).
-    const as = State.has('playingLaman') ? 'laman' : 'nephi';
-    if (this.player.charId !== as) { this.player.charId = as; this.player.setTexture('walk-' + as, 1); }
+    this.refreshPlayerChar();
     this.placePlayer(tx, ty, dir);
     this.player.setVisible(!opts.hidePlayer);
     if (opts.hidePlayer) {
@@ -119,13 +119,134 @@ export class WorldScene extends Phaser.Scene {
     if (!this.musicOverride) Audio.playMusic(m.music || 'none');
     this.walked = 0;
     this.nextEncounter = this.rollEncounter();
-    if (this.ui && this.ui.setTint) this.ui.setTint(m.tint || 'none');
+    // "tints" picks a tint by flags (first match), e.g. night when Nephi comes back by night.
+    const t = (m.tints || []).find((e) => State.check(e));
+    if (this.ui && this.ui.setTint) this.ui.setTint(t ? t.tint : (m.tint || 'none'));
     this.setupChase();
+    this.setupWatch();
     // A script that runs when you arrive (only if its conditions match).
     // It waits until any script that is running now (like the door fade) has finished.
     const enter = (m.onEnter || []).find((e) => State.check(e));
     this.pendingEnter = enter ? enter.script : null;
     if (enter && !this.busy) this.time.delayedCall(50, () => this.flushEnter());
+  }
+
+  // Who you control: Nephi, Laman during his turn at Laban's house (1 Nephi 3:11-14),
+  // or Nephi wearing Laban's garments (1 Nephi 4:19).
+  refreshPlayerChar() {
+    const as = State.has('playingLaman') ? 'laman' : State.has('disguised') ? 'nephi_laban' : 'nephi';
+    const p = this.player;
+    if (p.charId !== as) { p.charId = as; p.setTexture('walk-' + as, DIRS.indexOf(p.dir || 'down') * 3 + 1); }
+  }
+
+  // ---------- watchmen and the Spirit's path (1 Nephi 4:5-6) ----------
+  // Map "watch": { if/unless, script, watchers: [{ x, y, dirs: ["left","right"], every: ms, range }],
+  //                path: { to: [x, y] } }  (path = the soft light that leads Nephi)
+  setupWatch() {
+    const list = [].concat(this.mapData.watch || []);
+    const w = list.find((e) => State.check(e));
+    if (!w) return;
+    this.watch = { def: w, men: [], cone: this.add.graphics().setDepth(3), dots: this.add.graphics().setDepth(4).setBlendMode(Phaser.BlendModes.ADD), pathAt: 0 };
+    for (const d of w.watchers || []) {
+      const a = this.makeActor('watch' + this.watch.men.length, d.char || 'watchman', d.x, d.y, d.dirs[0]);
+      a.def = { talk: [{ script: w.talkScript || w.script }] };
+      a.watch = { dirs: d.dirs, i: 0, every: d.every || 2600, range: d.range || 4, next: this.time.now + (d.every || 2600) };
+      a.setTint(0xd8d0ff);
+      const lamp = this.add.image(0, 0, 'glow').setScale(0.35).setTint(0xffc060).setAlpha(0.8).setBlendMode(Phaser.BlendModes.ADD);
+      a.lamp = lamp;
+      this.mapObjects.push(lamp);
+      this.watch.men.push(a);
+    }
+  }
+
+  clearWatch() {
+    if (this.watch) { this.watch.cone.destroy(); this.watch.dots.destroy(); }
+    this.watch = null;
+  }
+
+  // The tiles a watchman's lantern lights up: a widening beam in the way he faces, stopped by walls.
+  coneTiles(a) {
+    const [vx, vy] = DIR_VEC[a.dir];
+    const ax = Math.floor(a.x / TILE), ay = Math.floor((a.y - 4) / TILE);
+    const out = [];
+    const w = this.rows[0].length, h = this.rows.length;
+    const solid = (x, y) => x < 0 || y < 0 || x >= w || y >= h || !!(this.legend[this.rows[y][x]] || {}).solid;
+    for (const side of [0, -1, 1]) {
+      for (let d = 1; d <= a.watch.range; d++) {
+        if (side && d < 2) continue;
+        const x = ax + vx * d + (vy ? side : 0), y = ay + vy * d + (vx ? side : 0);
+        if (solid(x, y)) break;
+        out.push([x, y]);
+      }
+    }
+    return out;
+  }
+
+  async updateWatch(time) {
+    const W = this.watch;
+    if (!W) return;
+    const p = this.player;
+    const ptx = Math.floor(p.x / TILE), pty = Math.floor((p.y - 6) / TILE);
+    W.cone.clear();
+    let seen = false;
+    for (const a of W.men) {
+      if (!a.visible) continue;
+      if (time >= a.watch.next && !this.busy) {
+        a.watch.i = (a.watch.i + 1) % a.watch.dirs.length;
+        a.watch.next = time + a.watch.every;
+        this.face(a, a.watch.dirs[a.watch.i]);
+      }
+      const [vx, vy] = DIR_VEC[a.dir];
+      a.lamp.setPosition(a.x + vx * 12, a.y - 18 + vy * 6).setDepth(a.y + 1);
+      const tiles = this.coneTiles(a);
+      W.cone.fillStyle(0xffc860, 0.24);
+      for (const [x, y] of tiles) {
+        W.cone.fillRect(x * TILE + 2, y * TILE + 2, TILE - 4, TILE - 4);
+        if (x === ptx && y === pty) seen = true;
+      }
+      // Warn when he is about to turn.
+      a.lamp.setAlpha(a.watch.next - time < 600 ? 0.4 + 0.4 * Math.abs(Math.sin(time / 60)) : 0.8);
+    }
+    // The soft light that leads the way.
+    const to = W.def.path && W.def.path.to;
+    if (to && time - W.pathAt > 400) {
+      W.pathAt = time;
+      W.path = this.tilePath([ptx, pty], to).slice(0, 12);
+    }
+    W.dots.clear();
+    (W.path || []).forEach(([x, y], i) => {
+      const a = (0.55 - i * 0.04) * (0.7 + 0.3 * Math.sin(time / 250 - i * 0.6));
+      W.dots.fillStyle(0xfff4c8, Math.max(0.1, a * 0.5));
+      W.dots.fillCircle(x * TILE + TILE / 2, y * TILE + TILE / 2, 7);
+      W.dots.fillStyle(0xffffff, Math.max(0.15, a + 0.2));
+      W.dots.fillCircle(x * TILE + TILE / 2, y * TILE + TILE / 2, 3);
+    });
+    if (seen && !this.busy) {
+      this.player.setVelocity(0, 0);
+      await this.runScript(W.def.script);
+    }
+  }
+
+  // Shortest walkable path of tiles from a to b (without a), or [] if none.
+  tilePath(a, b) {
+    const w = this.rows[0].length, h = this.rows.length;
+    const solid = (x, y) => x < 0 || y < 0 || x >= w || y >= h || !!(this.legend[this.rows[y][x]] || {}).solid;
+    const key = (x, y) => y * w + x;
+    const prev = new Map([[key(a[0], a[1]), null]]);
+    const q = [a];
+    while (q.length) {
+      const [x, y] = q.shift();
+      if (x === b[0] && y === b[1]) break;
+      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+        if (prev.has(key(nx, ny)) || (solid(nx, ny) && !(nx === b[0] && ny === b[1]))) continue;
+        prev.set(key(nx, ny), [x, y]);
+        q.push([nx, ny]);
+      }
+    }
+    if (!prev.has(key(b[0], b[1]))) return [];
+    const out = [];
+    for (let c = b; c && !(c[0] === a[0] && c[1] === a[1]); c = prev.get(key(c[0], c[1]))) out.unshift(c);
+    return out;
   }
 
   flushEnter() {
@@ -373,6 +494,12 @@ export class WorldScene extends Phaser.Scene {
     if (pose === 'kneel') {
       this.face(a, a.dir);
       a.setScale(1, 0.8);
+    } else if (pose === 'fallen') {
+      // Fallen to the earth (Laban, 1 Nephi 4:7): lying on his side across the tile.
+      this.face(a, 'left');
+      a.setAngle(-90);
+      a.setPosition(tx * TILE + TILE / 2 + 10, ty * TILE + TILE / 2 + 12);
+      a.body.enable = false;
     } else if (pose === 'lying') {
       // Lying on the bed: drawn over the 2-tile bed, head on the pillow.
       this.face(a, 'down');
@@ -517,6 +644,8 @@ export class WorldScene extends Phaser.Scene {
       this.setTile(c.x, c.y, c.tile);
     } else if (c.run) {
       await this.runScript(c.run);
+    } else if (c.refreshPlayer) {
+      this.refreshPlayerChar();
     } else if (c.tint) {
       ui.setTint(c.tint);
     } else if (c.heal) {
@@ -590,9 +719,73 @@ export class WorldScene extends Phaser.Scene {
       if (!a) return;
       const x0 = a.x;
       await new Promise((r) => this.tweens.add({ targets: a, x: x0 + 1, duration: 50, yoyo: true, repeat: Math.floor((c.ms || 1200) / 100), onComplete: () => { a.x = x0; r(); } }));
+    } else if (c.effect === 'labanDeath') {
+      await this.labanDeath(c);
     } else if (c.effect === 'shake') {
       this.cameras.main.shake(c.ms || 400, 0.004);
     }
+  }
+
+  // 1 Nephi 4:18, shown the way Nick asked: Nephi raises the sword above his head; the camera pans
+  // down past Laban on the ground to the stone step below; the impact sound; blood flows down the step.
+  // No fade to black. step: { effect: "labanDeath", who: "laban", step: [x, y] }
+  async labanDeath(c) {
+    const cam = this.cameras.main;
+    const p = this.player;
+    const sleep = (ms) => new Promise((r) => this.time.delayedCall(ms, r));
+    // Laban's sword (1 Nephi 4:9): a bright blade with a gold hilt.
+    const sword = this.add.container(p.x + 10, p.y - 22).setDepth(p.y + 2);
+    const g = this.add.graphics();
+    g.fillStyle(0xe8ecf0, 1).fillRect(-2, -34, 4, 30);
+    g.fillStyle(0xffffff, 1).fillRect(-1, -34, 1, 30);
+    g.fillTriangle(-2, -34, 2, -34, 0, -40);
+    g.fillStyle(0xd4a830, 1).fillRect(-8, -5, 16, 4).fillRect(-2, -1, 4, 9);
+    sword.add(g);
+    sword.setAngle(70).setScale(0.9);
+    this.mapObjects.push(sword);
+    cam.stopFollow();
+    this.face(p, 'left');
+    await new Promise((r) => this.tweens.add({ targets: sword, angle: 0, x: p.x, y: p.y - 46, duration: 900, ease: 'Sine.easeOut', onComplete: r }));
+    const glint = this.add.image(sword.x, sword.y - 34, 'glow').setScale(0.4).setTint(0xffffff).setBlendMode(Phaser.BlendModes.ADD).setDepth(sword.depth + 1);
+    this.tweens.add({ targets: glint, alpha: 0, scale: 1, duration: 500, onComplete: () => glint.destroy() });
+    Audio.sfx('dart');
+    await sleep(900);
+    // Pan down past Laban to the step.
+    const L = this.actors[c.who];
+    const [sx, sy] = c.step;
+    const stepX = sx * TILE + TILE / 2, stepY = sy * TILE + TILE / 2;
+    cam.pan(L ? L.x : stepX, L ? L.y : stepY, 1100, 'Sine.easeInOut');
+    cam.zoomTo(2.6, 2200, 'Sine.easeInOut');
+    await sleep(1100);
+    cam.pan(stepX, stepY + 8, 1100, 'Sine.easeInOut');
+    await sleep(1200);
+    // The blow, heard and not seen.
+    Audio.sfx('impact');
+    cam.shake(260, 0.006);
+    sword.setVisible(false);
+    await sleep(500);
+    // Blood flows down the step.
+    const blood = this.add.graphics().setDepth(2);
+    const top = sy * TILE + 4, x0 = sx * TILE + 13;
+    const flow = { h: 0 };
+    await new Promise((r) => this.tweens.add({
+      targets: flow, h: TILE + 6, duration: 2600, ease: 'Sine.easeIn',
+      onUpdate: () => {
+        blood.clear();
+        blood.fillStyle(0x6e0c0e, 1).fillRect(x0, top, 6, flow.h);
+        blood.fillStyle(0x961818, 1).fillRect(x0 + 2, top, 2, Math.max(0, flow.h - 4));
+        if (flow.h > TILE) blood.fillStyle(0x6e0c0e, 1).fillEllipse(x0 + 3, top + flow.h, 14, 5);
+      },
+      onComplete: r,
+    }));
+    await sleep(1600);
+    // End of the scene: straight cut back (no fade).
+    blood.destroy();
+    sword.destroy();
+    if (L) { L.setVisible(false); }
+    if (c.bloodTile) this.setTile(sx, sy, c.bloodTile);
+    cam.setZoom(2);
+    cam.startFollow(p, true, 1, 1, 0, 24);
   }
 
   stopEffects() {
@@ -631,6 +824,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     this.updateChase();
+    this.updateWatch(time);
     if (s.confirm) { this.tryInteract(); return; }
     this.checkExits();
     this.checkEncounter(vx || vy);

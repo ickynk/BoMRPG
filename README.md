@@ -65,6 +65,21 @@ Choose **Continue** on the title screen to pick up where you left off.
     light (3:28–30). "How is it possible?" brings the third Temptation battle, and Nephi's
     "let us be strong like unto Moses" (3:31–4:4). Nephi learns *Be Faithful*.
 
+**Part 6: The plates of brass, end of Chapter 1 (1 Nephi 4:5 to 5:22)**
+18. Leave the cave and go to the walls; it is night (4:5). Nephi goes into the city alone,
+    led by the Spirit (4:6): a soft light shows the way to Laban's house, and watchmen with
+    lanterns turn back and forth. Step into the lantern light and you're sent back to the gate.
+19. Laban lies drunk near his house (4:7–9). The Spirit's words are quoted in full
+    (4:10–17). Laban's death is a short cutscene with no fade: the sword raised, the camera
+    pans past Laban to the stone step, the impact sound, and blood running down the step.
+20. In Laban's garments, Nephi goes to the treasury and meets Zoram (4:19–27), then his
+    brothers flee from him outside the walls, until he calls to them. Zoram makes his oath
+    (4:28–38).
+21. Back at the tent: Sariah is comforted, Lehi searches the plates, end of Chapter 1 (5:1–22).
+
+Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
+through an east gate (walled up once the family leaves), and the well is in the town square.
+
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or
   **Defend**. Gauges pause while you choose, so nobody is rushed.

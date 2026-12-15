@@ -109,7 +109,19 @@ corner: `x` goes right, `y` goes down.
   `if`/`unless` flags to say when the chase is on. `posts` (optional) are characters already
   standing in the streets; they join in when Nephi comes within `postRadius` tiles. A map can
   list several chases; the first whose flags match is used.
-- While the flag `playingLaman` is set, you control Laman instead of Nephi.
+- While the flag `playingLaman` is set, you control Laman instead of Nephi. While `disguised`
+  is set, Nephi wears Laban's garments (`nephi_laban`). After changing either flag in a script,
+  add the step `{ "refreshPlayer": true }`.
+- `tints` (optional): a tint chosen by flags, e.g. `[{ "if": "nightCity", "tint": "night" }]`.
+  The first match wins; otherwise the map's `tint` is used.
+- `watch` (optional): watchmen with lanterns (1 Nephi 4:5-6). `watchers` is a list of
+  `{ x, y, dirs: ["left","right"], every: 2600, range: 5 }`: they turn to the next direction in
+  `dirs` every `every` milliseconds, and their lantern lights `range` tiles ahead. If Nephi
+  stands in the light, `script` runs. `path: { to: [x, y] }` draws the soft light that leads
+  Nephi there. A list works like `chase`: the first whose flags match is used.
+- Pose `fallen` lays a character on the ground (Laban, 1 Nephi 4:7).
+- The effect `labanDeath` is the cutscene for 1 Nephi 4:18:
+  `{ "effect": "labanDeath", "who": "laban", "step": [14, 10], "bloodTile": "%" }`.
 - `objects`: things you can look at (well, shelves, doors that stay shut).
 - `exits`: tiles that take you to another map (`to`, `tx`, `ty`, `dir` = where you arrive).
 
