@@ -160,6 +160,17 @@ Choose **Continue** on the title screen to pick up where you left off.
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 
+## Dev menu (for testing)
+Press **F2** (or the **`** key, top left of the keyboard) at any time to open or close it.
+- **Stats:** change each person's level, Health and Faith, add bonus Strength, Spirit, Speed or
+  max Health/Faith, set Laman and Lemuel's Murmur, change item counts, heal everyone, jump to
+  level 20, or unlock every journal entry. Press **Apply** to save your changes.
+- **Teleport:** pick any map and (optionally) an x, y tile, then press **Teleport**.
+- **Chapters:** start at the beginning of any part. This replaces your save. The list lives in
+  `data/checkpoints.json`; copy an entry to add your own.
+- **Flags:** see every story flag that is set, and set or clear one by name.
+The game is paused while the menu is open.
+
 ## Battles
 - Each person has a **Readiness** gauge. When it fills, pick **Attack**, **Skill**, **Item** or
   **Defend**. Gauges pause while you choose, so nobody is rushed.

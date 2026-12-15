@@ -39,10 +39,12 @@ export const State = {
     const base = B.party[id];
     const lv = (this.party[id] && this.party[id].lv) || 1;
     const g = 1 + B.levels.growth * (lv - 1);
+    // "bonus" is extra added on top by the dev menu (F2), e.g. { str: 5 }.
+    const bn = (this.party[id] && this.party[id].bonus) || {};
     return {
       name: base.name, lv,
-      maxHp: Math.round(base.hp * g), maxFp: Math.round(base.fp * g),
-      str: Math.round(base.str * g), spi: Math.round(base.spi * g), spd: Math.round(base.spd * g),
+      maxHp: Math.round(base.hp * g) + (bn.maxHp || 0), maxFp: Math.round(base.fp * g) + (bn.maxFp || 0),
+      str: Math.round(base.str * g) + (bn.str || 0), spi: Math.round(base.spi * g) + (bn.spi || 0), spd: Math.round(base.spd * g) + (bn.spd || 0),
       // Story skills are added once their flag is set (for example Pray after the first Temptation battle).
       skills: [...(base.skills || []), ...Object.entries(base.learn || {}).filter(([, f]) => this.has(f)).map(([k]) => k)],
     };
