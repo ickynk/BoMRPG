@@ -350,6 +350,16 @@
    "dir": "right",
    "sfx": "none",
    "unless": "leftCity"
+  },
+  {
+   "x": 43,
+   "y": 8,
+   "to": "ishmael_house",
+   "tx": 7,
+   "ty": 7,
+   "dir": "up",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined"
   }
  ],
  "tints": [
@@ -363,7 +373,8 @@
    "if": "labanDead",
    "x": 14,
    "y": 10,
-   "ch": "%"
+   "ch": "%",
+   "unless": "gotPlates"
   },
   {
    "if": "leftCity",
@@ -388,6 +399,13 @@
    "x": 59,
    "y": 10,
    "ch": "C"
+  },
+  {
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "x": 43,
+   "y": 8,
+   "ch": "d"
   }
  ],
  "onEnter": [

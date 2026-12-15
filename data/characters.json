@@ -15,5 +15,14 @@
   "guard":      { "name": "Gate guard",        "walk": "assets/characters/townsfolk/guard_walk.png" },
   "servant":    { "name": "Laban's servant",   "walk": "assets/characters/townsfolk/servant_walk.png" },
   "nephi_laban": { "name": "Nephi",            "walk": "assets/characters/townsfolk/nephi_laban_walk.png" },
-  "watchman":   { "name": "Watchman",          "walk": "assets/characters/townsfolk/guard_walk.png" }
+  "watchman":   { "name": "Watchman",          "walk": "assets/characters/townsfolk/guard_walk.png" },
+  "ishmael":    { "name": "Ishmael",           "walk": "assets/characters/townsfolk/ishmael_walk.png" },
+  "ishmael_wife": { "name": "Ishmael's wife",  "walk": "assets/characters/townsfolk/ishmael_wife_walk.png" },
+  "son1":       { "name": "Ishmael's son",     "walk": "assets/characters/townsfolk/ishmael_son_walk.png" },
+  "son2":       { "name": "Ishmael's son",     "walk": "assets/characters/townsfolk/ishmael_son_walk.png" },
+  "daughter1":  { "name": "Ishmael's daughter", "walk": "assets/characters/townsfolk/ishmael_daughter_walk.png" },
+  "daughter2":  { "name": "Ishmael's daughter", "walk": "assets/characters/townsfolk/ishmael_daughter_walk.png" },
+  "daughter3":  { "name": "Ishmael's daughter", "walk": "assets/characters/townsfolk/ishmael_daughter_walk.png" },
+  "daughter4":  { "name": "Ishmael's daughter", "walk": "assets/characters/townsfolk/ishmael_daughter_walk.png" },
+  "daughter5":  { "name": "Ishmael's daughter", "walk": "assets/characters/townsfolk/ishmael_daughter_walk.png" }
 }

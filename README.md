@@ -77,6 +77,15 @@ Choose **Continue** on the title screen to pick up where you left off.
     (4:28–38).
 21. Back at the tent: Sariah is comforted, Lehi searches the plates, end of Chapter 1 (5:1–22).
 
+**Part 7: Ishmael's family (1 Nephi 6 to 7)**
+22. After Chapter 1, talk to Lehi. The Lord sends the sons back for Ishmael (7:1-3). Go to
+    Jerusalem by day and in to the house of Ishmael (north street, east side) (7:4-5).
+23. On the road, Laman, Lemuel and some of Ishmael's family rebel. Nephi's speech is quoted in
+    full (7:6-15). They bind him (7:16): a Temptation battle while bound, then his prayer and the
+    bands are loosed (7:17-18). Nephi learns *Strength of the Lord*.
+24. Ishmael's wife, a daughter and a son plead; the brothers bow down. Choose to forgive (7:19-21).
+    Back at the tent, the family gives thanks (7:22).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

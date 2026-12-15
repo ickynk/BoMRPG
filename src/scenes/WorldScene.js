@@ -494,6 +494,16 @@ export class WorldScene extends Phaser.Scene {
     if (pose === 'kneel') {
       this.face(a, a.dir);
       a.setScale(1, 0.8);
+    } else if (pose === 'bound') {
+      // Bound with cords (1 Nephi 7:16): kneeling, with cords drawn over him.
+      this.face(a, a.dir);
+      a.setScale(1, 0.8);
+      const g = this.add.graphics();
+      g.lineStyle(2, 0x8a6a3a, 1);
+      g.lineBetween(-10, -22, 10, -18); g.lineBetween(-10, -14, 10, -10); g.lineBetween(-8, -4, 8, -2);
+      g.setPosition(a.x, a.y);
+      a.glowFx = g;
+      this.mapObjects.push(g);
     } else if (pose === 'fallen') {
       // Fallen to the earth (Laban, 1 Nephi 4:7): lying on his side across the tile.
       this.face(a, 'left');
@@ -644,6 +654,14 @@ export class WorldScene extends Phaser.Scene {
       this.setTile(c.x, c.y, c.tile);
     } else if (c.run) {
       await this.runScript(c.run);
+    } else if (c.choose) {
+      // { choose: [{ label, then: [steps], again: true }], prompt }. "again" shows the choice once more after its steps.
+      for (;;) {
+        const i = await ui.showChoice({ prompt: c.prompt, options: c.choose });
+        const o = c.choose[i];
+        for (const s of o.then || []) await this.runStep(s);
+        if (!o.again) break;
+      }
     } else if (c.refreshPlayer) {
       this.refreshPlayerChar();
     } else if (c.tint) {

@@ -75,6 +75,11 @@ A script is a list of steps that run in order:
 | `{ "music": "sacred" }` / `{ "music": "map" }` / `{ "music": "none" }` | Changes the music (see docs/AUDIO.md) |
 | `{ "sfx": "item" }` | Plays a sound effect |
 
+Choices: `{ "choose": [ { "label": "Frankly forgive them", "then": [] },
+{ "label": "Remember what they did", "again": true, "then": [ ...steps... ] } ], "prompt": "..." }`
+shows a list to pick from. An option with `"again": true` runs its steps and then shows the
+choice once more (used where only one answer moves the story on).
+
 ## 4. Who says what, and when
 
 In each map file (`data/maps/*.json`), every character has a `talk` list. The game uses the
@@ -119,7 +124,8 @@ corner: `x` goes right, `y` goes down.
   `dirs` every `every` milliseconds, and their lantern lights `range` tiles ahead. If Nephi
   stands in the light, `script` runs. `path: { to: [x, y] }` draws the soft light that leads
   Nephi there. A list works like `chase`: the first whose flags match is used.
-- Pose `fallen` lays a character on the ground (Laban, 1 Nephi 4:7).
+- Pose `fallen` lays a character on the ground (Laban, 1 Nephi 4:7). Pose `bound` kneels with cords
+  (1 Nephi 7:16); it works on the player too (`"who": "player"`).
 - The effect `labanDeath` is the cutscene for 1 Nephi 4:18:
   `{ "effect": "labanDeath", "who": "laban", "step": [14, 10], "bloodTile": "%" }`.
 - `objects`: things you can look at (well, shelves, doors that stay shut).

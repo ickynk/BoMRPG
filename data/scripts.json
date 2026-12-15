@@ -2787,7 +2787,7 @@
       "heal": true
     },
     {
-      "objective": "Chapter 1 is complete. Coming next: the brothers go back to Jerusalem for Ishmael's family (1 Nephi 7)."
+      "objective": "Chapter 2 begins. Talk to your father, Lehi."
     },
     {
       "save": true
@@ -2795,7 +2795,7 @@
     {
       "endSlice": true,
       "title": "End of Chapter 1",
-      "text": "Nephi and his brothers brought the plates of brass to their father.\nThank you for playing!\nNext: the journey continues toward the land of promise."
+      "text": "Nephi and his brothers brought the plates of brass to their father.\nThank you for playing!\nChapter 2 begins: talk to Lehi."
     }
   ],
   "zoram_camp": [
@@ -2808,6 +2808,581 @@
   "laban_step": [
     {
       "narrate": "The stone step near the house of Laban."
+    }
+  ],
+  "lord_ishmael": [
+    {
+      "journal": "nephi-purpose"
+    },
+    {
+      "narrate": "And now I would that ye might know, that after my father, Lehi, had made an end of prophesying concerning his seed, it came to pass that the Lord spake unto him again, saying that it was not meet for him, Lehi, that he should take his family into the wilderness alone; but that his sons should take daughters to wife, that they might raise up seed unto the Lord in the land of promise.",
+      "ref": "1 Nephi 7:1",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that the Lord commanded him that I, Nephi, and my brethren, should again return unto the land of Jerusalem, and bring down Ishmael and his family into the wilderness.",
+      "ref": "1 Nephi 7:2",
+      "pos": "bottom"
+    },
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "My sons, the Lord has commanded that you return again unto the land of Jerusalem, and bring down Ishmael and his family into the wilderness.",
+      "ref": "See 1 Nephi 7:2"
+    },
+    {
+      "narrate": "And it came to pass that I, Nephi, did again, with my brethren, go forth into the wilderness to go up to Jerusalem.",
+      "ref": "1 Nephi 7:3",
+      "pos": "bottom"
+    },
+    {
+      "flag": "ishmaelErrand"
+    },
+    {
+      "journal": "ishmael"
+    },
+    {
+      "objective": "Go up to Jerusalem, to the house of Ishmael: in the city, the north street, on the right side (east)."
+    },
+    {
+      "save": true
+    },
+    {
+      "fade": "out",
+      "ms": 700
+    },
+    {
+      "goto": "jerusalem_outside",
+      "x": 15,
+      "y": 6,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 700
+    }
+  ],
+  "sam_ishmael": [
+    {
+      "say": "sam",
+      "face": "calm",
+      "text": "Go in to Ishmael, Nephi. We will wait for you here by the gate."
+    }
+  ],
+  "laman_ishmael": [
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Back to Jerusalem again. At least this time there is no Laban."
+    }
+  ],
+  "lemuel_ishmael": [
+    {
+      "say": "lemuel",
+      "face": "calm",
+      "text": "Wives for us, Father says. Well, let us see this Ishmael."
+    }
+  ],
+  "ishmael_house": [
+    {
+      "wait": 300
+    },
+    {
+      "narrate": "And it came to pass that we went up unto the house of Ishmael, and we did gain favor in the sight of Ishmael, insomuch that we did speak unto him the words of the Lord.",
+      "ref": "1 Nephi 7:4",
+      "pos": "bottom"
+    },
+    {
+      "say": "ishmael",
+      "text": "The Lord has spoken to your father? Then tell me all his words.",
+      "ref": "See 1 Nephi 7:4"
+    },
+    {
+      "narrate": "And it came to pass that the Lord did soften the heart of Ishmael, and also his household, insomuch that they took their journey with us down into the wilderness to the tent of our father.",
+      "ref": "1 Nephi 7:5",
+      "pos": "bottom"
+    },
+    {
+      "say": "ishmael",
+      "text": "We will take our journey with you, down into the wilderness, to the tent of your father.",
+      "ref": "See 1 Nephi 7:5"
+    },
+    {
+      "flag": "ishmaelJoined"
+    },
+    {
+      "objective": "Journey with Ishmael's family down into the wilderness."
+    },
+    {
+      "fade": "out",
+      "ms": 800
+    },
+    {
+      "goto": "wilderness",
+      "x": 8,
+      "y": 21,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 800
+    }
+  ],
+  "rebellion": [
+    {
+      "show": "laman",
+      "x": 10,
+      "y": 20,
+      "dir": "left"
+    },
+    {
+      "show": "lemuel",
+      "x": 11,
+      "y": 20,
+      "dir": "left"
+    },
+    {
+      "show": "son1",
+      "x": 10,
+      "y": 22,
+      "dir": "left"
+    },
+    {
+      "show": "son2",
+      "x": 11,
+      "y": 22,
+      "dir": "left"
+    },
+    {
+      "show": "daughter1",
+      "x": 12,
+      "y": 20,
+      "dir": "left"
+    },
+    {
+      "show": "daughter2",
+      "x": 12,
+      "y": 22,
+      "dir": "left"
+    },
+    {
+      "show": "sam",
+      "x": 6,
+      "y": 20,
+      "dir": "right"
+    },
+    {
+      "show": "ishmael",
+      "x": 4,
+      "y": 21,
+      "dir": "right"
+    },
+    {
+      "show": "ishmael_wife",
+      "x": 4,
+      "y": 22,
+      "dir": "right"
+    },
+    {
+      "show": "daughter3",
+      "x": 5,
+      "y": 22,
+      "dir": "right"
+    },
+    {
+      "show": "daughter4",
+      "x": 3,
+      "y": 20,
+      "dir": "right"
+    },
+    {
+      "show": "daughter5",
+      "x": 5,
+      "y": 20,
+      "dir": "right"
+    },
+    {
+      "narrate": "And it came to pass that as we journeyed in the wilderness, behold Laman and Lemuel, and two of the daughters of Ishmael, and the two sons of Ishmael and their families, did rebel against us; yea, against me, Nephi, and Sam, and their father, Ishmael, and his wife, and his three other daughters.",
+      "ref": "1 Nephi 7:6",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass in the which rebellion, they were desirous to return unto the land of Jerusalem.",
+      "ref": "1 Nephi 7:7",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "We are going back to Jerusalem. Come with us, or stay in this wilderness and die."
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "Behold ye are mine elder brethren, and how is it that ye are so hard in your hearts, and so blind in your minds, that ye have need that I, your younger brother, should speak unto you, yea, and set an example for you?",
+      "ref": "1 Nephi 7:8"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "How is it that ye have not hearkened unto the word of the Lord?",
+      "ref": "1 Nephi 7:9"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "How is it that ye have forgotten that ye have seen an angel of the Lord?",
+      "ref": "1 Nephi 7:10"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "Yea, and how is it that ye have forgotten what great things the Lord hath done for us, in delivering us out of the hands of Laban, and also that we should obtain the record?",
+      "ref": "1 Nephi 7:11"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Yea, and how is it that ye have forgotten that the Lord is able to do all things according to his will, for the children of men, if it so be that they exercise faith in him? Wherefore, let us be faithful to him.",
+      "ref": "1 Nephi 7:12"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "And if it so be that we are faithful to him, we shall obtain the land of promise; and ye shall know at some future period that the word of the Lord shall be fulfilled concerning the destruction of Jerusalem; for all things which the Lord hath spoken concerning the destruction of Jerusalem must be fulfilled.",
+      "ref": "1 Nephi 7:13"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "For behold, the Spirit of the Lord ceaseth soon to strive with them; for behold, they have rejected the prophets, and Jeremiah have they cast into prison. And they have sought to take away the life of my father, insomuch that they have driven him out of the land.",
+      "ref": "1 Nephi 7:14"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "Now behold, I say unto you that if ye will return unto Jerusalem ye shall also perish with them. And now, if ye have choice, go up to the land, and remember the words which I speak unto you, that if ye go ye will also perish; for thus the Spirit of the Lord constraineth me that I should speak.",
+      "ref": "1 Nephi 7:15"
+    },
+    {
+      "journal": "rebellion"
+    },
+    {
+      "effect": "tremble",
+      "who": "laman",
+      "ms": 700
+    },
+    {
+      "narrate": "And it came to pass that when I, Nephi, had spoken these words unto my brethren, they were angry with me. And it came to pass that they did lay their hands upon me, for behold, they were exceedingly wroth, and they did bind me with cords, for they sought to take away my life, that they might leave me in the wilderness to be devoured by wild beasts.",
+      "ref": "1 Nephi 7:16",
+      "pos": "bottom"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          9,
+          20
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          10,
+          21
+        ]
+      ]
+    },
+    {
+      "pose": "bound",
+      "who": "player",
+      "dir": "right"
+    },
+    {
+      "sfx": "hit"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          12,
+          20
+        ],
+        [
+          16,
+          20
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          12,
+          21
+        ],
+        [
+          16,
+          21
+        ]
+      ]
+    },
+    {
+      "walk": "son1",
+      "path": [
+        [
+          15,
+          22
+        ]
+      ]
+    },
+    {
+      "walk": "son2",
+      "path": [
+        [
+          16,
+          22
+        ]
+      ]
+    },
+    {
+      "temptation": "bound"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "But it came to pass that I prayed unto the Lord, saying: O Lord, according to my faith which is in thee, wilt thou deliver me from the hands of my brethren; yea, even give me strength that I may burst these bands with which I am bound.",
+      "ref": "1 Nephi 7:17"
+    },
+    {
+      "effect": "light"
+    },
+    {
+      "pose": "stand",
+      "who": "player",
+      "dir": "right"
+    },
+    {
+      "sfx": "heal"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "narrate": "And it came to pass that when I had said these words, behold, the bands were loosed from off my hands and feet, and I stood before my brethren, and I spake unto them again.",
+      "ref": "1 Nephi 7:18",
+      "pos": "bottom"
+    },
+    {
+      "flag": "bandsLoosed"
+    },
+    {
+      "journal": "bands-loosed"
+    },
+    {
+      "walk": "laman",
+      "path": [
+        [
+          12,
+          20
+        ],
+        [
+          10,
+          20
+        ]
+      ]
+    },
+    {
+      "walk": "lemuel",
+      "path": [
+        [
+          12,
+          21
+        ],
+        [
+          11,
+          21
+        ]
+      ]
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "The Lord has loosed the bands. Will you still turn back to Jerusalem, where the people will perish?",
+      "ref": "See 1 Nephi 7:15, 18"
+    },
+    {
+      "effect": "tremble",
+      "who": "lemuel",
+      "ms": 500
+    },
+    {
+      "walk": "ishmael_wife",
+      "path": [
+        [
+          7,
+          22
+        ],
+        [
+          9,
+          22
+        ]
+      ]
+    },
+    {
+      "walk": "daughter3",
+      "path": [
+        [
+          8,
+          22
+        ],
+        [
+          9,
+          21
+        ]
+      ]
+    },
+    {
+      "walk": "son2",
+      "path": [
+        [
+          13,
+          21
+        ]
+      ]
+    },
+    {
+      "narrate": "And it came to pass that they were angry with me again, and sought to lay hands upon me; but behold, one of the daughters of Ishmael, yea, and also her mother, and one of the sons of Ishmael, did plead with my brethren, insomuch that they did soften their hearts; and they did cease striving to take away my life.",
+      "ref": "1 Nephi 7:19",
+      "pos": "bottom"
+    },
+    {
+      "say": "ishmael_wife",
+      "text": "Stop this! He is your brother. Would you leave him to the wild beasts?",
+      "ref": "See 1 Nephi 7:19"
+    },
+    {
+      "say": "daughter3",
+      "text": "Please. Let him go. The Lord is with him.",
+      "ref": "See 1 Nephi 7:19"
+    },
+    {
+      "narrate": "And it came to pass that they were sorrowful, because of their wickedness, insomuch that they did bow down before me, and did plead with me that I would forgive them of the thing that they had done against me.",
+      "ref": "1 Nephi 7:20",
+      "pos": "bottom"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Nephi... forgive us for what we have done to you.",
+      "ref": "See 1 Nephi 7:20"
+    },
+    {
+      "choose": [
+        {
+          "label": "Frankly forgive them",
+          "then": []
+        },
+        {
+          "label": "Remember what they did",
+          "again": true,
+          "then": [
+            {
+              "narrate": "Nephi thinks of the cords and the wild beasts. But he also remembers how the Lord has forgiven and delivered him. (See 1 Nephi 7:17-18)"
+            }
+          ]
+        }
+      ],
+      "prompt": "Laman and Lemuel bow down before Nephi."
+    },
+    {
+      "narrate": "And it came to pass that I did frankly forgive them all that they had done, and I did exhort them that they would pray unto the Lord their God for forgiveness. And it came to pass that they did so. And after they had done praying unto the Lord we did again travel on our journey towards the tent of our father.",
+      "ref": "1 Nephi 7:21",
+      "pos": "bottom"
+    },
+    {
+      "journal": "forgiven"
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "goto": "valley_camp",
+      "x": 11,
+      "y": 12,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    }
+  ],
+  "ishmael_arrives": [
+    {
+      "narrate": "And it came to pass that we did come down unto the tent of our father. And after I and my brethren and all the house of Ishmael had come down unto the tent of my father, they did give thanks unto the Lord their God; and they did offer sacrifice and burnt offerings unto him.",
+      "ref": "1 Nephi 7:22",
+      "pos": "bottom"
+    },
+    {
+      "effect": "light",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "flag": "ishmaelArrived"
+    },
+    {
+      "journal": "thanks-at-tent"
+    },
+    {
+      "heal": true
+    },
+    {
+      "tip": "Nephi learned Strength of the Lord: one mighty blow, once per battle."
+    },
+    {
+      "objective": "Coming next: Lehi's dream of the tree of life (1 Nephi 8)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 7",
+      "text": "Ishmael's family has come down to the tent of Lehi.\nThank you for playing!\nNext: Lehi's dream (1 Nephi 8)."
+    }
+  ],
+  "ishmael_camp": [
+    {
+      "say": "ishmael",
+      "text": "The Lord softened my heart, and my household's. We are glad to be here with your father."
+    }
+  ],
+  "wife_camp": [
+    {
+      "say": "ishmael_wife",
+      "text": "You are safe now, Nephi. We are all together at your father's tent."
+    }
+  ],
+  "daughter_camp": [
+    {
+      "say": "daughter3",
+      "text": "I am glad the Lord loosed your bands."
+    }
+  ],
+  "son_camp": [
+    {
+      "say": "son2",
+      "text": "We were wrong to turn against you on the road."
     }
   ]
 }

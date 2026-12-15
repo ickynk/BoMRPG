@@ -191,6 +191,42 @@ export class UIScene extends Phaser.Scene {
     }
   }
 
+  // ---------- choices ----------
+  // A short list to pick from (Up/Down, Enter). Resolves with the index picked.
+  showChoice({ prompt, options }) {
+    const W = this.W, H = this.H;
+    const w = 760, x = (W - w) / 2, rowH = 46;
+    const h = 40 + (prompt ? 50 : 0) + options.length * rowH;
+    const y = H - h - 40;
+    const parts = [this.makePanel(x, y, w, h, 'box')];
+    if (prompt) parts.push(this.add.text(x + 30, y + 22, prompt, { fontFamily: FONT, fontSize: '24px', color: '#f1dca0', wordWrap: { width: w - 60 } }).setDepth(11));
+    const top = y + 20 + (prompt ? 50 : 0);
+    const rows = options.map((o, i) => this.add.text(x + 70, top + i * rowH, o.label, { fontFamily: FONT, fontSize: '26px', color: '#ffffff' }).setDepth(11));
+    const cursor = this.add.text(x + 36, top, '▶', { fontFamily: FONT, fontSize: '24px', color: '#f1dca0' }).setDepth(12);
+    parts.push(...rows, cursor);
+    return new Promise((resolve) => {
+      this.overlay = 'choice';
+      this.choice = {
+        parts, rows, cursor, index: 0, resolve, openedAt: this.time.now,
+        show: () => { cursor.setY(top + this.choice.index * rowH); rows.forEach((r, i) => r.setColor(i === this.choice.index ? '#fff3c8' : '#c8c8d8')); },
+      };
+      this.choice.show();
+    });
+  }
+
+  updateChoice(s) {
+    const c = this.choice;
+    if (this.time.now - c.openedAt < 250) return;
+    if (s.upPressed) { c.index = (c.index + c.rows.length - 1) % c.rows.length; c.show(); Audio.sfx('cursor'); }
+    if (s.downPressed) { c.index = (c.index + 1) % c.rows.length; c.show(); Audio.sfx('cursor'); }
+    if (s.confirm) {
+      Audio.sfx('confirm');
+      c.parts.forEach((p) => p.destroy());
+      this.choice = null; this.overlay = null;
+      c.resolve(c.index);
+    }
+  }
+
   // ---------- journal ----------
   journalAdded(id) {
     const e = this.journalData.find((j) => j.id === id);
@@ -355,6 +391,7 @@ export class UIScene extends Phaser.Scene {
     const s = this.controls.update();
     if (this.overlay === 'journal') return this.updateJournal(s);
     if (this.overlay === 'menu') return this.updateMenu(s);
+    if (this.overlay === 'choice') return this.updateChoice(s);
     if (this.overlay === 'settings') {
       if (this.settingsPanel.update(s)) { this.settingsPanel = null; this.overlay = this.menu ? 'menu' : null; }
       return;

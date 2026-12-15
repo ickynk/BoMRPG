@@ -74,7 +74,10 @@
   },
   {
    "if": "angelCame",
-   "unless": "nightCity",
+   "unless": [
+    "nightCity",
+    "gotPlates"
+   ],
    "script": "night_falls"
   },
   {
@@ -171,6 +174,48 @@
      "script": "lemuel_night"
     }
    ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 13,
+   "y": 7,
+   "dir": "right",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "talk": [
+    {
+     "script": "sam_ishmael"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 18,
+   "y": 6,
+   "dir": "left",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "talk": [
+    {
+     "script": "laman_ishmael"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 18,
+   "y": 7,
+   "dir": "left",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined",
+   "talk": [
+    {
+     "script": "lemuel_ishmael"
+    }
+   ]
   }
  ],
  "objects": [],
@@ -229,6 +274,26 @@
    "ty": 8,
    "dir": "up",
    "sfx": "none"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "to": "jerusalem_city",
+   "tx": 29,
+   "ty": 39,
+   "dir": "up",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined"
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "to": "jerusalem_city",
+   "tx": 30,
+   "ty": 39,
+   "dir": "up",
+   "if": "ishmaelErrand",
+   "unless": "ishmaelJoined"
   }
  ],
  "tints": [

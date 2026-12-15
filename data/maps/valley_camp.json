@@ -39,6 +39,11 @@
  ],
  "onEnter": [
   {
+   "if": "bandsLoosed",
+   "unless": "ishmaelArrived",
+   "script": "ishmael_arrives"
+  },
+  {
    "if": "gotPlates",
    "unless": "chapterOneDone",
    "script": "tent_return"
@@ -64,6 +69,11 @@
    "y": 7,
    "dir": "up",
    "talk": [
+    {
+     "if": "chapterOneDone",
+     "unless": "ishmaelErrand",
+     "script": "lord_ishmael"
+    },
     {
      "if": "lordSpoke",
      "unless": "goAndDo",
@@ -151,6 +161,123 @@
    "talk": [
     {
      "script": "zoram_camp"
+    }
+   ]
+  },
+  {
+   "id": "ishmael",
+   "char": "ishmael",
+   "x": 14,
+   "y": 9,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "ishmael_camp"
+    }
+   ]
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 14,
+   "y": 10,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "wife_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 7,
+   "y": 11,
+   "dir": "right",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "son2",
+   "char": "son2",
+   "x": 17,
+   "y": 12,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "son_camp"
+    }
+   ]
+  },
+  {
+   "id": "son1",
+   "char": "son1",
+   "x": 18,
+   "y": 13,
+   "dir": "left",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "son_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter1",
+   "char": "daughter1",
+   "x": 6,
+   "y": 13,
+   "dir": "right",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter2",
+   "char": "daughter2",
+   "x": 8,
+   "y": 14,
+   "dir": "up",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter4",
+   "char": "daughter4",
+   "x": 5,
+   "y": 10,
+   "dir": "right",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter5",
+   "char": "daughter5",
+   "x": 9,
+   "y": 15,
+   "dir": "up",
+   "if": "ishmaelArrived",
+   "talk": [
+    {
+     "script": "daughter_camp"
     }
    ]
   }

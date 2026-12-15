@@ -604,6 +604,10 @@ TOWNSFOLK = {
     "guard": {ROBE: (90, 90, 100), HAIR: (30, 25, 25), BELT: (150, 60, 50)},
     "servant": {ROBE: (120, 40, 40), HAIR: (30, 25, 25), BELT: (60, 50, 45)},
     "nephi_laban": {ROBE: (100, 45, 120), BELT: (210, 180, 70)},
+    "ishmael": {ROBE: (110, 90, 130), HAIR: (200, 200, 200), BELT: (180, 150, 90)},
+    "ishmael_wife": {ROBE: (150, 70, 90), HAIR: (120, 110, 100), BELT: (220, 210, 190), SKIN: (200, 155, 115)},
+    "ishmael_son": {ROBE: (80, 110, 70), HAIR: (40, 28, 20), BELT: (170, 140, 90)},
+    "ishmael_daughter": {ROBE: (190, 150, 80), HAIR: (35, 24, 18), BELT: (240, 230, 210), SKIN: (200, 155, 115)},
 }
 
 

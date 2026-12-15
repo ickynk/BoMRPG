@@ -2,7 +2,7 @@
   "_help": "Battle numbers. 'learn' lists story skills and the flag that unlocks each one. Change these to make fights easier or harder. hp = Endurance (health), fp = Faith (skill points), str = Strength, spi = Spirit (defense and healing), spd = Speed (how fast the Readiness gauge fills).",
   "order": ["nephi", "sam", "laman", "lemuel"],
   "party": {
-    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"], "learn": { "pray": "learnedPray", "goanddo": "learnedGoAndDo", "befaithful": "learnedBeFaithful" } },
+    "nephi":  { "name": "Nephi",  "hp": 62, "fp": 20, "str": 12, "spi": 12, "spd": 11, "skills": ["encourage"], "learn": { "pray": "learnedPray", "goanddo": "learnedGoAndDo", "befaithful": "learnedBeFaithful", "strength": "learnedStrength" } },
     "sam":    { "name": "Sam",    "hp": 56, "fp": 26, "str": 9,  "spi": 13, "spd": 9,  "skills": ["mend"] },
     "laman":  { "name": "Laman",  "hp": 76, "fp": 10, "str": 15, "spi": 6,  "spd": 8,  "skills": ["heavy"] },
     "lemuel": { "name": "Lemuel", "hp": 60, "fp": 10, "str": 11, "spi": 6,  "spd": 13, "skills": ["twin"] }
@@ -18,7 +18,8 @@
     "befaithful":{ "name": "Be Faithful", "fp": 6, "target": "none",  "murmur": 25, "desc": "Raises the whole family's Spirit (defense and healing) and calms Laman and Lemuel. From 1 Nephi 4:1." },
     "shield":    { "name": "Shield Sam",  "fp": 0, "target": "none",  "desc": "Until Nephi's next turn, blows aimed at Sam hit Nephi instead, and Nephi takes half damage." },
     "plead":     { "name": "Plead",       "fp": 4, "target": "none",  "calm": 0.3, "desc": "Nephi pleads with his brothers. Their blows grow softer." },
-    "bind":      { "name": "Bind Wounds", "fp": 5, "target": "none",  "desc": "Sam binds both brothers' wounds a little." }
+    "bind":      { "name": "Bind Wounds", "fp": 5, "target": "none",  "desc": "Sam binds both brothers' wounds a little." },
+    "strength":  { "name": "Strength of the Lord", "fp": 6, "target": "enemy", "power": 2.4, "oncePerBattle": true, "desc": "One mighty blow. Once per battle. From 1 Nephi 7:17-18 (the bands loosed)."}
   },
   "items": {
     "bread": { "name": "Bread",     "hp": 35, "desc": "Heals 35 health." },
