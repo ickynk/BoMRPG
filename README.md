@@ -112,6 +112,13 @@ Choose **Continue** on the title screen to pick up where you left off.
     whither to go. The voice of the Lord and the writing on the ball (16:24-29). Follow the
     Liahona up the mountain, hunt, and bring food home (16:30-32).
 
+**Part 12: Nahom and Bountiful (1 Nephi 16:33-17:6)**
+29. Talk to Lehi at Shazer to journey on. At Nahom, Ishmael dies and is buried (16:34-35).
+    His daughters mourn, and Laman and Lemuel plot by the east rocks: talk to them (16:36-38).
+    The voice of the Lord chastens them (16:39). Follow the Liahona east along the road, then
+    eight years in the wilderness pass (17:1-4) and the family reaches Bountiful by the sea
+    Irreantum (17:5-6). End of Chapter 3.
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

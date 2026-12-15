@@ -39,6 +39,11 @@
    "dir": "down",
    "talk": [
     {
+     "if": "mountainFood",
+     "unless": "atNahom",
+     "script": "to_nahom"
+    },
+    {
      "if": "madeBow",
      "unless": "askedLehi",
      "script": "whither"

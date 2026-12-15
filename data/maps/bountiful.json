@@ -1,0 +1,133 @@
+{
+ "_help": "Bountiful, by the sea Irreantum (1 Nephi 17:5-6): much fruit and wild honey. Olive (y) and palm (P) trees, tents by the shore.",
+ "name": "Bountiful",
+ "music": "camp",
+ "rows": [
+  "gggggggggggggggggggggggggggs~~~~~~",
+  "gyggPgggyggggPgggyggggggggggs~~~~~",
+  "ggggggggggggggggggggggggggggs~~~~~",
+  "gggPgggyggg12gggyggg12gggggss~~~~~",
+  "ggggggggggg34ggggggg34gggggss~~~~~",
+  "gygggggggggggggggggggggggggss~~~~~",
+  "ggggggPggggggggFgggggggggggss~~~~~",
+  "gggggggggggggggggggggggggggss~~~~~",
+  "=========ggggggggggggggggggss~~~~~",
+  "=========gggggggggggggggggsss~~~~~",
+  "gggggggggggggggggggggggggggss~~~~~",
+  "gyggggPggggyggggPgggggyggggss~~~~~",
+  "ggggggggggggggggggggggggggggs~~~~~",
+  "gggyggggggPggggggggyggggggggs~~~~~",
+  "gggggggggggggggggggggggggggss~~~~~"
+ ],
+ "respawn": {
+  "x": 14,
+  "y": 9,
+  "dir": "right"
+ },
+ "onEnter": [
+  {
+   "unless": "atBountiful",
+   "script": "eight_years_check"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lehi",
+   "char": "lehi",
+   "x": 14,
+   "y": 6,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "lehi_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "sariah",
+   "char": "sariah",
+   "x": 12,
+   "y": 6,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "sariah_shazer"
+    }
+   ]
+  },
+  {
+   "id": "sam",
+   "char": "sam",
+   "x": 20,
+   "y": 7,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "sam_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "laman",
+   "char": "laman",
+   "x": 18,
+   "y": 11,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "laman_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "lemuel",
+   "char": "lemuel",
+   "x": 19,
+   "y": 12,
+   "dir": "up",
+   "talk": [
+    {
+     "script": "lemuel_shazer"
+    }
+   ]
+  },
+  {
+   "id": "zoram",
+   "char": "zoram",
+   "x": 9,
+   "y": 11,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "zoram_bountiful"
+    }
+   ]
+  },
+  {
+   "id": "ishmael_wife",
+   "char": "ishmael_wife",
+   "x": 22,
+   "y": 5,
+   "dir": "down",
+   "talk": [
+    {
+     "script": "wife_camp"
+    }
+   ]
+  },
+  {
+   "id": "daughter3",
+   "char": "daughter3",
+   "x": 23,
+   "y": 10,
+   "dir": "right",
+   "talk": [
+    {
+     "script": "daughter_camp"
+    }
+   ]
+  }
+ ],
+ "objects": [],
+ "exits": []
+}

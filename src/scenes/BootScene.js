@@ -1,7 +1,7 @@
 // Loads every data file and image, builds walk animations, then opens the title screen.
 import { Audio } from '../systems/Audio.js';
 
-export const DATA_VERSION = '2026-12-15e';
+export const DATA_VERSION = '2026-12-15f';
 
 export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
 
@@ -24,7 +24,7 @@ export class BootScene extends Phaser.Scene {
     this.load.json('battle', v('data/battle.json'));
     this.load.json('audio', v('data/audio.json'));
     this.load.json('temptation', v('data/temptation.json'));
-    for (const id of ['lehi_house', 'ishmael_house', 'wilderness_road', 'shazer', 'mountain', 'hillside', 'wilderness', 'valley_camp',
+    for (const id of ['lehi_house', 'ishmael_house', 'wilderness_road', 'shazer', 'mountain', 'nahom', 'east_road', 'bountiful', 'hillside', 'wilderness', 'valley_camp',
       'jerusalem_outside', 'jerusalem_city', 'laban_house', 'inheritance', 'cavity']) {
       this.load.json('map-' + id, v(`data/maps/${id}.json`));
     }

@@ -4695,7 +4695,7 @@
               "calm": 30
             },
             {
-              "objective": "Coming next: Nahom, and the journey to Bountiful (1 Nephi 16:33-17:6)."
+              "objective": "Talk to Lehi when the family is ready to journey on."
             },
             {
               "save": true
@@ -4703,7 +4703,7 @@
             {
               "endSlice": true,
               "title": "End of part 11",
-              "text": "By small means the Lord brought about great things.\nThank you for playing!\nNext: Nahom and Bountiful."
+              "text": "By small means the Lord brought about great things.\nThank you for playing!\nNext: talk to Lehi to journey on."
             }
           ]
         }
@@ -4713,6 +4713,314 @@
   "no_bow": [
     {
       "narrate": "Without a bow, there is no way to hunt. Nephi must make a new one."
+    }
+  ],
+  "to_nahom": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "The ball points onward. Let us take our journey again.",
+      "ref": "See 1 Nephi 16:33"
+    },
+    {
+      "narrate": "And it came to pass that we did again take our journey, traveling nearly the same course as in the beginning; and after we had traveled for the space of many days we did pitch our tents again, that we might tarry for the space of a time.",
+      "ref": "1 Nephi 16:33",
+      "pos": "center"
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "goto": "nahom",
+      "x": 14,
+      "y": 10,
+      "dir": "up"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    }
+  ],
+  "nahom_arrive": [
+    {
+      "narrate": "And it came to pass that Ishmael died, and was buried in the place which was called Nahom.",
+      "ref": "1 Nephi 16:34",
+      "pos": "bottom"
+    },
+    {
+      "music": "sacred"
+    },
+    {
+      "narrate": "The family buries Ishmael and mourns for him.",
+      "ref": "See 1 Nephi 16:34-35",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that the daughters of Ishmael did mourn exceedingly, because of the loss of their father, and because of their afflictions in the wilderness; and they did murmur against my father, because he had brought them out of the land of Jerusalem, saying: Our father is dead; yea, and we have wandered much in the wilderness, and we have suffered much affliction, hunger, thirst, and fatigue; and after all these sufferings we must perish in the wilderness with hunger.",
+      "ref": "1 Nephi 16:35",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And thus they did murmur against my father, and also against me; and they were desirous to return again to Jerusalem.",
+      "ref": "1 Nephi 16:36",
+      "pos": "bottom"
+    },
+    {
+      "music": "map"
+    },
+    {
+      "flag": "atNahom"
+    },
+    {
+      "journal": "nahom"
+    },
+    {
+      "objective": "Laman has gathered Lemuel and the sons of Ishmael by the rocks at the east side of camp. Go and see."
+    },
+    {
+      "save": true
+    }
+  ],
+  "the_plot": [
+    {
+      "face": "laman",
+      "dir": "left"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Behold, let us slay our father, and also our brother Nephi, who has taken it upon him to be our ruler and our teacher, who are his elder brethren.",
+      "ref": "1 Nephi 16:37"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "Now, he says that the Lord has talked with him, and also that angels have ministered unto him. But behold, we know that he lies unto us; and he tells us these things, and he worketh many things by his cunning arts, that he may deceive our eyes, thinking, perhaps, that he may lead us away into some strange wilderness; and after he has led us away, he has thought to make himself a king and a ruler over us, that he may do with us according to his will and pleasure.",
+      "ref": "1 Nephi 16:38"
+    },
+    {
+      "narrate": "And after this manner did my brother Laman stir up their hearts to anger.",
+      "ref": "1 Nephi 16:38",
+      "pos": "bottom"
+    },
+    {
+      "calm": -30
+    },
+    {
+      "effect": "shake",
+      "ms": 700
+    },
+    {
+      "effect": "light",
+      "who": "laman"
+    },
+    {
+      "sfx": "vision"
+    },
+    {
+      "narrate": "And it came to pass that the Lord was with us, yea, even the voice of the Lord came and did speak many words unto them, and did chasten them exceedingly; and after they were chastened by the voice of the Lord they did turn away their anger, and did repent of their sins, insomuch that the Lord did bless us again with food, that we did not perish.",
+      "ref": "1 Nephi 16:39",
+      "pos": "bottom"
+    },
+    {
+      "effect": "lightEnd"
+    },
+    {
+      "calm": 100
+    },
+    {
+      "journal": "voice-chastens"
+    },
+    {
+      "flag": "plotEnded"
+    },
+    {
+      "narrate": "And it came to pass that we did again take our journey in the wilderness; and we did travel nearly eastward from that time forth. And we did travel and wade through much affliction in the wilderness; and our women did bear children in the wilderness.",
+      "ref": "1 Nephi 17:1",
+      "pos": "center"
+    },
+    {
+      "objective": "Travel nearly eastward. Follow the Liahona east across the wilderness."
+    },
+    {
+      "save": true
+    },
+    {
+      "fade": "out",
+      "ms": 900
+    },
+    {
+      "goto": "east_road",
+      "x": 2,
+      "y": 7,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 900
+    },
+    {
+      "tip": "Follow the Liahona east. The way is long."
+    }
+  ],
+  "bountiful_arrive": [
+    {
+      "music": "camp"
+    },
+    {
+      "walk": "player",
+      "path": [
+        [
+          12,
+          9
+        ],
+        [
+          18,
+          9
+        ]
+      ]
+    },
+    {
+      "narrate": "And we did come to the land which we called Bountiful, because of its much fruit and also wild honey; and all these things were prepared of the Lord that we might not perish. And we beheld the sea, which we called Irreantum, which, being interpreted, is many waters.",
+      "ref": "1 Nephi 17:5",
+      "pos": "bottom"
+    },
+    {
+      "walk": "player",
+      "path": [
+        [
+          24,
+          9
+        ]
+      ]
+    },
+    {
+      "face": "player",
+      "dir": "right"
+    },
+    {
+      "narrate": "And it came to pass that we did pitch our tents by the seashore; and notwithstanding we had suffered many afflictions and much difficulty, yea, even so much that we cannot write them all, we were exceedingly rejoiced when we came to the seashore; and we called the place Bountiful, because of its much fruit.",
+      "ref": "1 Nephi 17:6",
+      "pos": "bottom"
+    },
+    {
+      "flag": "atBountiful"
+    },
+    {
+      "journal": "bountiful"
+    },
+    {
+      "heal": true
+    },
+    {
+      "calm": 100
+    },
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "The Lord has prepared all these things, that we might not perish.",
+      "ref": "See 1 Nephi 17:5"
+    },
+    {
+      "say": "sariah",
+      "face": "happy",
+      "text": "Fruit, and wild honey, and the sea. My sons, we have come through.",
+      "ref": "See 1 Nephi 17:5-6"
+    },
+    {
+      "objective": "You have reached Bountiful. The end of this part of the journey."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of Chapter 3",
+      "text": "After eight years in the wilderness, the family pitched their tents by the sea Irreantum, in the land Bountiful.\nThank you for playing!"
+    }
+  ],
+  "daughter_nahom": [
+    {
+      "say": "daughter3",
+      "text": "Our father is dead. How much more must we suffer in this wilderness?"
+    }
+  ],
+  "lehi_nahom": [
+    {
+      "say": "lehi",
+      "text": "Ishmael was a faithful man. The Lord will comfort his daughters."
+    }
+  ],
+  "sam_nahom": [
+    {
+      "say": "sam",
+      "text": "Laman is talking with the others by the rocks. I don't like the look of it."
+    }
+  ],
+  "lehi_bountiful": [
+    {
+      "say": "lehi",
+      "text": "Bountiful. Much fruit, and wild honey, all prepared of the Lord."
+    }
+  ],
+  "sam_bountiful": [
+    {
+      "say": "sam",
+      "text": "Eight years, Nephi. And now the sea!"
+    }
+  ],
+  "laman_bountiful": [
+    {
+      "say": "laman",
+      "text": "At least there is food here. Real food."
+    }
+  ],
+  "zoram_bountiful": [
+    {
+      "say": "zoram",
+      "text": "I have kept my oath every step of the way. I am glad I did."
+    }
+  ],
+  "ishmael_grave": [
+    {
+      "narrate": "Ishmael was buried in the place which was called Nahom.",
+      "ref": "1 Nephi 16:34"
+    }
+  ],
+  "eight_years_check": [
+    {
+      "fade": "out",
+      "ms": 1200
+    },
+    {
+      "narrate": "And so great were the blessings of the Lord upon us, that while we did live upon raw meat in the wilderness, our women did give plenty of suck for their children, and were strong, yea, even like unto the men; and they began to bear their journeyings without murmurings.",
+      "ref": "1 Nephi 17:2",
+      "pos": "center"
+    },
+    {
+      "narrate": "And thus we see that the commandments of God must be fulfilled. And if it so be that the children of men keep the commandments of God he doth nourish them, and strengthen them, and provide means whereby they can accomplish the thing which he has commanded them; wherefore, he did provide means for us while we did sojourn in the wilderness.",
+      "ref": "1 Nephi 17:3",
+      "pos": "center"
+    },
+    {
+      "narrate": "Eight years in the wilderness",
+      "pos": "center"
+    },
+    {
+      "narrate": "And we did sojourn for the space of many years, yea, even eight years in the wilderness.",
+      "ref": "1 Nephi 17:4",
+      "pos": "center"
+    },
+    {
+      "journal": "eight-years"
+    },
+    {
+      "fade": "in",
+      "ms": 1600
+    },
+    {
+      "run": "bountiful_arrive"
     }
   ]
 }
