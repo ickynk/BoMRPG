@@ -173,3 +173,18 @@ Enemy pictures are in `assets/enemies/` (128 x 64: idle frame, then hurt frame, 
 
 Add an entry to `data/journal.json` with an `id`, `title`, `ref`, `verses` (number and text,
 word for word) and optional `note` and `discuss`. Then add `{ "journal": "<id>" }` to a script.
+
+## Decor (big pictures over the map)
+A map can show big pictures, like the ship on the Bountiful shore, while flags match:
+
+```json
+"decor": [
+  { "slot": "ship", "img": "ship3", "x": 22, "y": 10, "if": "shipStage3", "solid": [22, 12, 6, 2] },
+  { "slot": "ship", "img": "ship1", "x": 22, "y": 10, "if": "shipStage1", "solid": [22, 12, 6, 2] }
+]
+```
+- `img` is an image key loaded in `src/scenes/BootScene.js` (the ship pictures are `assets/fx/ship1.png` to `ship3.png`).
+- `x`, `y` is the top-left tile. `solid` is `[x, y, width, height]` in tiles that can't be walked through while it shows.
+- Entries with the same `slot` are checked top to bottom and only the first match shows, so put the latest stage first.
+- Decor updates right away when a script sets a flag.
+

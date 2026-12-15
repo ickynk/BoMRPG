@@ -1,5 +1,5 @@
 {
- "_help": "Bountiful, by the sea Irreantum (1 Nephi 17:5-6): much fruit and wild honey. Olive (y) and palm (P) trees, tents by the shore. Chapter 4 (1 Nephi 17:7-22): the path north goes up the mount; forge (E) on the shore; stones by the shore; hunt for skins at the west edge.",
+ "_help": "Bountiful, by the sea Irreantum (1 Nephi 17:5-6): much fruit and wild honey. Olive (y) and palm (P) trees, tents by the shore. Chapter 4 (1 Nephi 17:7-22): the path north goes up the mount; forge (E) on the shore; stones by the shore; hunt for skins at the west edge. Part 15 (18:1-8): ship site on the sand at the bottom right (decor ship1-3 by flag), timber from olive trees, provisions.",
  "name": "Bountiful",
  "music": "camp",
  "rows": [
@@ -13,11 +13,11 @@
   "gggggggg=ggggggggggggggggggss~~~~~",
   "=========ggggggggggggggggggss~~~~~",
   "=========gggggggggggggggggsss~~~~~",
-  "gggggggggggggggggggggggggggss~~~~~",
-  "gyggggPggggyggggPgggggyggggss~~~~~",
-  "ggggggggggggggggggggggggggKgs~~~~~",
-  "gggyggggggPggggggggyggggggggs~~~~~",
-  "gggggggggggggggggggggggggggss~~~~~"
+  "ggggggggggggggggggggggsssssss~~~~~",
+  "gyggggPggggyggggPgggggsssssss~~~~~",
+  "ggggggggggggggggggggggsssssss~~~~~",
+  "gggyggggggPgggggKggyggsssssss~~~~~",
+  "ggggggggggggggggggggggsssssss~~~~~"
  ],
  "respawn": {
   "x": 14,
@@ -49,6 +49,26 @@
      "script": "lehi_mount"
     },
     {
+     "if": [
+      "shipStage3",
+      "gotFruit",
+      "gotHoney",
+      "gotMeat",
+      "gotSeeds"
+     ],
+     "unless": "boarded",
+     "script": "board_ship"
+    },
+    {
+     "if": "shipStage3",
+     "unless": "boarded",
+     "script": "lehi_provisions"
+    },
+    {
+     "if": "shocked",
+     "script": "lehi_building"
+    },
+    {
      "script": "lehi_bountiful"
     }
    ]
@@ -60,6 +80,11 @@
    "y": 6,
    "dir": "down",
    "talk": [
+    {
+     "if": "shipStage3",
+     "unless": "gotSeeds",
+     "script": "seeds"
+    },
     {
      "script": "sariah_shazer"
     }
@@ -144,12 +169,38 @@
   {
    "id": "daughter3",
    "char": "daughter3",
-   "x": 23,
-   "y": 10,
+   "x": 21,
+   "y": 6,
    "dir": "right",
    "talk": [
     {
      "script": "daughter_camp"
+    }
+   ]
+  },
+  {
+   "id": "jacob",
+   "char": "jacob",
+   "x": 11,
+   "y": 7,
+   "dir": "down",
+   "if": "mountCalled",
+   "talk": [
+    {
+     "script": "jacob_talk"
+    }
+   ]
+  },
+  {
+   "id": "joseph",
+   "char": "joseph",
+   "x": 13,
+   "y": 8,
+   "dir": "left",
+   "if": "mountCalled",
+   "talk": [
+    {
+     "script": "joseph_talk"
     }
    ]
   }
@@ -161,11 +212,6 @@
    "script": "forge"
   },
   {
-   "x": 26,
-   "y": 12,
-   "script": "stones"
-  },
-  {
    "x": 0,
    "y": 8,
    "script": "hunt_skins"
@@ -174,6 +220,116 @@
    "x": 0,
    "y": 9,
    "script": "hunt_skins"
+  },
+  {
+   "x": 16,
+   "y": 13,
+   "script": "stones"
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 24,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 25,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 26,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 27,
+   "y": 12,
+   "script": "ship_site"
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 24,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 25,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 26,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "script": "ship_site"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "script": "timber"
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "script": "timber"
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "script": "timber"
+  },
+  {
+   "x": 19,
+   "y": 13,
+   "script": "timber"
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "script": "fruit"
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "script": "fruit"
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "script": "fruit"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "script": "honey"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "script": "honey"
   }
  ],
  "exits": [
@@ -186,6 +342,47 @@
    "ty": 16,
    "dir": "up",
    "sfx": "none"
+  }
+ ],
+ "decor": [
+  {
+   "slot": "ship",
+   "img": "ship3",
+   "x": 22,
+   "y": 10,
+   "if": "shipStage3",
+   "solid": [
+    22,
+    12,
+    6,
+    2
+   ]
+  },
+  {
+   "slot": "ship",
+   "img": "ship2",
+   "x": 22,
+   "y": 10,
+   "if": "shipStage2",
+   "solid": [
+    22,
+    12,
+    6,
+    2
+   ]
+  },
+  {
+   "slot": "ship",
+   "img": "ship1",
+   "x": 22,
+   "y": 10,
+   "if": "shipStage1",
+   "solid": [
+    22,
+    12,
+    6,
+    2
+   ]
   }
  ]
 }

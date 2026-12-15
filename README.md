@@ -132,6 +132,13 @@ Choose **Continue** on the title screen to pick up where you left off.
     into the sea: hold on in an endure battle, then "touch me not" (17:48-52). Many days later
     the Lord shakes them, and Nephi tells them to worship the Lord (17:53-55).
 
+**Part 15: Building the ship (1 Nephi 18:1-8)**
+32. Build the ship in 3 stages on the sand at the bottom right of camp. Cut timber from the
+    olive trees on the west side of camp, pray on the mount when Nephi needs to know how to
+    work the timbers (18:1-3), and work at the ship site. The ship grows each stage until it is
+    finished (18:4). Then gather fruit, wild honey, meat and seeds, and talk to Lehi to go down
+    into the ship with Jacob and Joseph (18:5-8).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

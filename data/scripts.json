@@ -5064,7 +5064,58 @@
       "if": "shipCommanded",
       "then": [
         {
-          "narrate": "The place on the mount where Nephi cries unto the Lord."
+          "if": "shocked",
+          "unless": "shipStage3",
+          "then": [
+            {
+              "if": "prayedShip",
+              "then": [
+                {
+                  "narrate": "Nephi has prayed. Now he knows how to work the timbers."
+                }
+              ],
+              "else": [
+                {
+                  "effect": "light",
+                  "x": 11,
+                  "y": 1
+                },
+                {
+                  "if": "prayedOnce",
+                  "then": [
+                    {
+                      "narrate": "Nephi prays, and the Lord shows him how to work the timbers of the ship.",
+                      "ref": "See 1 Nephi 18:1"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "narrate": "And I, Nephi, did go into the mount oft, and I did pray oft unto the Lord; wherefore the Lord showed unto me great things.",
+                      "ref": "1 Nephi 18:3",
+                      "pos": "bottom"
+                    },
+                    {
+                      "flag": "prayedOnce"
+                    }
+                  ]
+                },
+                {
+                  "effect": "lightEnd"
+                },
+                {
+                  "flag": "prayedShip"
+                },
+                {
+                  "objective": "Go back down and work on the ship (the sand at the bottom right of camp). Bring timber from the olive trees."
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "narrate": "The place on the mount where Nephi cries unto the Lord."
+            }
+          ]
         }
       ],
       "else": [
@@ -5149,34 +5200,63 @@
   ],
   "hunt_skins": [
     {
-      "if": "shipCommanded",
-      "unless": "gotSkins",
+      "if": "shipStage3",
+      "unless": "gotMeat",
       "then": [
         {
-          "narrate": "Nephi goes up the path into the wilderness to hunt beasts for their skins."
+          "narrate": "Nephi goes up the path to hunt meat for the voyage."
         },
         {
           "battle": "hunt",
           "ifWon": [
             {
-              "narrate": "He brings back the skins of the beasts, enough to make a bellows.",
-              "ref": "See 1 Nephi 17:11"
+              "narrate": "He brings back meat from the wilderness.",
+              "ref": "See 1 Nephi 18:6"
             },
             {
               "sfx": "item"
             },
             {
-              "flag": "gotSkins"
+              "flag": "gotMeat"
             },
             {
-              "run": "ship_supplies"
+              "run": "provisions_check"
             }
           ]
         }
       ],
       "else": [
         {
-          "narrate": "The path leads back into the wilderness."
+          "if": "shipCommanded",
+          "unless": "gotSkins",
+          "then": [
+            {
+              "narrate": "Nephi goes up the path into the wilderness to hunt beasts for their skins."
+            },
+            {
+              "battle": "hunt",
+              "ifWon": [
+                {
+                  "narrate": "He brings back the skins of the beasts, enough to make a bellows.",
+                  "ref": "See 1 Nephi 17:11"
+                },
+                {
+                  "sfx": "item"
+                },
+                {
+                  "flag": "gotSkins"
+                },
+                {
+                  "run": "ship_supplies"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "narrate": "The path leads back into the wilderness."
+            }
+          ]
         }
       ]
     }
@@ -5845,6 +5925,455 @@
       "say": "laman",
       "face": "worried",
       "text": "The Lord is with you, Nephi. We felt it. We will work."
+    }
+  ],
+  "ship_site": [
+    {
+      "if": "boarded",
+      "then": [
+        {
+          "narrate": "The ship, loaded and ready."
+        }
+      ],
+      "else": [
+        {
+          "if": "shipStage3",
+          "then": [
+            {
+              "narrate": "The ship is finished. Its workmanship is exceedingly fine.",
+              "ref": "See 1 Nephi 18:4"
+            }
+          ],
+          "else": [
+            {
+              "if": "shocked",
+              "then": [
+                {
+                  "if": "haveTimber",
+                  "then": [
+                    {
+                      "if": "shipStage2",
+                      "then": [
+                        {
+                          "if": "prayedShip",
+                          "then": [
+                            {
+                              "sfx": "impact"
+                            },
+                            {
+                              "wait": 250
+                            },
+                            {
+                              "sfx": "impact"
+                            },
+                            {
+                              "fade": "out",
+                              "ms": 700
+                            },
+                            {
+                              "wait": 300
+                            },
+                            {
+                              "sfx": "impact"
+                            },
+                            {
+                              "flag": "shipStage3"
+                            },
+                            {
+                              "unflag": "haveTimber"
+                            },
+                            {
+                              "fade": "in",
+                              "ms": 700
+                            },
+                            {
+                              "narrate": "The planks are fitted, the mast is raised, and the sail is set."
+                            },
+                            {
+                              "narrate": "And it came to pass that after I had finished the ship, according to the word of the Lord, my brethren beheld that it was good, and that the workmanship thereof was exceedingly fine; wherefore, they did humble themselves again before the Lord.",
+                              "ref": "1 Nephi 18:4",
+                              "pos": "bottom"
+                            },
+                            {
+                              "unflag": "prayedShip"
+                            },
+                            {
+                              "journal": "manner-of-the-lord"
+                            },
+                            {
+                              "say": "sam",
+                              "face": "happy",
+                              "text": "It is finished, Nephi! I never saw a ship like it."
+                            },
+                            {
+                              "say": "laman",
+                              "face": "calm",
+                              "text": "It is good. The Lord has truly shown you how."
+                            },
+                            {
+                              "narrate": "And it came to pass that the voice of the Lord came unto my father, that we should arise and go down into the ship.",
+                              "ref": "1 Nephi 18:5",
+                              "pos": "center"
+                            },
+                            {
+                              "objective": "Gather provisions: fruit (palm trees), wild honey (olive trees at the north of camp), meat (hunt on the west path), and seeds (ask Sariah)."
+                            },
+                            {
+                              "save": true
+                            }
+                          ],
+                          "else": [
+                            {
+                              "narrate": "Nephi does not yet know how to work these timbers. He must go into the mount and pray.",
+                              "ref": "See 1 Nephi 18:3"
+                            },
+                            {
+                              "objective": "Pray at the stones on top of the mount (path north of camp), then come back to the ship site."
+                            }
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "if": "shipStage1",
+                          "then": [
+                            {
+                              "sfx": "impact"
+                            },
+                            {
+                              "wait": 250
+                            },
+                            {
+                              "sfx": "impact"
+                            },
+                            {
+                              "fade": "out",
+                              "ms": 700
+                            },
+                            {
+                              "wait": 300
+                            },
+                            {
+                              "sfx": "impact"
+                            },
+                            {
+                              "flag": "shipStage2"
+                            },
+                            {
+                              "unflag": "haveTimber"
+                            },
+                            {
+                              "fade": "in",
+                              "ms": 700
+                            },
+                            {
+                              "narrate": "Now I, Nephi, did not work the timbers after the manner which was learned by men, neither did I build the ship after the manner of men; but I did build it after the manner which the Lord had shown unto me; wherefore, it was not after the manner of men.",
+                              "ref": "1 Nephi 18:2",
+                              "pos": "bottom"
+                            },
+                            {
+                              "objective": "Cut timber once more. Before you finish the ship, pray again on the mount."
+                            },
+                            {
+                              "save": true
+                            }
+                          ],
+                          "else": [
+                            {
+                              "if": "prayedShip",
+                              "then": [
+                                {
+                                  "sfx": "impact"
+                                },
+                                {
+                                  "wait": 250
+                                },
+                                {
+                                  "sfx": "impact"
+                                },
+                                {
+                                  "fade": "out",
+                                  "ms": 700
+                                },
+                                {
+                                  "wait": 300
+                                },
+                                {
+                                  "sfx": "impact"
+                                },
+                                {
+                                  "flag": "shipStage1"
+                                },
+                                {
+                                  "unflag": "haveTimber"
+                                },
+                                {
+                                  "fade": "in",
+                                  "ms": 700
+                                },
+                                {
+                                  "narrate": "And it came to pass that they did worship the Lord, and did go forth with me; and we did work timbers of curious workmanship. And the Lord did show me from time to time after what manner I should work the timbers of the ship.",
+                                  "ref": "1 Nephi 18:1",
+                                  "pos": "bottom"
+                                },
+                                {
+                                  "unflag": "prayedShip"
+                                },
+                                {
+                                  "objective": "The keel is laid. Cut more timber from the olive trees on the west side of camp."
+                                },
+                                {
+                                  "save": true
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "narrate": "Nephi does not yet know how to work these timbers. He must go into the mount and pray.",
+                                  "ref": "See 1 Nephi 18:3"
+                                },
+                                {
+                                  "objective": "Pray at the stones on top of the mount (path north of camp), then come back to the ship site."
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "narrate": "Nephi needs timber for the next part of the ship. Cut it from the olive trees on the west side of camp."
+                    },
+                    {
+                      "objective": "Cut timber from an olive tree on the west side of camp."
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "if": "madeTools",
+                  "then": [
+                    {
+                      "narrate": "A good place by the shore to build a ship."
+                    }
+                  ],
+                  "else": [
+                    {
+                      "narrate": "Sand by the shore."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "timber": [
+    {
+      "if": "shocked",
+      "unless": "shipStage3",
+      "then": [
+        {
+          "if": "haveTimber",
+          "then": [
+            {
+              "narrate": "Nephi already has timber to work."
+            }
+          ],
+          "else": [
+            {
+              "narrate": "Nephi and his brothers cut timber from the tree."
+            },
+            {
+              "sfx": "impact"
+            },
+            {
+              "flag": "haveTimber"
+            },
+            {
+              "objective": "Take the timber to the ship site on the sand at the bottom right of camp."
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "narrate": "An olive tree."
+        }
+      ]
+    }
+  ],
+  "fruit": [
+    {
+      "if": "shipStage3",
+      "unless": "gotFruit",
+      "then": [
+        {
+          "narrate": "Nephi gathers much fruit for the voyage.",
+          "ref": "See 1 Nephi 18:6"
+        },
+        {
+          "sfx": "item"
+        },
+        {
+          "flag": "gotFruit"
+        },
+        {
+          "run": "provisions_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "A palm tree heavy with fruit."
+        }
+      ]
+    }
+  ],
+  "honey": [
+    {
+      "if": "shipStage3",
+      "unless": "gotHoney",
+      "then": [
+        {
+          "narrate": "Wild honey, in abundance.",
+          "ref": "See 1 Nephi 18:6"
+        },
+        {
+          "sfx": "item"
+        },
+        {
+          "flag": "gotHoney"
+        },
+        {
+          "run": "provisions_check"
+        }
+      ],
+      "else": [
+        {
+          "narrate": "Bees hum around this olive tree."
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    {
+      "say": "sariah",
+      "face": "happy",
+      "text": "Here are the seeds we carried all the way from the land of Jerusalem. Keep them safe for the promised land.",
+      "ref": "See 1 Nephi 18:6, 24"
+    },
+    {
+      "sfx": "item"
+    },
+    {
+      "flag": "gotSeeds"
+    },
+    {
+      "run": "provisions_check"
+    }
+  ],
+  "provisions_check": [
+    {
+      "if": [
+        "gotFruit",
+        "gotHoney",
+        "gotMeat",
+        "gotSeeds"
+      ],
+      "then": [
+        {
+          "objective": "Everything is ready. Talk to Lehi to go down into the ship."
+        }
+      ],
+      "else": [
+        {
+          "objective": "Gather provisions: fruit (palm trees), wild honey (olive trees at the north of camp), meat (hunt on the west path), and seeds (ask Sariah). Then talk to Lehi."
+        }
+      ]
+    }
+  ],
+  "lehi_building": [
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "The Lord shows you the way, my son, a little at a time. Keep going up into the mount."
+    }
+  ],
+  "lehi_provisions": [
+    {
+      "say": "lehi",
+      "face": "calm",
+      "text": "Prepare all things as the Lord commanded: fruit, meat, honey, and our seeds. Then we will go down into the ship.",
+      "ref": "See 1 Nephi 18:6"
+    }
+  ],
+  "jacob_talk": [
+    {
+      "say": "jacob",
+      "text": "Are we really going to ride on the big ship?"
+    }
+  ],
+  "joseph_talk": [
+    {
+      "say": "joseph",
+      "text": "Nephi! Nephi! Can I help carry something?"
+    }
+  ],
+  "board_ship": [
+    {
+      "say": "lehi",
+      "face": "happy",
+      "text": "All is prepared. Come, let us go down into the ship.",
+      "ref": "See 1 Nephi 18:5"
+    },
+    {
+      "narrate": "And it came to pass that on the morrow, after we had prepared all things, much fruits and meat from the wilderness, and honey in abundance, and provisions according to that which the Lord had commanded us, we did go down into the ship, with all our loading and our seeds, and whatsoever thing we had brought with us, every one according to his age; wherefore, we did all go down into the ship, with our wives and our children.",
+      "ref": "1 Nephi 18:6",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And now, my father had begat two sons in the wilderness; the elder was called Jacob and the younger Joseph.",
+      "ref": "1 Nephi 18:7",
+      "pos": "bottom"
+    },
+    {
+      "say": "sariah",
+      "face": "calm",
+      "text": "Jacob, Joseph, stay close to me now."
+    },
+    {
+      "fade": "out",
+      "ms": 1000
+    },
+    {
+      "flag": "boarded"
+    },
+    {
+      "narrate": "And it came to pass after we had all gone down into the ship, and had taken with us our provisions and things which had been commanded us, we did put forth into the sea and were driven forth before the wind towards the promised land.",
+      "ref": "1 Nephi 18:8",
+      "pos": "center"
+    },
+    {
+      "journal": "into-the-ship"
+    },
+    {
+      "fade": "in",
+      "ms": 800
+    },
+    {
+      "objective": "The family has put forth into the sea. Next: the voyage (part 16)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 15",
+      "text": "Nephi built the ship after the manner the Lord showed him, and the family put forth into the sea.\nThank you for playing!\nNext: the voyage."
     }
   ]
 }

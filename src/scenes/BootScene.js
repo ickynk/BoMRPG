@@ -1,7 +1,7 @@
 // Loads every data file and image, builds walk animations, then opens the title screen.
 import { Audio } from '../systems/Audio.js';
 
-export const DATA_VERSION = '2026-12-15h';
+export const DATA_VERSION = '2026-12-15i';
 
 export const DIRS = ['down', 'left', 'right', 'up']; // row order in every walk sheet
 
@@ -31,6 +31,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('tiles', 'assets/tiles/tileset.png');
     this.load.image('glow', 'assets/fx/glow.png');
     this.load.image('book', 'assets/fx/book.png');
+    for (const n of [1, 2, 3]) this.load.image('ship' + n, `assets/fx/ship${n}.png`);
     this.load.image('tempter', 'assets/enemies/tempter.png');
 
     // Once the character list arrives, queue each character's images.

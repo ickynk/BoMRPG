@@ -67,6 +67,8 @@ export class WorldScene extends Phaser.Scene {
     // Clear the old map.
     this.mapObjects.forEach((o) => o.destroy());
     this.mapObjects = [];
+    (this.decorImgs || []).forEach((o) => o.destroy());
+    this.decorImgs = [];
     for (const [key, a] of Object.entries(this.actors)) if (key !== 'player') a.destroy();
     this.actors = { player: this.player };
     this.stopEffects();
@@ -97,6 +99,8 @@ export class WorldScene extends Phaser.Scene {
     this.physics.world.setBounds(0, 0, w * TILE, h * TILE);
     this.cameras.main.setBounds(0, 0, w * TILE, h * TILE);
     this.mapObjects.push(this.physics.add.collider(this.player, layer));
+    this.decorBlocked = null;
+    this.setupDecor();
 
     // Characters on this map.
     for (const n of m.npcs || []) {
@@ -630,8 +634,10 @@ export class WorldScene extends Phaser.Scene {
       await ui.showNarration({ text: c.narrate, ref: c.ref, pos: c.pos });
     } else if (c.flag) {
       State.set(c.flag);
+      this.setupDecor();
     } else if (c.unflag) {
       State.set(c.unflag, false);
+      this.setupDecor();
     } else if (c.journal) {
       if (State.addJournal(c.journal)) ui.journalAdded(c.journal);
     } else if (c.objective !== undefined) {
@@ -728,6 +734,41 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // ---------- visual effects ----------
+  // Map "decor": big pictures drawn over the tiles while their flags match, e.g. the ship
+  // on the shore at each stage of building. { img, x, y, if/unless, solid: [x, y, w, h] }
+  // The first matching entry for each "slot" wins (entries without a slot each count alone).
+  setupDecor() {
+    if (!this.layer || !this.mapData) return;
+    (this.decorImgs || []).forEach((o) => o.destroy());
+    this.decorImgs = [];
+    const blocked = new Set();
+    const used = new Set();
+    for (const d of this.mapData.decor || []) {
+      if (d.slot && used.has(d.slot)) continue;
+      if (!State.check(d)) continue;
+      if (d.slot) used.add(d.slot);
+      const img = this.add.image(d.x * TILE, d.y * TILE, d.img).setOrigin(0, 0);
+      img.setDepth(d.y * TILE + img.height - 8);
+      this.decorImgs.push(img);
+      if (d.solid) {
+        const [sx, sy, sw, sh] = d.solid;
+        for (let y = sy; y < sy + sh; y++) for (let x = sx; x < sx + sw; x++) blocked.add(x + ',' + y);
+      }
+    }
+    // Tiles under decor become solid; tiles no longer covered go back to their legend setting.
+    const prev = this.decorBlocked || new Set();
+    for (const k of new Set([...prev, ...blocked])) {
+      const [x, y] = k.split(',').map(Number);
+      const t = this.layer.getTileAt(x, y);
+      if (!t) continue;
+      const ch = this.rows[y][x];
+      const solid = blocked.has(k) || !!(this.legend[ch] && this.legend[ch].solid);
+      t.setCollision(solid, solid, solid, solid, false);
+    }
+    this.decorBlocked = blocked;
+    this.layer.calculateFacesWithin(0, 0, this.rows[0].length, this.rows.length);
+  }
+
   async effect(c) {
     if (c.effect === 'pillar') {
       const x = c.x * TILE + TILE / 2, y = c.y * TILE + TILE / 2;

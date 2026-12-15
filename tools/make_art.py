@@ -652,6 +652,73 @@ def make_townsfolk():
         im.save(os.path.join(out_dir, f"{name}_walk.png"))
 
 
+# ---------- children: Nephi's walk template shrunk and recolored ----------
+CHILDREN = {
+    "jacob": {ROBE: (170, 130, 80), BELT: (230, 220, 200)},
+    "joseph": {ROBE: (110, 140, 90), BELT: (220, 200, 150)},
+    "child_boy": {ROBE: (90, 120, 150), BELT: (210, 190, 140)},
+    "child_girl": {ROBE: (190, 120, 120), BELT: (240, 230, 210), SKIN: (200, 155, 115)},
+}
+
+
+def make_children():
+    src = Image.open(os.path.join(ROOT, "assets/characters/nephi/nephi_walk.png")).convert("RGBA")
+    out_dir = os.path.join(ROOT, "assets/characters/townsfolk")
+    for name, remap in CHILDREN.items():
+        im = src.copy()
+        px = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, a = px[x, y]
+                if (r, g, b) in remap and a == 255:
+                    px[x, y] = remap[(r, g, b)] + (255,)
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        for fy in range(4):
+            for fx in range(3):
+                fr = im.crop((fx * 32, fy * 48, fx * 32 + 32, fy * 48 + 48)).resize((22, 33), Image.NEAREST)
+                out.paste(fr, (fx * 32 + 5, fy * 48 + 15), fr)
+        out.save(os.path.join(out_dir, f"{name}_walk.png"))
+
+
+# ---------- the ship Nephi builds (1 Nephi 18:1-4), drawn in 3 stages, 192 x 128 ----------
+WOOD, WOOD_D, WOOD_L = (130, 90, 55), (90, 60, 35), (170, 125, 80)
+
+
+def ship_image(stage):
+    im = Image.new("RGBA", (192, 128), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if stage < 4:
+        for x in (30, 70, 110, 150):  # wooden stocks on the sand
+            d.rectangle([x, 112, x + 14, 124], fill=(120, 100, 80), outline=OUT)
+    if stage == 1 or stage == 2:
+        d.rectangle([14, 100, 180, 111], fill=WOOD, outline=OUT)            # keel
+        d.polygon([(172, 100), (184, 58), (190, 60), (181, 104)], fill=WOOD, outline=OUT)  # stem
+        d.polygon([(14, 100), (6, 66), (12, 64), (22, 100)], fill=WOOD, outline=OUT)      # sternpost
+    if stage == 2:
+        for i, x in enumerate(range(30, 172, 16)):
+            h = 34 - abs(i - 4) * 3
+            d.line([(x, 100), (x - 4, 100 - h // 2), (x - 2, 100 - h)], fill=WOOD_D, width=4)
+            d.line([(x, 100), (x - 4, 100 - h // 2), (x - 2, 100 - h)], fill=WOOD_L, width=2)
+        d.line([(24, 70), (176, 70)], fill=WOOD_D, width=3)
+    if stage >= 3:
+        hull = [(4, 62), (188, 54), (178, 92), (160, 110), (30, 110), (12, 94)]
+        d.polygon(hull, fill=WOOD, outline=OUT)
+        for y in (70, 80, 90, 100):
+            d.line([(10, y), (182, y - 6 + (y - 70) // 6)], fill=WOOD_D)
+        d.line([(4, 62), (188, 54)], fill=WOOD_L, width=3)
+        d.rectangle([94, 2, 99, 62], fill=WOOD_D, outline=OUT)             # mast
+        d.polygon([(70, 10), (124, 10), (128, 52), (66, 52)], fill=(236, 226, 196), outline=OUT)  # sail
+        d.line([(97, 10), (97, 52)], fill=(200, 190, 160))
+        d.line([(97, 2), (8, 60)], fill=(80, 60, 40))
+        d.line([(97, 2), (186, 54)], fill=(80, 60, 40))
+    return im
+
+
+def make_ship():
+    for st in (1, 2, 3):
+        ship_image(st).save(os.path.join(ROOT, f"assets/fx/ship{st}.png"))
+
+
 def make_fx():
     size = 64
     glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
@@ -784,6 +851,8 @@ def make_tempter():
 if __name__ == "__main__":
     make_tileset()
     make_townsfolk()
+    make_children()
+    make_ship()
     make_fx()
     make_enemies()
     make_tempter()
