@@ -3,6 +3,7 @@ import { Controls } from '../systems/Controls.js';
 import { State } from '../systems/State.js';
 import { Audio } from '../systems/Audio.js';
 import { openSettings } from '../systems/SettingsPanel.js';
+import { Touch } from '../systems/Touch.js';
 
 export const FONT = 'Georgia, "Times New Roman", serif';
 
@@ -44,7 +45,10 @@ export class TitleScene extends Phaser.Scene {
     this.index = 0;
     this.refresh();
 
-    this.add.text(W / 2, H - 40, 'Arrows / WASD: move     Enter / Space: talk     J: Scripture journal     Esc: menu     Gamepad works too',
+    const help = Touch.enabled
+      ? 'D-pad: move     A: talk / choose     B: back     Book: Scripture journal     Menu: menu'
+      : 'Arrows / WASD: move     Enter / Space: talk     J: Scripture journal     Esc: menu     Gamepad works too';
+    this.add.text(W / 2, H - 40, help,
       { fontFamily: FONT, fontSize: '16px', color: '#aab0c8' }).setOrigin(0.5);
 
     this.input.on('pointerdown', () => { if (!this.settings) this.options[this.index].act(); });

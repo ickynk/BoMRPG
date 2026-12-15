@@ -160,6 +160,16 @@ Choose **Continue** on the title screen to pick up where you left off.
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 
+## Playing on a phone or tablet
+Open the game's web address in the phone's browser. On touch screens, buttons appear on screen:
+- **D-pad** (bottom left) to walk and move through menus.
+- **A** to talk, read on and choose. **B** to go back.
+- **Book** opens the Scripture journal. **Menu** opens the menu.
+- **Hold Menu for 1.5 seconds** to open the dev menu.
+It works sideways (landscape, best) or upright (portrait: the game sits at the top and the buttons
+underneath). Tip: use "Add to Home Screen" in the browser's share menu to open it full screen.
+Add `?touch=1` to the address to force the buttons on (for example on a touch laptop), or `?touch=0` to hide them.
+
 ## Dev menu (for testing)
 Press **F2** (or the **`** key, top left of the keyboard) at any time to open or close it.
 - **Stats:** change each person's level, Health and Faith, add bonus Strength, Spirit, Speed or
