@@ -86,6 +86,12 @@ Choose **Continue** on the title screen to pick up where you left off.
 24. Ishmael's wife, a daughter and a son plead; the brothers bow down. Choose to forgive (7:19-21).
     Back at the tent, the family gives thanks (7:22).
 
+**Part 8: Lehi's dream (1 Nephi 8 to 10)**
+25. Talk to Lehi at camp. His dream plays as a cutscene with the verses: the man in a white robe
+    (shown as light), the dark and dreary waste, the tree, the river, the rod of iron, the mist of
+    darkness, and the great and spacious building (8:2-35). Then Lehi exhorts Laman and Lemuel,
+    prophesies of the Messiah, and Nephi desires to see for himself (8:36-10:22).
+
 Chapter 1's Jerusalem is now the big city map: the road west from Lehi's estate leads in
 through an east gate (walled up once the family leaves), and the well is in the town square.
 

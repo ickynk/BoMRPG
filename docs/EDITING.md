@@ -52,7 +52,7 @@ A script is a list of steps that run in order:
 | `{ "journal": "lehi-vision" }` | Adds a Scripture journal entry (see `data/journal.json`) |
 | `{ "fade": "out", "ms": 800, "color": "white" }` | Fades the screen out or `in` |
 | `{ "wait": 1000 }` | Pauses (milliseconds; 1000 = 1 second) |
-| `{ "goto": "jerusalem_street", "x": 6, "y": 3, "dir": "down" }` | Moves Nephi to another map |
+| `{ "goto": "jerusalem_city", "x": 29, "y": 39, "dir": "up" }` | Moves Nephi to another map |
 | `{ "show": "lehi", "x": 9, "y": 13, "dir": "up" }` / `{ "hide": "lehi" }` | Shows or hides a character |
 | `{ "walk": "lehi", "path": [[9, 6], [12, 6]] }` | Walks a character through tile positions |
 | `{ "place": "player", "x": 13, "y": 3, "dir": "left" }` | Jumps a character to a tile |
