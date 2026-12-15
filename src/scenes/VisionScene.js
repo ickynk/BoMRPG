@@ -25,6 +25,7 @@ export class VisionScene extends Phaser.Scene {
     const cx = W / 2;
 
     if (name.startsWith('dream')) return this.dream(name);
+    if (name.startsWith('nv')) return this.nephiVision(name);
     if (name === 'start') {
       this.layer = this.add.container(0, 0);
       this.scene.get('UI').setHudVisible(false);
@@ -360,6 +361,213 @@ export class VisionScene extends Phaser.Scene {
 
     if (name === 'dreamEnd') {
       this.dreamState = null;
+      return this.step('end');
+    }
+  }
+
+  // ---------- Nephi's vision (1 Nephi 11-14), a cutscene with narration ----------
+  // Out of reverence, the Spirit of the Lord, the angel, Mary and the child, the Lamb of God,
+  // the dove and the twelve are all shown only as light.
+  softLight(x, y, size, tint, alpha = 0.9) {
+    size *= 2; // big enough to read clearly at a glance
+    const halo = this.glow(x, y, size * 2, tint, 0);
+    const core = this.glow(x, y, size, 0xffffff, 0);
+    this.tweens.add({ targets: [halo, core], alpha, duration: 1200 });
+    this.tweens.add({ targets: halo, scale: size * 2.4, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.InOut', delay: 1200 });
+    return { halo, core, all: [halo, core] };
+  }
+
+  async nephiVision(name) {
+    const { width: W } = this.scale;
+    const V = this.nv || (this.nv = {});
+    const sleep = (ms) => new Promise((r) => this.time.delayedCall(ms, r));
+    const fadeAway = (objs, ms = 900) => this.tween({ targets: objs, alpha: 0, duration: ms });
+
+    if (name === 'nvStart') {
+      // Caught away into an exceedingly high mountain (11:1).
+      this.layer = this.add.container(0, 0);
+      this.scene.get('UI').setHudVisible(false);
+      const bg = this.add.graphics();
+      bg.fillGradientStyle(0x1c2a5c, 0x1c2a5c, 0xe8b88a, 0xe8b88a, 1).fillRect(0, 0, W, 480);
+      bg.fillStyle(0x2a2238, 1).fillRect(0, 480, W, 240);
+      this.layer.add(bg);
+      const m = this.add.graphics();
+      m.fillStyle(0x3a3048, 1).fillTriangle(140, 480, 640, 300, 1140, 480);
+      m.fillStyle(0x4a3e58, 1).fillTriangle(420, 400, 640, 300, 860, 400);
+      this.layer.add(m);
+      V.nephi = this.add.sprite(640, 312, 'walk-nephi', 10).setOrigin(0.5, 1).setScale(2);
+      this.layer.add(V.nephi);
+      return;
+    }
+    if (!this.layer) return;
+
+    if (name === 'nvSpirit') {
+      // The Spirit of the Lord, in the form of a man (11:2, 11), shown as light.
+      V.spirit = this.softLight(560, 250, 0.35, 0xe8f0ff);
+      Audio.sfx('vision');
+      await sleep(1200);
+      return;
+    }
+    if (name === 'nvTree') {
+      // A tree whose whiteness exceeds the driven snow (11:8).
+      const t = this.add.graphics();
+      t.fillStyle(0x7a6a5a, 1).fillRect(950, 230, 18, 90);
+      t.fillStyle(0xf4f6ff, 1).fillCircle(959, 200, 60).fillCircle(915, 225, 38).fillCircle(1003, 225, 38);
+      t.setAlpha(0);
+      this.layer.add(t);
+      V.tree = [t, this.glow(959, 205, 1.6, 0xffffff, 0)];
+      await this.tween({ targets: V.tree, alpha: (o) => (o === t ? 1 : 0.6), duration: 1600 });
+      return;
+    }
+    if (name === 'nvSpiritGone') {
+      // He looked as if to look upon him, and saw him not (11:12).
+      await fadeAway([...V.spirit.all, ...V.tree], 1200);
+      return;
+    }
+    if (name === 'nvCities') {
+      // Jerusalem, other cities, and Nazareth (11:13).
+      const c = this.add.graphics();
+      const city = (x, w, col) => { c.fillStyle(col, 1); for (let i = 0; i < w; i += 22) c.fillRect(x + i, 470 - 20 - ((i * 7) % 30), 18, 20 + ((i * 7) % 30)); };
+      city(60, 200, 0x5a4a52); city(340, 120, 0x54464e); city(880, 260, 0x5e4e56);
+      c.setAlpha(0);
+      this.layer.add(c);
+      V.cities = c;
+      V.nazareth = { x: 940, y: 420 };
+      await this.tween({ targets: c, alpha: 1, duration: 1400 });
+      return;
+    }
+    if (name === 'nvAngel') {
+      // An angel came down and stood before him (11:14), shown as light.
+      V.angel = this.softLight(720, 60, 0.3, 0xfff6e0);
+      await this.tween({ targets: V.angel.all, y: 250, duration: 1800, ease: 'Sine.Out' });
+      return;
+    }
+    if (name === 'nvMother') {
+      // In Nazareth, the mother of the Son of God (11:13, 18), shown as a soft light.
+      V.mother = this.softLight(V.nazareth.x, V.nazareth.y, 0.28, 0xcfe0ff);
+      await sleep(1200);
+      return;
+    }
+    if (name === 'nvChild') {
+      // Bearing a child in her arms (11:20): a small, bright light.
+      V.child = this.softLight(V.nazareth.x, V.nazareth.y - 6, 0.14, 0xfff4c0, 1);
+      this.cameras.main.flash(300, 255, 250, 230);
+      await sleep(1200);
+      return;
+    }
+    if (name === 'nvAmong') {
+      // The Son of God going forth among the children of men; many worship him (11:24).
+      await fadeAway([...V.mother.all, ...V.child.all, V.cities]);
+      const folk = ['townsman', 'townswoman', 'merchant', 'elder', 'guard', 'townsman', 'townswoman', 'elder'];
+      V.folk = folk.map((k, i) => {
+        const p = this.add.sprite(300 + i * 90, 470, 'walk-' + k, 10).setOrigin(0.5, 1).setScale(1.6).setAlpha(0);
+        this.layer.add(p);
+        return p;
+      });
+      V.lamb = this.softLight(220, 420, 0.3, 0xfff6d8);
+      this.tweens.add({ targets: V.folk, alpha: 1, duration: 800 });
+      await this.tween({ targets: V.lamb.all, x: 640, duration: 2600, ease: 'Sine.InOut' });
+      V.folk.forEach((p) => p.setScale(1.6, 1.25)); // kneeling
+      await sleep(600);
+      return;
+    }
+    if (name === 'nvRod') {
+      // The rod of iron is the word of God, leading to the fountain and the tree (11:25).
+      const g = this.add.graphics();
+      g.fillStyle(0x50565e, 1).fillRect(200, 380, 700, 6);
+      g.fillStyle(0x6aa0e0, 1).fillCircle(950, 384, 22);
+      g.setAlpha(0);
+      this.layer.add(g);
+      V.rod = [g, this.glow(950, 300, 1.4, 0xffffff, 0)];
+      await this.tween({ targets: V.rod, alpha: (o) => (o === g ? 1 : 0.6), duration: 1400 });
+      return;
+    }
+    if (name === 'nvBaptism') {
+      // Baptized of the prophet; the Holy Ghost in the form of a dove (11:27).
+      await fadeAway([...V.rod, ...V.folk]);
+      V.folk.forEach((p) => p.setScale(1.6));
+      const river = this.add.graphics();
+      river.fillStyle(0x3f78c0, 1).fillRect(0, 440, W, 34);
+      river.setAlpha(0);
+      this.layer.add(river);
+      V.river = river;
+      V.prophet = this.add.sprite(560, 470, 'walk-elder', 7).setOrigin(0.5, 1).setScale(1.8).setAlpha(0);
+      this.layer.add(V.prophet);
+      await this.tween({ targets: [river, V.prophet], alpha: 1, duration: 1000 });
+      await this.tween({ targets: V.lamb.all, x: 620, y: 440, duration: 1400 });
+      const dove = this.glow(620, 40, 0.18, 0xffffff, 0.95);
+      await this.tween({ targets: dove, y: 400, duration: 2200, ease: 'Sine.Out' });
+      V.dove = dove;
+      return;
+    }
+    if (name === 'nvTwelve') {
+      // Twelve others following him (11:29).
+      await fadeAway([V.river, V.prophet, V.dove]);
+      V.twelve = [];
+      for (let i = 0; i < 12; i++) {
+        const g = this.glow(560 - i * 30, 430 - (i % 2) * 18, 0.12, 0xe8f0ff, 0);
+        V.twelve.push(g);
+      }
+      await this.tween({ targets: V.twelve, alpha: 0.9, duration: 900, delay: this.tweens.stagger(90) });
+      await this.tween({ targets: [...V.lamb.all, ...V.twelve], x: '+=260', duration: 2200, ease: 'Sine.InOut' });
+      return;
+    }
+    if (name === 'nvHeal') {
+      // Angels ministering; the sick healed by the power of the Lamb of God (11:30-31).
+      const lights = [];
+      for (let i = 0; i < 18; i++) lights.push(this.glow(100 + i * 60, -20, 0.12, 0xfff6e0, 0.9));
+      await this.tween({ targets: lights, y: () => Phaser.Math.Between(150, 420), duration: 2000, delay: this.tweens.stagger(60) });
+      V.heal = lights;
+      await sleep(600);
+      return;
+    }
+    if (name === 'nvCross') {
+      // Lifted up upon the cross and slain for the sins of the world (11:33).
+      await fadeAway([...V.heal, ...V.twelve]);
+      const dim = this.add.rectangle(0, 0, W, 480, 0x000000, 0).setOrigin(0);
+      this.layer.add(dim);
+      V.dim = dim;
+      const hill = this.add.graphics();
+      hill.fillStyle(0x1a1620, 1).fillEllipse(640, 480, 520, 140);
+      hill.fillStyle(0x0c0a10, 1).fillRect(636, 330, 8, 90).fillRect(612, 352, 56, 7);
+      hill.setAlpha(0);
+      this.layer.add(hill);
+      V.hill = hill;
+      this.tweens.add({ targets: V.lamb.all, x: 640, y: 360, duration: 1400 });
+      await this.tween({ targets: [dim, hill], alpha: 1, fillAlpha: 0.6, duration: 1800 });
+      await this.tween({ targets: V.lamb.all, alpha: 0.15, duration: 2200 });
+      return;
+    }
+    if (name === 'nvBuilding') {
+      // The great and spacious building, the pride of the world; it fell (11:35-36).
+      await fadeAway([V.hill, ...V.lamb.all, ...V.folk, V.dim]);
+      const b = this.add.graphics();
+      b.fillStyle(0xd8cdb8, 1).fillRect(440, 80, 400, 170);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) b.fillStyle(0xffe6a0, 1).fillRect(458 + c * 48, 104 + r * 46, 24, 28);
+      b.setAlpha(0);
+      this.layer.add(b);
+      V.building = b;
+      await this.tween({ targets: b, alpha: 1, duration: 1200 });
+      return;
+    }
+    if (name === 'nvFall') {
+      this.cameras.main.shake(900, 0.008);
+      Audio.sfx('impact');
+      await this.tween({ targets: V.building, y: 420, alpha: 0, angle: 6, duration: 1600, ease: 'Quad.In' });
+      return;
+    }
+    if (name === 'nvLand') {
+      // The land of promise and the many waters (1 Nephi 12-14).
+      const g = this.add.graphics();
+      g.fillStyle(0x2f6aa8, 1).fillRect(0, 380, W, 100);
+      g.fillStyle(0x4f8a3e, 1).fillRect(700, 330, 580, 150);
+      g.setAlpha(0);
+      this.layer.add(g);
+      await this.tween({ targets: g, alpha: 1, duration: 1600 });
+      return;
+    }
+    if (name === 'nvEnd') {
+      this.nv = null;
       return this.step('end');
     }
   }

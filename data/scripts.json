@@ -3699,7 +3699,7 @@
       "flag": "dreamDone"
     },
     {
-      "objective": "Coming next: Nephi's vision (1 Nephi 11-14)."
+      "objective": "Nephi desires to see these things. Go to the quiet place (the big rock, far northwest of camp) and ponder."
     },
     {
       "save": true
@@ -3707,7 +3707,380 @@
     {
       "endSlice": true,
       "title": "End of part 8",
-      "text": "Lehi told his family of his dream of the tree of life.\nThank you for playing!\nNext: Nephi's vision (1 Nephi 11-14)."
+      "text": "Lehi told his family of his dream of the tree of life.\nThank you for playing!\nNext: go to the quiet place to ponder (1 Nephi 11)."
+    }
+  ],
+  "nephi_vision": [
+    {
+      "narrate": "Nephi sits and ponders in his heart, believing that the Lord is able to make these things known unto him.",
+      "ref": "See 1 Nephi 11:1",
+      "pos": "bottom"
+    },
+    {
+      "music": "sacred"
+    },
+    {
+      "fade": "out",
+      "ms": 1400,
+      "color": "white"
+    },
+    {
+      "vision": "nvStart"
+    },
+    {
+      "fade": "in",
+      "ms": 1400
+    },
+    {
+      "narrate": "For it came to pass after I had desired to know the things that my father had seen, and believing that the Lord was able to make them known unto me, as I sat pondering in mine heart I was caught away in the Spirit of the Lord, yea, into an exceedingly high mountain, which I never had before seen, and upon which I never had before set my foot.",
+      "ref": "1 Nephi 11:1",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvSpirit"
+    },
+    {
+      "say": "The Spirit of the Lord",
+      "face": "calm",
+      "text": "Behold, what desirest thou?",
+      "ref": "1 Nephi 11:2"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "I desire to behold the things which my father saw.",
+      "ref": "1 Nephi 11:3"
+    },
+    {
+      "say": "The Spirit of the Lord",
+      "face": "calm",
+      "text": "Believest thou that thy father saw the tree of which he hath spoken?",
+      "ref": "1 Nephi 11:4"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Yea, thou knowest that I believe all the words of my father.",
+      "ref": "1 Nephi 11:5"
+    },
+    {
+      "say": "The Spirit of the Lord",
+      "face": "calm",
+      "text": "Hosanna to the Lord, the most high God; for he is God over all the earth, yea, even above all. And blessed art thou, Nephi, because thou believest in the Son of the most high God; wherefore, thou shalt behold the things which thou hast desired.",
+      "ref": "1 Nephi 11:6"
+    },
+    {
+      "vision": "nvTree"
+    },
+    {
+      "narrate": "And it came to pass that the Spirit said unto me: Look! And I looked and beheld a tree; and it was like unto the tree which my father had seen; and the beauty thereof was far beyond, yea, exceeding of all beauty; and the whiteness thereof did exceed the whiteness of the driven snow.",
+      "ref": "1 Nephi 11:8",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "I behold thou hast shown unto me the tree which is precious above all.",
+      "ref": "1 Nephi 11:9"
+    },
+    {
+      "say": "The Spirit of the Lord",
+      "face": "calm",
+      "text": "What desirest thou?",
+      "ref": "1 Nephi 11:10"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "To know the interpretation thereof.",
+      "ref": "1 Nephi 11:11"
+    },
+    {
+      "say": "The Spirit of the Lord",
+      "face": "calm",
+      "text": "Look!",
+      "ref": "1 Nephi 11:12"
+    },
+    {
+      "vision": "nvSpiritGone"
+    },
+    {
+      "narrate": "And I looked as if to look upon him, and I saw him not; for he had gone from before my presence.",
+      "ref": "1 Nephi 11:12",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvCities"
+    },
+    {
+      "narrate": "And it came to pass that I looked and beheld the great city of Jerusalem, and also other cities. And I beheld the city of Nazareth; and in the city of Nazareth I beheld a virgin, and she was exceedingly fair and white.",
+      "ref": "1 Nephi 11:13",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvAngel"
+    },
+    {
+      "say": "An angel of the Lord",
+      "face": "calm",
+      "text": "Nephi, what beholdest thou?",
+      "ref": "1 Nephi 11:14"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "A virgin, most beautiful and fair above all other virgins.",
+      "ref": "1 Nephi 11:15"
+    },
+    {
+      "vision": "nvMother"
+    },
+    {
+      "say": "An angel of the Lord",
+      "face": "calm",
+      "text": "Knowest thou the condescension of God?",
+      "ref": "1 Nephi 11:16"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "I know that he loveth his children; nevertheless, I do not know the meaning of all things.",
+      "ref": "1 Nephi 11:17"
+    },
+    {
+      "say": "An angel of the Lord",
+      "face": "calm",
+      "text": "Behold, the virgin whom thou seest is the mother of the Son of God, after the manner of the flesh.",
+      "ref": "1 Nephi 11:18"
+    },
+    {
+      "vision": "nvChild"
+    },
+    {
+      "narrate": "And I looked and beheld the virgin again, bearing a child in her arms.",
+      "ref": "1 Nephi 11:20",
+      "pos": "bottom"
+    },
+    {
+      "say": "An angel of the Lord",
+      "face": "calm",
+      "text": "Behold the Lamb of God, yea, even the Son of the Eternal Father! Knowest thou the meaning of the tree which thy father saw?",
+      "ref": "1 Nephi 11:21"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Yea, it is the love of God, which sheddeth itself abroad in the hearts of the children of men; wherefore, it is the most desirable above all things.",
+      "ref": "1 Nephi 11:22"
+    },
+    {
+      "say": "An angel of the Lord",
+      "face": "calm",
+      "text": "Yea, and the most joyous to the soul.",
+      "ref": "1 Nephi 11:23"
+    },
+    {
+      "vision": "nvAmong"
+    },
+    {
+      "narrate": "And I looked, and I beheld the Son of God going forth among the children of men; and I saw many fall down at his feet and worship him.",
+      "ref": "1 Nephi 11:24",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvRod"
+    },
+    {
+      "narrate": "And it came to pass that I beheld that the rod of iron, which my father had seen, was the word of God, which led to the fountain of living waters, or to the tree of life; which waters are a representation of the love of God; and I also beheld that the tree of life was a representation of the love of God.",
+      "ref": "1 Nephi 11:25",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvBaptism"
+    },
+    {
+      "narrate": "And I looked and beheld the Redeemer of the world, of whom my father had spoken; and I also beheld the prophet who should prepare the way before him. And the Lamb of God went forth and was baptized of him; and after he was baptized, I beheld the heavens open, and the Holy Ghost come down out of heaven and abide upon him in the form of a dove.",
+      "ref": "1 Nephi 11:27",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I beheld that he went forth ministering unto the people, in power and great glory; and the multitudes were gathered together to hear him; and I beheld that they cast him out from among them.",
+      "ref": "1 Nephi 11:28",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvTwelve"
+    },
+    {
+      "narrate": "And I also beheld twelve others following him.",
+      "ref": "1 Nephi 11:29",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvHeal"
+    },
+    {
+      "narrate": "Nephi saw angels ministering unto the children of men, and multitudes who were sick and afflicted healed by the power of the Lamb of God. (See 1 Nephi 11:30-31)",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvCross"
+    },
+    {
+      "narrate": "And it came to pass that the angel spake unto me again, saying: Look! And I looked and beheld the Lamb of God, that he was taken by the people; yea, the Son of the everlasting God was judged of the world; and I saw and bear record.",
+      "ref": "1 Nephi 11:32",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And I, Nephi, saw that he was lifted up upon the cross and slain for the sins of the world.",
+      "ref": "1 Nephi 11:33",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvBuilding"
+    },
+    {
+      "narrate": "The multitudes of the earth gathered together to fight against the twelve apostles of the Lamb, in a large and spacious building like the one Lehi saw. (See 1 Nephi 11:34-35)",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvFall"
+    },
+    {
+      "narrate": "And it came to pass that I saw and bear record, that the great and spacious building was the pride of the world; and it fell, and the fall thereof was exceedingly great. And the angel of the Lord spake unto me again, saying: Thus shall be the destruction of all nations, kindreds, tongues, and people, that shall fight against the twelve apostles of the Lamb.",
+      "ref": "1 Nephi 11:36",
+      "pos": "bottom"
+    },
+    {
+      "vision": "nvLand"
+    },
+    {
+      "narrate": "The angel showed Nephi his seed and the seed of his brethren in the land of promise, many as the sand of the sea; their wars; and the Lamb of God visiting them. He saw Gentiles crossing the many waters to the land of promise, a book coming forth among them, and other books, and the work of the Lord among all nations in the last days. (See 1 Nephi 12-14)",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And now I make an end of speaking concerning the things which I saw while I was carried away in the Spirit; and if all the things which I saw are not written, the things which I have written are true. And thus it is. Amen.",
+      "ref": "1 Nephi 14:30",
+      "pos": "bottom"
+    },
+    {
+      "fade": "out",
+      "ms": 1400,
+      "color": "white"
+    },
+    {
+      "vision": "nvEnd"
+    },
+    {
+      "music": "map"
+    },
+    {
+      "place": "player",
+      "x": 18,
+      "y": 12,
+      "dir": "right"
+    },
+    {
+      "fade": "in",
+      "ms": 1400
+    },
+    {
+      "journal": "nephi-vision"
+    },
+    {
+      "journal": "lamb-of-god"
+    },
+    {
+      "narrate": "And it came to pass that after I, Nephi, had been carried away in the Spirit, and seen all these things, I returned to the tent of my father.",
+      "ref": "1 Nephi 15:1",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "And it came to pass that I beheld my brethren, and they were disputing one with another concerning the things which my father had spoken unto them.",
+      "ref": "1 Nephi 15:2",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "For he truly spake many great things unto them, which were hard to be understood, save a man should inquire of the Lord; and they being hard in their hearts, therefore they did not look unto the Lord as they ought.",
+      "ref": "1 Nephi 15:3",
+      "pos": "bottom"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Have ye inquired of the Lord?",
+      "ref": "1 Nephi 15:8"
+    },
+    {
+      "say": "laman",
+      "face": "worried",
+      "text": "We have not; for the Lord maketh no such thing known unto us.",
+      "ref": "1 Nephi 15:9"
+    },
+    {
+      "say": "nephi",
+      "face": "worried",
+      "text": "How is it that ye do not keep the commandments of the Lord? How is it that ye will perish, because of the hardness of your hearts?",
+      "ref": "1 Nephi 15:10"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "Do ye not remember the things which the Lord hath said?—If ye will not harden your hearts, and ask me in faith, believing that ye shall receive, with diligence in keeping my commandments, surely these things shall be made known unto you.",
+      "ref": "1 Nephi 15:11"
+    },
+    {
+      "narrate": "And I did rehearse unto them the words of Isaiah, who spake concerning the restoration of the Jews, or of the house of Israel; and after they were restored they should no more be confounded, neither should they be scattered again. And it came to pass that I did speak many words unto my brethren, that they were pacified and did humble themselves before the Lord.",
+      "ref": "1 Nephi 15:20",
+      "pos": "bottom"
+    },
+    {
+      "say": "lemuel",
+      "face": "calm",
+      "text": "What meaneth this thing which our father saw in a dream? What meaneth the tree which he saw?",
+      "ref": "1 Nephi 15:21"
+    },
+    {
+      "say": "nephi",
+      "face": "calm",
+      "text": "It was a representation of the tree of life.",
+      "ref": "1 Nephi 15:22"
+    },
+    {
+      "say": "laman",
+      "face": "calm",
+      "text": "What meaneth the rod of iron which our father saw, that led to the tree?",
+      "ref": "1 Nephi 15:23"
+    },
+    {
+      "narrate": "And I said unto them that it was the word of God; and whoso would hearken unto the word of God, and would hold fast unto it, they would never perish; neither could the temptations and the fiery darts of the adversary overpower them unto blindness, to lead them away to destruction.",
+      "ref": "1 Nephi 15:24",
+      "pos": "bottom"
+    },
+    {
+      "narrate": "Wherefore, I, Nephi, did exhort them to give heed unto the word of the Lord; yea, I did exhort them with all the energies of my soul, and with all the faculty which I possessed, that they would give heed to the word of God and remember to keep his commandments always in all things.",
+      "ref": "1 Nephi 15:25",
+      "pos": "bottom"
+    },
+    {
+      "journal": "word-of-god"
+    },
+    {
+      "flag": "nephiVision"
+    },
+    {
+      "heal": true
+    },
+    {
+      "objective": "Coming next: the Liahona, and the journey to Shazer (1 Nephi 16)."
+    },
+    {
+      "save": true
+    },
+    {
+      "endSlice": true,
+      "title": "End of part 9",
+      "text": "Nephi saw the things his father saw, and taught his brothers that the rod of iron is the word of God.\nThank you for playing!\nNext: the Liahona (1 Nephi 16)."
     }
   ]
 }

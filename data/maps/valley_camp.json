@@ -291,6 +291,13 @@
   {
    "x": 3,
    "y": 2,
+   "if": "dreamDone",
+   "unless": "nephiVision",
+   "script": "nephi_vision"
+  },
+  {
+   "x": 3,
+   "y": 2,
    "if": "arrivedValley",
    "script": "prayer_place"
   },
