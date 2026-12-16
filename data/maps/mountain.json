@@ -31,7 +31,7 @@
   "ksssssssssshsshssssssssssssssk",
   "kssssssssssssssssshssssssssssk",
   "kssssssssssssssssssssssssssssk",
-  "khsskssssssssssksssssssssssssk",
+  "khsskssssssssssssssssssssssssk",
   "kkkkkkkkkkkkkkkskkkkkkkkkkkkkk"
  ],
  "respawn": {
@@ -63,6 +63,24 @@
    "ty": 12,
    "dir": "down",
    "sfx": "none"
+  },
+  {
+   "x": 14,
+   "y": 1,
+   "script": "summit_hunt",
+   "unless": "mountainFood"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "script": "summit_hunt",
+   "unless": "mountainFood"
+  },
+  {
+   "x": 16,
+   "y": 1,
+   "script": "summit_hunt",
+   "unless": "mountainFood"
   }
  ]
 }

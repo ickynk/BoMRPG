@@ -195,3 +195,12 @@ A map can show big pictures, like the ship on the Bountiful shore, while flags m
 - The flag `compassStopped` makes the Liahona spin and fade (1 Nephi 18:12) until it is cleared.
 - Tiles `u` (open sea you can sail on) and `x` (reef rocks) are for sea maps; `|`, `!`, `+` are the ship deck, rail and mast.
 
+## Step triggers (walk onto a tile to start a script)
+An entry in a map's `exits` with `script` instead of `to` runs that script when the player walks
+onto the tile. It fires once, and again only after the player steps off and back on.
+Use `if` / `unless` so it only fires when it should, for example the path to the hunting grounds:
+
+```json
+{ "x": 29, "y": 9, "script": "hunt", "if": "atShazer", "unless": "huntedTwice" }
+```
+

@@ -126,6 +126,7 @@ export class WorldScene extends Phaser.Scene {
     this.ui && this.ui.showMapName && this.ui.showMapName(m.name);
     if (!this.musicOverride) Audio.playMusic(m.music || 'none');
     this.walked = 0;
+    this.lastStepTile = tx + ',' + ty;
     this.nextEncounter = this.rollEncounter();
     // "tints" picks a tint by flags (first match), e.g. night when Nephi comes back by night.
     const t = (m.tints || []).find((e) => State.check(e));
@@ -1030,8 +1031,18 @@ export class WorldScene extends Phaser.Scene {
 
   checkExits() {
     const t = this.feetTile();
+    // Step triggers fire once when you walk onto their tile (not again until you step off and back).
+    const key = t.x + ',' + t.y;
+    const fresh = key !== this.lastStepTile;
+    this.lastStepTile = key;
     for (const e of this.mapData.exits || []) {
       if (e.x === t.x && e.y === t.y && State.check(e)) {
+        if (e.script) {
+          // { x, y, script, if/unless }: walking onto this tile runs a script, e.g. the path to the hunting grounds.
+          if (!fresh) continue;
+          this.runScript(e.script).then(() => this.autoSave());
+          return;
+        }
         if (e.sfx !== 'none') Audio.sfx(e.sfx || 'door');
         this.runScript([
           { fade: 'out', ms: 250 },

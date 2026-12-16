@@ -1,5 +1,5 @@
 {
- "_help": "Shazer, the family's camp four days south-southeast of the valley of Lemuel (1 Nephi 16:13-17). Hunting grounds at the east edge.",
+ "_help": "Shazer, the family's camp four days south-southeast of the valley of Lemuel (1 Nephi 16:13-17). Hunting grounds at the east edge. The dirt path east leads to the hunting grounds: walking onto its end (x 29) starts a hunt when one is due.",
  "name": "Shazer",
  "music": "camp",
  "rows": [
@@ -12,8 +12,8 @@
   "ksss34ssssssssssssss34ssggggsk",
   "ksssssssssssssssssssssssgggggk",
   "ksssssssssssssssssssssssggggsk",
-  "=========ssssssssssssssggggggg",
-  "=========ssssssssssssssggggggg",
+  "=========ssssssssssssss=======",
+  "=========ssssssssssssss=======",
   "ksssssssssssssssssssssssggggsk",
   "ksssPssssssssssssssssssssgggsk",
   "kssssssssssssssssssssssPsgggsk",
@@ -182,7 +182,56 @@
    "script": "bow_stick"
   }
  ],
- "exits": [],
+ "exits": [
+  {
+   "x": 29,
+   "y": 9,
+   "script": "hunt",
+   "if": "atShazer",
+   "unless": "huntedTwice"
+  },
+  {
+   "x": 29,
+   "y": 9,
+   "script": "hunt",
+   "if": "part10Done",
+   "unless": "bowBroken"
+  },
+  {
+   "x": 29,
+   "y": 9,
+   "script": "hunt",
+   "if": "bowBroken",
+   "unless": [
+    "mountainFood",
+    "askedLehi"
+   ]
+  },
+  {
+   "x": 29,
+   "y": 10,
+   "script": "hunt",
+   "if": "atShazer",
+   "unless": "huntedTwice"
+  },
+  {
+   "x": 29,
+   "y": 10,
+   "script": "hunt",
+   "if": "part10Done",
+   "unless": "bowBroken"
+  },
+  {
+   "x": 29,
+   "y": 10,
+   "script": "hunt",
+   "if": "bowBroken",
+   "unless": [
+    "mountainFood",
+    "askedLehi"
+   ]
+  }
+ ],
  "tints": [
   {
    "if": "bowBroken",
