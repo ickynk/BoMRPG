@@ -347,6 +347,34 @@
    "ty": 16,
    "dir": "up",
    "sfx": "none"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "script": "hunt_skins",
+   "if": "shipCommanded",
+   "unless": "gotSkins"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "script": "hunt_skins",
+   "if": "shipStage3",
+   "unless": "gotMeat"
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "script": "hunt_skins",
+   "if": "shipCommanded",
+   "unless": "gotSkins"
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "script": "hunt_skins",
+   "if": "shipStage3",
+   "unless": "gotMeat"
   }
  ],
  "decor": [
